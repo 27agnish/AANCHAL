@@ -1,0 +1,1 @@
+"""Isolated domain modules package."""
