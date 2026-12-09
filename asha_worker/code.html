@@ -1,0 +1,716 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASHA Worker</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'risk-high': '#B91C1C',
+        'on-risk-high': '#FFFFFF',
+        'risk-high-container': '#FEE2E2',
+        'on-risk-high-container': '#7F1D1D',
+        'risk-medium': '#B45309',
+        'on-risk-medium': '#FFFFFF',
+        'risk-medium-container': '#FEF3C7',
+        'on-risk-medium-container': '#78350F',
+        'risk-low': '#047857',
+        'on-risk-low': '#FFFFFF',
+        'risk-low-container': '#D1FAE5',
+        'on-risk-low-container': '#064E3B',
+        'light-primary': '#00514D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F6B66',
+        'light-on-primary-container': '#9BE9E2',
+        'light-primary-soft': '#E8F3F1',
+        'light-on-primary-soft': '#003734',
+        'light-secondary': '#A23E18',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBCF',
+        'light-on-secondary-container': '#5C1900',
+        'light-tertiary': '#95000B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDAD6',
+        'light-on-tertiary-container': '#690005',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-surface': '#F4F5F6',
+        'light-surface-warm': '#FFFBF7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F3',
+        'light-surface-container': '#EBEEED',
+        'light-surface-container-high': '#E0E3E2',
+        'light-on-surface': '#181C1C',
+        'light-on-surface-variant': '#3F4947',
+        'light-outline': '#6F7978',
+        'light-outline-variant': '#BEC9C7',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Outfit"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Outfit:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Persistent Top Navbar -->
+  <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md py-gutter-sm flex flex-col gap-gutter-xs">
+    <div class="flex items-center justify-between gap-gutter-xs">
+      <div class="flex items-center gap-gutter-xs min-w-0">
+        <a href="../landing/Landing.html" class="flex items-center gap-gutter-xs">
+          <div class="w-8 h-8 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+          </div>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Aanchal</span>
+        </a>
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary-soft text-light-on-primary-soft font-label text-label-sm border border-light-outline-variant shrink-0">Demo Mode</span>
+      </div>
+
+      <button type="button" onclick="document.getElementById(&#39;authModal&#39;).showModal()" class="min-h-9 px-gutter-sm py-gutter-xs rounded-full border border-light-primary text-light-primary font-label text-label-sm shrink-0">
+        Sign In / Register
+      </button>
+    </div>
+
+    <nav aria-label="Role Switcher" class="grid grid-cols-3 gap-gutter-xs bg-light-surface-container-low p-gutter-xs rounded-full border border-light-outline-variant">
+      <a href="../mother-dashboard/MotherDashboard.html" class="py-gutter-xs px-gutter-xs rounded-full text-light-on-surface-variant font-label text-label-sm text-center truncate">Mother View</a>
+      <a href="../asha-dashboard/AshaDashboard.html" class="py-gutter-xs px-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm text-center truncate">ASHA Worker</a>
+      <a href="../doctor-dashboard/DoctorDashboard.html" class="py-gutter-xs px-gutter-xs rounded-full text-light-on-surface-variant font-label text-label-sm text-center truncate">PHC Doctor</a>
+    </nav>
+
+    <div class="flex items-center justify-between gap-gutter-xs">
+      <label for="ashaLang" class="sr-only">Select Language</label>
+      <select id="ashaLang" class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-xs font-label text-label-sm text-light-on-surface max-w-[180px]">
+        <option value="en">English</option>
+        <option value="hi">हिन्दी (Hindi)</option>
+        <option value="bn">বাংলা (Bengali)</option>
+        <option value="ta">தமிழ் (Tamil)</option>
+        <option value="te">తెలుగు (Telugu)</option>
+        <option value="mr">मराठी (Marathi)</option>
+        <option value="gu">ગુજરાતી (Gujarati)</option>
+        <option value="kn">ಕನ್ನಡ (Kannada)</option>
+        <option value="ml">മലയാളം (Malayalam)</option>
+        <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+        <option value="or">ଓଡ଼ିଆ (Odia)</option>
+        <option value="as">অসমীয়া (Assamese)</option>
+        <option value="ur">اردو (Urdu)</option>
+        <option value="sa">संस्कृतम् (Sanskrit)</option>
+        <option value="ks">कॉशुर (Kashmiri)</option>
+        <option value="sd">سنڌي (Sindhi)</option>
+        <option value="ne">नेपाली (Nepali)</option>
+        <option value="kok">कोंकणी (Konkani)</option>
+        <option value="mni">ꯃꯩꯇꯩꯂꯣꯟ (Manipuri)</option>
+        <option value="brx">बड़ो (Bodo)</option>
+        <option value="doi">डोगरी (Dogri)</option>
+        <option value="mai">मैथिली (Maithili)</option>
+        <option value="sat">ᱥᱟᱱᱛᱟᱲᱤ (Santali)</option>
+      </select>
+
+      <button id="ashaSyncBtn" type="button" onclick="toggleAshaOffline()" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-risk-low-container text-on-risk-low-container font-label text-label-sm border border-light-outline-variant shrink-0">
+        <span id="ashaSyncIcon" class="w-2 h-2 rounded-full bg-risk-low inline-block" aria-hidden="true"></span>
+        <span id="ashaSyncText" data-design-text-token="label-sm">Online • Synced</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Location Bar -->
+  <div class="bg-light-surface-container-low border-b border-light-outline-variant px-gutter-md py-gutter-xs flex items-center justify-between gap-gutter-xs">
+    <div class="flex items-center gap-gutter-xs min-w-0">
+      <span class="material-symbols-outlined text-light-primary text-[16px] shrink-0" aria-hidden="true">my_location</span>
+      <span id="ashaLocText" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface truncate">Rampur Ward 2 · GPS Locked</span>
+    </div>
+    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums shrink-0">26.84°N, 80.94°E</span>
+  </div>
+
+  <main class="flex-1 px-gutter-md py-gutter-md flex flex-col gap-gutter-md pb-24">
+
+    <!-- KPI StatCards -->
+    <section class="grid grid-cols-3 gap-gutter-sm">
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-sm flex flex-col">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Mothers</span>
+        <span data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface tabular-nums">12</span>
+      </div>
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-sm flex flex-col">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">High Risk</span>
+        <span data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-risk-high tabular-nums">2</span>
+      </div>
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-sm flex flex-col">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Sync Queue</span>
+        <span id="queueCount" data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-primary tabular-nums">0</span>
+      </div>
+    </section>
+
+    <!-- Primary Mode Tabs -->
+    <div role="tablist" aria-label="ASHA Workspace" class="grid grid-cols-3 gap-gutter-xs bg-light-surface-container-low p-gutter-xs rounded-full border border-light-outline-variant">
+      <button type="button" role="tab" aria-selected="true" onclick="switchAshaTab(&#39;roster&#39;)" id="asha-tab-roster" class="py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Roster</button>
+      <button type="button" role="tab" aria-selected="false" onclick="switchAshaTab(&#39;checkup&#39;)" id="asha-tab-checkup" class="py-gutter-xs rounded-full text-light-on-surface-variant font-label text-label-sm">Log Checkup</button>
+      <button type="button" role="tab" aria-selected="false" onclick="switchAshaTab(&#39;review&#39;)" id="asha-tab-review" class="py-gutter-xs rounded-full text-light-on-surface-variant font-label text-label-sm">Patient Review</button>
+    </div>
+
+    <!-- Tab 1: Patient Roster -->
+    <section id="asha-panel-roster" class="flex flex-col gap-gutter-sm">
+      <!-- Search Bar + Register New Mother -->
+      <div class="flex items-center gap-gutter-xs">
+        <label for="ashaSearchInput" class="sr-only">Search mothers</label>
+        <input id="ashaSearchInput" type="search" oninput="searchAsha(this.value)" placeholder="Search mother or village…" class="flex-1 min-w-0 rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-xs font-body text-body-md text-light-on-surface">
+        <button type="button" onclick="document.getElementById(&#39;registerMotherDrawer&#39;).showModal()" class="min-h-[40px] px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm shrink-0">
+          + Register New Mother
+        </button>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs overflow-x-auto pb-gutter-xs">
+        <button type="button" onclick="filterAsha(&#39;all&#39;)" class="asha-filter px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm shrink-0" data-filter="all">All</button>
+        <button type="button" onclick="filterAsha(&#39;high&#39;)" class="asha-filter px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm shrink-0" data-filter="high">High Risk</button>
+        <button type="button" onclick="filterAsha(&#39;medium&#39;)" class="asha-filter px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm shrink-0" data-filter="medium">Medium</button>
+      </div>
+
+      <div id="ashaPatientList" class="flex flex-col gap-gutter-sm">
+        <!-- Patient 1 -->
+        <article data-risk="high" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Priya Devi (28y)</h2>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Week 28 · 4.2 km to PHC</p>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-risk-high-container text-on-risk-high-container font-label text-label-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">error</span>High Risk
+            </span>
+          </div>
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">BP 148/94 mmHg · Hb 8.6 g/dL · Pedal Edema</p>
+          <div class="flex items-center gap-gutter-sm pt-gutter-xs border-t border-light-surface-container-high">
+            <button type="button" onclick="openReferral(&#39;Priya Devi&#39;, &#39;BP 148/94 mmHg, Hb 8.6 g/dL&#39;)" class="flex-1 min-h-[44px] rounded-full bg-light-secondary text-light-on-secondary font-label text-label-lg">Refer to PHC</button>
+            <button type="button" onclick="switchAshaTab(&#39;checkup&#39;)" class="min-h-[44px] px-gutter-md rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-lg">New Vitals</button>
+          </div>
+        </article>
+
+        <!-- Patient 2 -->
+        <article data-risk="high" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Meena Kumari (31y)</h2>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Week 34 · 6.1 km to PHC</p>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-risk-high-container text-on-risk-high-container font-label text-label-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">error</span>High Risk
+            </span>
+          </div>
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">BP 142/92 mmHg · Hb 9.1 g/dL</p>
+          <div class="flex items-center gap-gutter-sm pt-gutter-xs border-t border-light-surface-container-high">
+            <button type="button" onclick="openReferral(&#39;Meena Kumari&#39;, &#39;BP 142/92 mmHg, Week 34&#39;)" class="flex-1 min-h-[44px] rounded-full bg-light-secondary text-light-on-secondary font-label text-label-lg">Refer to PHC</button>
+          </div>
+        </article>
+
+        <!-- Patient 3 -->
+        <article data-risk="medium" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Sunita Yadav (24y)</h2>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Week 22 · 2.8 km to PHC</p>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-risk-medium-container text-on-risk-medium-container font-label text-label-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">warning</span>Medium
+            </span>
+          </div>
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">BP 126/82 mmHg · Hb 9.8 g/dL</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Tab 2: Log ANC Checkup with Live Risk Engine -->
+    <section id="asha-panel-checkup" class="hidden bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+      <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Log ANC Home Checkup</h2>
+
+      <form onsubmit="submitCheckup(event)" class="flex flex-col gap-gutter-sm">
+        <div>
+          <label for="motherSelect" class="block font-label text-label-sm text-light-on-surface-variant mb-gutter-xs">Patient</label>
+          <select id="motherSelect" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-sm font-body text-body-md">
+            <option>Priya Devi (Week 28)</option>
+            <option>Meena Kumari (Week 34)</option>
+            <option>Sunita Yadav (Week 22)</option>
+            <option>Kavita Patel (Week 18)</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div>
+            <label for="sysBp" class="block font-label text-label-sm text-light-on-surface-variant mb-gutter-xs">Systolic BP</label>
+            <input id="sysBp" type="number" value="148" oninput="evaluateRisk()" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-sm font-mono text-mono-md tabular-nums">
+          </div>
+          <div>
+            <label for="diaBp" class="block font-label text-label-sm text-light-on-surface-variant mb-gutter-xs">Diastolic BP</label>
+            <input id="diaBp" type="number" value="94" oninput="evaluateRisk()" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-sm font-mono text-mono-md tabular-nums">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div>
+            <label for="hbVal" class="block font-label text-label-sm text-light-on-surface-variant mb-gutter-xs">Hb (g/dL)</label>
+            <input id="hbVal" type="number" step="0.1" value="8.6" oninput="evaluateRisk()" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-sm font-mono text-mono-md tabular-nums">
+          </div>
+          <div>
+            <label for="wtVal" class="block font-label text-label-sm text-light-on-surface-variant mb-gutter-xs">Weight (kg)</label>
+            <input id="wtVal" type="number" step="0.1" value="61.5" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-sm font-mono text-mono-md tabular-nums">
+          </div>
+        </div>
+
+        <div id="liveRiskBanner" class="p-gutter-sm rounded-md bg-risk-high-container text-on-risk-high-container flex items-center justify-between">
+          <span class="font-label text-label-sm">Risk Engine Screening:</span>
+          <span id="liveRiskLabel" class="font-label text-label-lg">HIGH RISK (BP ≥ 140/90)</span>
+        </div>
+
+        <button type="submit" class="min-h-[48px] w-full rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">Save &amp; Sync Checkup</button>
+      </form>
+    </section>
+
+    <!-- Patient Review Section (Always Visible on Canvas) -->
+    <section id="asha-panel-review" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Patient Review &amp; Follow-up</h2>
+        <span id="reviewBadge" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-risk-high-container text-on-risk-high-container font-label text-label-sm">High Risk</span>
+      </div>
+
+      <div>
+        <label for="reviewMotherSelect" class="block font-label text-label-sm text-light-on-surface-variant mb-gutter-xs">Select Patient to Review</label>
+        <select id="reviewMotherSelect" onchange="loadAshaReview(this.value)" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-sm font-body text-body-md">
+          <option value="priya">Priya Devi (Week 28 · Rampur)</option>
+          <option value="meena">Meena Kumari (Week 34 · Sitapur)</option>
+          <option value="sunita">Sunita Yadav (Week 22 · Madhavpur)</option>
+        </select>
+      </div>
+
+      <!-- Clinical Snapshot & Doctor Feedback -->
+      <div class="bg-light-surface-container-low rounded-md p-gutter-sm flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Latest Vitals &amp; PHC Plan</span>
+        <p id="reviewVitals" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">BP 148/94 mmHg · Hb 8.6 g/dL · Weight 61.5 kg</p>
+        <p id="reviewDocNote" data-design-text-token="body-md" class="font-body text-body-md text-light-primary">PHC Status: Referred to Dr. Ananya Verma (Pending Review)</p>
+      </div>
+
+      <!-- Field Follow-up Checklist -->
+      <form onsubmit="saveAshaReview(event)" class="flex flex-col gap-gutter-sm">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Home Visit Review Checklist</span>
+        <label class="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface">
+          <input type="checkbox" checked class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+          <span>Verified IFA &amp; Calcium tablet adherence</span>
+        </label>
+        <label class="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface">
+          <input type="checkbox" checked class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+          <span>Counseled family on danger signs &amp; 108 SOS</span>
+        </label>
+        <div>
+          <label for="reviewNotes" class="block font-label text-label-sm text-light-on-surface-variant mb-gutter-xs">ASHA Field Note</label>
+          <textarea id="reviewNotes" rows="2" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-xs font-body text-body-md">Mother resting on left side; scheduled Rampur PHC visit tomorrow morning.</textarea>
+        </div>
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span id="reviewSavedMsg" class="hidden font-label text-label-sm text-risk-low">Review saved &amp; queued</span>
+          <button type="submit" class="ml-auto min-h-[44px] px-gutter-lg rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">Complete Review</button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- Bottom Role Switcher -->
+  <nav aria-label="Switch Role" class="fixed bottom-0 inset-x-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-md py-gutter-xs grid grid-cols-3 gap-gutter-xs">
+    <a href="../mother-dashboard/MotherDashboard.html" class="flex flex-col items-center py-gutter-xs rounded-md text-light-on-surface-variant">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">pregnant_woman</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">Mother</span>
+    </a>
+    <a href="../asha-dashboard/AshaDashboard.html" class="flex flex-col items-center py-gutter-xs rounded-md bg-light-primary-soft text-light-primary">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">medical_services</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">ASHA</span>
+    </a>
+    <a href="../doctor-dashboard/DoctorDashboard.html" class="flex flex-col items-center py-gutter-xs rounded-md text-light-on-surface-variant">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">stethoscope</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">PHC Doctor</span>
+    </a>
+  </nav>
+
+  <!-- ReferralConfirmModal -->
+  <dialog id="referralModal" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg max-w-sm w-full text-light-on-surface">
+    <header class="flex items-start justify-between gap-gutter-sm mb-gutter-md">
+      <div>
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Confirm PHC Referral</h2>
+        <p id="refPatientName" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Priya Devi</p>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;referralModal&#39;).close()" aria-label="Close referral modal" class="w-9 h-9 rounded-full bg-light-surface-container-low flex items-center justify-center">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <p id="refReason" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface mb-gutter-md">Dispatching urgent referral to Rampur PHC (Dr. Ananya Verma).</p>
+    <footer class="flex items-center justify-end gap-gutter-sm">
+      <button type="button" onclick="document.getElementById(&#39;referralModal&#39;).close()" class="min-h-[44px] px-gutter-md rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-lg">Cancel</button>
+      <button type="button" onclick="confirmReferral()" class="min-h-[44px] px-gutter-lg rounded-full bg-light-secondary text-light-on-secondary font-label text-label-lg">Send Referral</button>
+    </footer>
+  </dialog>
+
+  <script>
+    let ashaOffline = false;
+    let queue = 0;
+
+    function toggleAshaOffline() {
+      ashaOffline = !ashaOffline;
+      const btn = document.getElementById('ashaSyncBtn');
+      const icon = document.getElementById('ashaSyncIcon');
+      const text = document.getElementById('ashaSyncText');
+      if (ashaOffline) {
+        btn.className = "inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-risk-medium-container text-on-risk-medium-container font-label text-label-sm border border-light-outline-variant shrink-0";
+        icon.className = "w-2 h-2 rounded-full bg-risk-medium inline-block";
+        text.textContent = "Offline • Queue";
+      } else {
+        queue = 0;
+        document.getElementById('queueCount').textContent = queue;
+        btn.className = "inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-risk-low-container text-on-risk-low-container font-label text-label-sm border border-light-outline-variant shrink-0";
+        icon.className = "w-2 h-2 rounded-full bg-risk-low inline-block";
+        text.textContent = "Online • Synced";
+      }
+    }
+
+    function switchAshaTab(tab) {
+      ['roster', 'checkup', 'review'].forEach(t => {
+        const panel = document.getElementById('asha-panel-' + t);
+        const btn = document.getElementById('asha-tab-' + t);
+        if (t === tab) {
+          panel.classList.remove('hidden');
+          btn.className = "py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm";
+        } else {
+          panel.classList.add('hidden');
+          btn.className = "py-gutter-xs rounded-full text-light-on-surface-variant font-label text-label-sm";
+        }
+      });
+    }
+
+    function filterAsha(risk) {
+      document.querySelectorAll('#ashaPatientList article').forEach(card => {
+        card.style.display = (risk === 'all' || card.dataset.risk === risk) ? '' : 'none';
+      });
+      document.querySelectorAll('.asha-filter').forEach(btn => {
+        btn.className = (btn.dataset.filter === risk)
+          ? "asha-filter px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm shrink-0"
+          : "asha-filter px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm shrink-0";
+      });
+    }
+
+    function evaluateRisk() {
+      const sys = Number(document.getElementById('sysBp').value || 0);
+      const dia = Number(document.getElementById('diaBp').value || 0);
+      const hb = Number(document.getElementById('hbVal').value || 12);
+      const banner = document.getElementById('liveRiskBanner');
+      const label = document.getElementById('liveRiskLabel');
+      if (sys >= 140 || dia >= 90 || hb < 8.0) {
+        banner.className = "p-gutter-sm rounded-md bg-risk-high-container text-on-risk-high-container flex items-center justify-between";
+        label.textContent = "HIGH RISK";
+      } else if (hb < 10.0 || sys >= 130) {
+        banner.className = "p-gutter-sm rounded-md bg-risk-medium-container text-on-risk-medium-container flex items-center justify-between";
+        label.textContent = "MEDIUM RISK";
+      } else {
+        banner.className = "p-gutter-sm rounded-md bg-risk-low-container text-on-risk-low-container flex items-center justify-between";
+        label.textContent = "LOW RISK";
+      }
+    }
+
+    function submitCheckup(e) {
+      e.preventDefault();
+      if (ashaOffline) {
+        queue += 1;
+        document.getElementById('queueCount').textContent = queue;
+      }
+      switchAshaTab('roster');
+    }
+
+    function openReferral(name, reason) {
+      document.getElementById('refPatientName').textContent = name;
+      document.getElementById('refReason').textContent = "Clinical Trigger: " + reason + ". Dispatch to Rampur PHC (Dr. Ananya Verma).";
+      document.getElementById('referralModal').showModal();
+    }
+
+    function confirmReferral() {
+      if (ashaOffline) {
+        queue += 1;
+        document.getElementById('queueCount').textContent = queue;
+      }
+      document.getElementById('referralModal').close();
+    }
+
+    const reviewData = {
+      priya: { badge: "High Risk", cls: "bg-risk-high-container text-on-risk-high-container", vitals: "BP 148/94 mmHg · Hb 8.6 g/dL · Weight 61.5 kg", note: "PHC Status: Referred to Dr. Ananya Verma (Pending Review)" },
+      meena: { badge: "High Risk", cls: "bg-risk-high-container text-on-risk-high-container", vitals: "BP 142/92 mmHg · Hb 9.1 g/dL · Weight 65.0 kg", note: "PHC Status: Pending PHC Review (Week 34)" },
+      sunita: { badge: "Medium", cls: "bg-risk-medium-container text-on-risk-medium-container", vitals: "BP 126/82 mmHg · Hb 9.8 g/dL · Weight 55.2 kg", note: "PHC Status: Acknowledged · IFA Supplementation Active" }
+    };
+
+    function loadAshaReview(id) {
+      const r = reviewData[id] || reviewData.priya;
+      const badge = document.getElementById('reviewBadge');
+      badge.textContent = r.badge;
+      badge.className = "inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm " + r.cls;
+      document.getElementById('reviewVitals').textContent = r.vitals;
+      document.getElementById('reviewDocNote').textContent = r.note;
+      document.getElementById('reviewSavedMsg').classList.add('hidden');
+    }
+
+    function saveAshaReview(e) {
+      e.preventDefault();
+      if (ashaOffline) {
+        queue += 1;
+        document.getElementById('queueCount').textContent = queue;
+      }
+      document.getElementById('reviewSavedMsg').classList.remove('hidden');
+    }
+
+    function searchAsha(query) {
+      const q = (query || '').trim().toLowerCase();
+      document.querySelectorAll('#ashaPatientList article').forEach(card => {
+        card.style.display = (!q || card.textContent.toLowerCase().includes(q)) ? '' : 'none';
+      });
+    }
+
+    function generateCareCard(e) {
+      e.preventDefault();
+      const name = document.getElementById('regName').value.trim() || 'Anjali Verma';
+      const age = document.getElementById('regAge').value.trim() || '25';
+      const village = document.getElementById('regVillage').value.trim() || 'Rampur';
+      const edd = document.getElementById('regEdd').value || '18 Jun 2027';
+      const abha = document.getElementById('regAbha').value.trim();
+      const code = 'MS-RMP-2026-' + Math.floor(100 + Math.random() * 899);
+
+      document.getElementById('cardMotherName').textContent = `${name} (${age}y)`;
+      document.getElementById('cardMotherMeta').textContent = `${village} · EDD ${edd}${abha ? ' · ABHA ' + abha : ''}`;
+      document.getElementById('cardUniqueCode').textContent = code;
+      document.getElementById('generatedCareCard').classList.remove('hidden');
+      if (ashaOffline) {
+        queue += 1;
+        document.getElementById('queueCount').textContent = queue;
+      }
+    }
+
+    function switchAuthTab(role) {
+      ['mother', 'asha', 'doctor'].forEach(r => {
+        const panel = document.getElementById('auth-panel-' + r);
+        const tab = document.getElementById('auth-tab-' + r);
+        if (r === role) {
+          panel.classList.remove('hidden');
+          tab.className = "py-gutter-xs px-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm";
+          tab.setAttribute('aria-selected', 'true');
+        } else {
+          panel.classList.add('hidden');
+          tab.className = "py-gutter-xs px-gutter-xs rounded-full text-light-on-surface-variant font-label text-label-sm";
+          tab.setAttribute('aria-selected', 'false');
+        }
+      });
+    }
+
+    function handleAuthSuccess(msg) {
+      const status = document.getElementById('authStatusMsg');
+      status.textContent = msg;
+      status.classList.remove('hidden');
+    }
+  </script>
+
+  <!-- Slide-over Register New Mother & Generate Care Card Drawer -->
+  <dialog id="registerMotherDrawer" aria-labelledby="regDrawerTitle" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg max-w-sm w-full text-light-on-surface">
+    <header class="flex items-start justify-between gap-gutter-sm mb-gutter-md">
+      <div>
+        <h2 id="regDrawerTitle" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Register New Mother &amp; Generate Care Card</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Instant offline-ready Maternal Care Card</p>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;registerMotherDrawer&#39;).close()" aria-label="Close registration drawer" class="w-9 h-9 rounded-full bg-light-surface-container-low flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <form onsubmit="generateCareCard(event)" class="flex flex-col gap-gutter-sm mb-gutter-md">
+      <div>
+        <label for="regName" class="block font-label text-label-sm text-light-on-surface-variant mb-gutter-xs">Mother&#39;s Name</label>
+        <input id="regName" type="text" required placeholder="e.g., Anjali Verma" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-sm font-body text-body-md">
+      </div>
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <div>
+          <label for="regAge" class="block font-label text-label-sm text-light-on-surface-variant mb-gutter-xs">Age</label>
+          <input id="regAge" type="number" required min="15" max="50" placeholder="25" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-sm font-mono text-mono-md">
+        </div>
+        <div>
+          <label for="regVillage" class="block font-label text-label-sm text-light-on-surface-variant mb-gutter-xs">Village</label>
+          <input id="regVillage" type="text" required placeholder="Rampur Ward 2" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-sm font-body text-body-md">
+        </div>
+      </div>
+      <div>
+        <label for="regPhone" class="block font-label text-label-sm text-light-on-surface-variant mb-gutter-xs">Phone Number</label>
+        <input id="regPhone" type="tel" required placeholder="+91 98765 11223" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-sm font-mono text-mono-md">
+      </div>
+      <div>
+        <label for="regEdd" class="block font-label text-label-sm text-light-on-surface-variant mb-gutter-xs">Last Menstrual Period / EDD</label>
+        <input id="regEdd" type="date" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-sm font-mono text-mono-md">
+      </div>
+      <div>
+        <label for="regAbha" class="block font-label text-label-sm text-light-on-surface-variant mb-gutter-xs">14-Digit ABHA ID (Optional)</label>
+        <input id="regAbha" type="text" maxlength="17" placeholder="91-1234-5678-9012" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-sm font-mono text-mono-md">
+      </div>
+      <button type="submit" class="min-h-[44px] w-full rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">Save &amp; Generate Care Card</button>
+    </form>
+
+    <!-- Generated Printable / Scannable Maternal Care Card -->
+    <div id="generatedCareCard" class="hidden rounded-lg border border-light-primary bg-light-primary-soft p-gutter-md flex items-center gap-gutter-md">
+      <svg viewBox="0 0 64 64" class="w-16 h-16 shrink-0 bg-light-surface-container-lowest p-1 rounded-sm border border-light-outline-variant" role="img" aria-label="Maternal Care Card QR Code">
+        <rect x="4" y="4" width="18" height="18" fill="none" stroke="#00514D" stroke-width="3"></rect>
+        <rect x="9" y="9" width="8" height="8" fill="#00514D"></rect>
+        <rect x="42" y="4" width="18" height="18" fill="none" stroke="#00514D" stroke-width="3"></rect>
+        <rect x="47" y="9" width="8" height="8" fill="#00514D"></rect>
+        <rect x="4" y="42" width="18" height="18" fill="none" stroke="#00514D" stroke-width="3"></rect>
+        <rect x="9" y="47" width="8" height="8" fill="#00514D"></rect>
+        <rect x="28" y="8" width="6" height="6" fill="#00514D"></rect>
+        <rect x="28" y="20" width="6" height="12" fill="#00514D"></rect>
+        <rect x="20" y="28" width="14" height="6" fill="#00514D"></rect>
+        <rect x="38" y="28" width="10" height="6" fill="#00514D"></rect>
+        <rect x="42" y="40" width="6" height="6" fill="#00514D"></rect>
+        <rect x="52" y="48" width="8" height="10" fill="#00514D"></rect>
+        <rect x="28" y="46" width="10" height="6" fill="#00514D"></rect>
+      </svg>
+      <div class="min-w-0 flex-1">
+        <span class="font-label text-label-sm text-light-on-primary-soft block">Maternal Care Card</span>
+        <p id="cardMotherName" class="font-title text-title-md text-light-on-surface truncate">Anjali Verma (25y)</p>
+        <p id="cardMotherMeta" class="font-body text-body-md text-light-on-surface-variant truncate">Rampur · EDD 18 Jun 2027</p>
+        <span id="cardUniqueCode" class="font-mono text-mono-sm text-light-primary font-semibold block mt-gutter-xs">MS-RMP-2026-841</span>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- AuthModal: 3-Tab Role Sign-In & Onboarding Modal -->
+  <dialog id="authModal" data-component-id="modal-auth" data-component-type="modal" data-component-variant="auth" aria-labelledby="authModalTitle" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg max-w-[440px] w-full text-light-on-surface">
+    <header class="flex items-start justify-between gap-gutter-md mb-gutter-md">
+      <div>
+        <h2 id="authModalTitle" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Sign In / Register</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Select your Aanchal role to continue</p>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;authModal&#39;).close()" aria-label="Close Sign In modal" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-light-on-surface">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <div role="tablist" aria-label="Role Authentication" class="grid grid-cols-3 gap-gutter-xs bg-light-surface-container-low p-gutter-xs rounded-full border border-light-outline-variant mb-gutter-md">
+      <button type="button" role="tab" aria-selected="true" onclick="switchAuthTab(&#39;mother&#39;)" id="auth-tab-mother" class="py-gutter-xs px-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Mother / Family</button>
+      <button type="button" role="tab" aria-selected="false" onclick="switchAuthTab(&#39;asha&#39;)" id="auth-tab-asha" class="py-gutter-xs px-gutter-xs rounded-full text-light-on-surface-variant font-label text-label-sm">ASHA Worker</button>
+      <button type="button" role="tab" aria-selected="false" onclick="switchAuthTab(&#39;doctor&#39;)" id="auth-tab-doctor" class="py-gutter-xs px-gutter-xs rounded-full text-light-on-surface-variant font-label text-label-sm">PHC Doctor</button>
+    </div>
+
+    <div id="auth-panel-mother" class="flex flex-col gap-gutter-md mb-gutter-md">
+      <div>
+        <label for="authMotherPhone" class="block font-label text-label-sm text-light-on-surface-variant mb-gutter-xs">Phone Number (No password required)</label>
+        <div class="flex gap-gutter-xs">
+          <input id="authMotherPhone" type="tel" placeholder="+91 98765 43210" class="flex-1 rounded-md border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-sm font-mono text-mono-md">
+          <button type="button" onclick="handleAuthSuccess(&#39;OTP sent to your mobile. Demo session ready!&#39;)" class="min-h-[44px] px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-sm shrink-0">Verify OTP</button>
+        </div>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <div class="h-px flex-1 bg-light-outline-variant"></div>
+        <span class="font-label text-label-sm text-light-on-surface-variant">OR</span>
+        <div class="h-px flex-1 bg-light-outline-variant"></div>
+      </div>
+      <div>
+        <label for="authCareCode" class="block font-label text-label-sm text-light-on-surface-variant mb-gutter-xs">Enter Maternal Care Card Code / Scan QR</label>
+        <div class="flex gap-gutter-xs">
+          <input id="authCareCode" type="text" placeholder="MS-RMP-2026-412" class="flex-1 rounded-md border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-sm font-mono text-mono-md">
+          <button type="button" onclick="handleAuthSuccess(&#39;Care Card linked! Opening Mother View…&#39;)" class="min-h-[44px] px-gutter-md rounded-full border border-light-primary text-light-primary font-label text-label-sm shrink-0">Link Card</button>
+        </div>
+      </div>
+    </div>
+
+    <form id="auth-panel-asha" onsubmit="event.preventDefault(); handleAuthSuccess(&#39;ASHA offline PIN verified &amp; cached locally.&#39;);" class="hidden flex flex-col gap-gutter-md mb-gutter-md">
+      <div>
+        <label for="authAshaPhone" class="block font-label text-label-sm text-light-on-surface-variant mb-gutter-xs">ASHA Mobile Number</label>
+        <input id="authAshaPhone" type="tel" placeholder="+91 94150 22310" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-sm font-mono text-mono-md">
+      </div>
+      <div>
+        <label class="block font-label text-label-sm text-light-on-surface-variant mb-gutter-xs">4-Digit Offline PIN</label>
+        <div class="grid grid-cols-4 gap-gutter-sm">
+          <input type="password" inputmode="numeric" maxlength="1" aria-label="PIN digit 1" placeholder="•" class="text-center rounded-md border border-light-outline-variant bg-light-surface py-gutter-sm font-mono text-mono-md">
+          <input type="password" inputmode="numeric" maxlength="1" aria-label="PIN digit 2" placeholder="•" class="text-center rounded-md border border-light-outline-variant bg-light-surface py-gutter-sm font-mono text-mono-md">
+          <input type="password" inputmode="numeric" maxlength="1" aria-label="PIN digit 3" placeholder="•" class="text-center rounded-md border border-light-outline-variant bg-light-surface py-gutter-sm font-mono text-mono-md">
+          <input type="password" inputmode="numeric" maxlength="1" aria-label="PIN digit 4" placeholder="•" class="text-center rounded-md border border-light-outline-variant bg-light-surface py-gutter-sm font-mono text-mono-md">
+        </div>
+        <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">Offline PIN session cached for zero-signal village visits</p>
+      </div>
+      <button type="submit" class="min-h-[44px] w-full rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">Sign In as ASHA Worker</button>
+    </form>
+
+    <form id="auth-panel-doctor" onsubmit="event.preventDefault(); handleAuthSuccess(&#39;Clinical Portal session authenticated.&#39;);" class="hidden flex flex-col gap-gutter-md mb-gutter-md">
+      <div>
+        <label for="authDocId" class="block font-label text-label-sm text-light-on-surface-variant mb-gutter-xs">Doctor Registration ID / Email</label>
+        <input id="authDocId" type="text" placeholder="dr.verma@rampur-phc.gov.in" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-sm font-body text-body-md">
+      </div>
+      <div>
+        <label for="authDocPass" class="block font-label text-label-sm text-light-on-surface-variant mb-gutter-xs">Password</label>
+        <input id="authDocPass" type="password" placeholder="••••••••" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-sm font-body text-body-md">
+      </div>
+      <button type="submit" class="min-h-[44px] w-full rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">Sign In to Clinical Portal</button>
+    </form>
+
+    <p id="authStatusMsg" class="hidden mb-gutter-sm px-gutter-sm py-gutter-xs rounded-md bg-risk-low-container text-on-risk-low-container font-label text-label-sm text-center"></p>
+
+    <footer class="pt-gutter-sm border-t border-light-outline-variant text-center">
+      <a href="../landing/Landing.html" class="font-body text-body-md text-light-primary hover:underline">Demo Mode Active — Or click any role card on the Landing Page for instant access.</a>
+    </footer>
+  </dialog>
+
+
+</body></html>
