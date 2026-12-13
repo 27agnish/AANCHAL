@@ -1,0 +1,20 @@
+# Python environments & caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Environment files (preserve .env.example templates)
+.env
+.env.*
+!.env.example
+
+# Node & Frontend build artifacts
+node_modules/
+dist/
+
+# Local backend SQLite dev DB (do not ignore teammate seeded DB under maternal-child-healthcare/data/)
+backend/*.db
+
+# OS metadata
+.DS_Store

@@ -1,0 +1,88 @@
+"""Environment-based configuration for Aanchal Backend."""
+
+from __future__ import annotations
+
+from functools import lru_cache
+from pydantic import Field, model_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+_DEV_DEFAULT_JWT_SECRET = "change-me-dev-only-aanchal-secret-key-min-32-chars"
+
+
+class Settings(BaseSettings):
+    """Runtime settings loaded from environment variables or .env."""
+
+    environment: str = Field(default="development", alias="ENVIRONMENT")
+    app_name: str = Field(
+        default="Aanchal Maternal & Child Healthcare API",
+        alias="APP_NAME",
+    )
+    host: str = Field(default="127.0.0.1", alias="HOST")
+    port: int = Field(default=8020, alias="PORT")
+
+    database_url: str = Field(
+        default="postgresql+psycopg://postgres:postgres@localhost:5432/aanchal_db",
+        alias="DATABASE_URL",
+    )
+    sql_echo: bool = Field(default=False, alias="SQL_ECHO")
+
+    cors_origins_raw: str = Field(
+        default="http://localhost:5173,http://127.0.0.1:5173,http://localhost:5174,http://127.0.0.1:5174",
+        alias="CORS_ORIGINS",
+    )
+
+    jwt_secret: str = Field(default=_DEV_DEFAULT_JWT_SECRET, alias="JWT_SECRET")
+    jwt_algorithm: str = Field(default="HS256", alias="JWT_ALGORITHM")
+    session_ttl_hours: int = Field(default=24, alias="SESSION_TTL_HOURS")
+    auth_cookie_name: str = Field(default="mch_access_token", alias="AUTH_COOKIE_NAME")
+
+    auth_service_url: str = Field(default="", alias="AUTH_SERVICE_URL")
+    ai_engine_url: str = Field(default="http://127.0.0.1:8000", alias="AI_ENGINE_URL")
+    service_timeout_seconds: float = Field(default=8.0, alias="SERVICE_TIMEOUT_SECONDS")
+
+    rate_limit_max_attempts: int = Field(default=60, alias="RATE_LIMIT_MAX_ATTEMPTS")
+    rate_limit_window_seconds: int = Field(default=60, alias="RATE_LIMIT_WINDOW_SECONDS")
+    trusted_proxies_raw: str = Field(default="", alias="TRUSTED_PROXIES")
+
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+        populate_by_name=True,
+    )
+
+    @property
+    def is_production(self) -> bool:
+        return self.environment.strip().lower() == "production"
+
+    @property
+    def cors_origins(self) -> list[str]:
+        origins = [o.strip() for o in self.cors_origins_raw.split(",") if o.strip()]
+        if self.is_production and "*" in origins:
+            raise ValueError("Wildcard '*' CORS origin is forbidden in production.")
+        return origins or ["http://localhost:5173"]
+
+    @property
+    def trusted_proxies(self) -> set[str]:
+        return {p.strip() for p in self.trusted_proxies_raw.split(",") if p.strip()}
+
+    @model_validator(mode="after")
+    def validate_production_security(self) -> "Settings":
+        if self.jwt_algorithm.upper() != "HS256":
+            raise ValueError("Only HS256 JWT signing is supported.")
+        if self.is_production:
+            if (
+                not self.jwt_secret
+                or self.jwt_secret == _DEV_DEFAULT_JWT_SECRET
+                or len(self.jwt_secret) < 32
+            ):
+                raise ValueError(
+                    "Production startup blocked: JWT_SECRET must be set to a strong >=32-char secret."
+                )
+        return self
+
+
+@lru_cache(maxsize=1)
+def get_settings() -> Settings:
+    """Return cached application settings."""
+    return Settings()

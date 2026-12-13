@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maternal &amp; Child Healthcare — Auth &amp; Notifications Module Harness</title>
+  <link rel="stylesheet" href="/features/shared/mch-modules.css" />
+  <style>
+    body {
+      margin: 0;
+      background: var(--mch-bg);
+      color: var(--mch-text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    .mch-topbar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--mch-border-light);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .mch-brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--mch-teal-dark);
+    }
+    .mch-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .mch-main {
+      max-width: 980px;
+      margin: 28px auto;
+      padding: 0 16px 40px;
+    }
+  </style>
+</head>
+<body>
+  <header class="mch-topbar">
+    <div>
+      <div class="mch-brand">Maternal &amp; Child Healthcare — Module Harness</div>
+      <div style="font-size: 0.8rem; color: var(--mch-text-muted);">
+        Isolated Auth &amp; RBAC + Smart Notifications (KIIT 4th Hackathon 2027)
+      </div>
+    </div>
+    <nav class="mch-nav-actions" aria-label="Module navigation">
+      <div id="mch-bell-mount"></div>
+      <button type="button" id="nav-auth-btn" class="mch-btn mch-btn--secondary mch-btn--sm">Sign In</button>
+      <button type="button" id="nav-notif-btn" class="mch-btn mch-btn--secondary mch-btn--sm" hidden>Notifications</button>
+      <button type="button" id="nav-staff-guard-btn" class="mch-btn mch-btn--secondary mch-btn--sm" hidden>Test Staff Guard</button>
+      <button type="button" id="nav-logout-btn" class="mch-btn mch-btn--danger mch-btn--sm" hidden>Sign Out</button>
+    </nav>
+  </header>
+
+  <main class="mch-main">
+    <div id="mch-offline-banner" class="mch-banner mch-banner--warn" hidden>
+      Offline cached session active (read-only UI preview). Server checks resume automatically when online.
+    </div>
+    <div id="mch-view-root" class="mch-module-root"></div>
+  </main>
+
+  <script type="module">
+    import { authClient } from "/features/auth/auth-client.js";
+    import { renderLoginForm } from "/features/auth/login-form.js";
+    import { renderRegisterForm } from "/features/auth/register-form.js";
+    import { renderForgotPasswordForm } from "/features/auth/forgot-password-form.js";
+    import { renderProtectedRoute } from "/features/auth/protected-route.js";
+    import { mountNotificationBell } from "/features/notifications/notification-bell.js";
+    import { renderNotificationCenter } from "/features/notifications/notification-center.js";
+
+    const viewRoot = document.getElementById("mch-view-root");
+    const bellMount = document.getElementById("mch-bell-mount");
+    const offlineBanner = document.getElementById("mch-offline-banner");
+    const navAuthBtn = document.getElementById("nav-auth-btn");
+    const navNotifBtn = document.getElementById("nav-notif-btn");
+    const navStaffBtn = document.getElementById("nav-staff-guard-btn");
+    const navLogoutBtn = document.getElementById("nav-logout-btn");
+
+    let bellHandle = null;
+    let currentView = "login";
+
+    function syncTopbar(state) {
+      const loggedIn = Boolean(state.user);
+      offlineBanner.hidden = !state.isOfflineCachedSession;
+      navAuthBtn.hidden = loggedIn;
+      navNotifBtn.hidden = !loggedIn;
+      navStaffBtn.hidden = !loggedIn;
+      navLogoutBtn.hidden = !loggedIn;
+
+      if (loggedIn && !bellHandle) {
+        bellHandle = mountNotificationBell(bellMount, {
+          onOpenCenter: () => navigate("notifications"),
+        });
+      } else if (!loggedIn) {
+        bellHandle = null;
+        bellMount.innerHTML = "";
+      }
+    }
+
+    function navigate(view) {
+      currentView = view;
+      const { user } = authClient.getState();
+
+      if (view === "login") {
+        renderLoginForm(viewRoot, {
+          onSuccess: () => navigate("notifications"),
+          onNavigateRegister: () => navigate("register"),
+          onNavigateForgot: () => navigate("forgot"),
+        });
+      } else if (view === "register") {
+        renderRegisterForm(viewRoot, {
+          onSuccess: () => navigate("notifications"),
+          onNavigateLogin: () => navigate("login"),
+        });
+      } else if (view === "forgot") {
+        renderForgotPasswordForm(viewRoot, {
+          onSuccess: () => navigate("login"),
+          onBackToLogin: () => navigate("login"),
+        });
+      } else if (view === "notifications") {
+        renderProtectedRoute(viewRoot, {
+          allowedRoles: ["MOTHER", "ASHA", "DOCTOR", "ADMIN"],
+          fallbackPath: "#/login",
+          onNavigate: () => navigate("login"),
+          renderAuthorized: (container, { user: authUser }) => {
+            renderNotificationCenter(container, {
+              user: authUser,
+              onUnreadCountChange: (count) => {
+                if (bellHandle) bellHandle.setUnreadCount(count);
+              },
+            });
+          },
+        });
+      } else if (view === "staff-guard") {
+        renderProtectedRoute(viewRoot, {
+          allowedRoles: ["ASHA", "DOCTOR", "ADMIN"],
+          fallbackPath: "#/login",
+          onNavigate: (path) => navigate(path === "#/login" ? "login" : "notifications"),
+          renderAuthorized: (container, { user: authUser }) => {
+            container.innerHTML = `
+              <div class="mch-card">
+                <span class="mch-badge mch-badge--delivered" style="margin-bottom: 10px;">RBAC Guard Passed</span>
+                <h2 class="mch-title">Staff-Only Route Access Verified</h2>
+                <p class="mch-subtitle">
+                  Signed in as <strong>${authUser.fullName}</strong> (${authUser.role}).
+                </p>
+                <button type="button" id="back-to-notif" class="mch-btn mch-btn--primary">Back to Notifications</button>
+              </div>
+            `;
+            container.querySelector("#back-to-notif").addEventListener("click", () => navigate("notifications"));
+          },
+        });
+      }
+    }
+
+    authClient.onUnauthenticated = () => navigate("login");
+    authClient.subscribe(syncTopbar);
+
+    navAuthBtn.addEventListener("click", () => navigate("login"));
+    navNotifBtn.addEventListener("click", () => navigate("notifications"));
+    navStaffBtn.addEventListener("click", () => navigate("staff-guard"));
+    navLogoutBtn.addEventListener("click", async () => {
+      await authClient.logout();
+      navigate("login");
+    });
+
+    authClient.hydrateSession().then(({ user }) => {
+      navigate(user ? "notifications" : "login");
+    });
+  </script>
+</body>
+</html>
