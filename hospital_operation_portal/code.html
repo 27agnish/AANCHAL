@@ -1,0 +1,341 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital Operation Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'risk-high': '#B91C1C',
+        'on-risk-high': '#FFFFFF',
+        'risk-high-container': '#FEE2E2',
+        'on-risk-high-container': '#7F1D1D',
+        'risk-medium': '#B45309',
+        'on-risk-medium': '#FFFFFF',
+        'risk-medium-container': '#FEF3C7',
+        'on-risk-medium-container': '#78350F',
+        'risk-low': '#047857',
+        'on-risk-low': '#FFFFFF',
+        'risk-low-container': '#D1FAE5',
+        'on-risk-low-container': '#064E3B',
+        'light-primary': '#00514D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F6B66',
+        'light-on-primary-container': '#9BE9E2',
+        'light-primary-soft': '#E8F3F1',
+        'light-on-primary-soft': '#003734',
+        'light-secondary': '#A23E18',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBCF',
+        'light-on-secondary-container': '#5C1900',
+        'light-tertiary': '#95000B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDAD6',
+        'light-on-tertiary-container': '#690005',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-surface': '#F4F5F6',
+        'light-surface-warm': '#FFFBF7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F3',
+        'light-surface-container': '#EBEEED',
+        'light-surface-container-high': '#E0E3E2',
+        'light-on-surface': '#181C1C',
+        'light-on-surface-variant': '#3F4947',
+        'light-outline': '#6F7978',
+        'light-outline-variant': '#BEC9C7',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Outfit"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Outfit:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Page Title -->
+  <div class="bg-light-surface-container-lowest border-b border-light-outline-variant">
+    <div class="max-w-[1280px] mx-auto px-gutter-lg py-gutter-sm">
+      <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface block">Hospital Operation Portal</span>
+    </div>
+  </div>
+
+  <!-- Location Bar -->
+  <div class="bg-light-surface-container-low border-b border-light-outline-variant">
+    <div class="max-w-[1280px] mx-auto px-gutter-lg py-gutter-xs flex flex-wrap items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-xs">
+        <span class="material-symbols-outlined text-light-primary text-[18px]" aria-hidden="true">location_on</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">District Hospital Sadar · Maternal &amp; Neonatal Wing</span>
+      </div>
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">GPS 26.8240° N, 80.9890° E · Linked to 4 PHCs</span>
+    </div>
+  </div>
+
+  <main class="flex-1 max-w-[1280px] w-full mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+    <!-- 4 Hospital Capacity KPI Cards -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Maternity Beds Free</span>
+        <div class="flex items-baseline justify-between gap-gutter-xs">
+          <span id="bedsFree" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary tabular-nums">6 / 24</span>
+          <button type="button" onclick="adjustBeds(1)" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm">+1 Free</button>
+        </div>
+      </div>
+
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">NICU Incubators</span>
+        <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">3 / 8</span>
+      </div>
+
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Blood Bank (O- / B+)</span>
+        <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-secondary tabular-nums">14 Units</span>
+      </div>
+
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Incoming 108 / Transfers</span>
+        <span id="incomingCount" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-risk-high tabular-nums">3</span>
+      </div>
+    </section>
+
+    <!-- Split Workspace: Incoming Referrals & Emergency Intake (7 cols) + Ward & Specialist Roster (5 cols) -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+      <!-- Left: Incoming Hospital Intake Queue (7 cols) -->
+      <div class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Incoming Emergency &amp; PHC Transfers</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Live referrals from Rampur PHC, Sitapur CHC, and 108 Ambulances.</p>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <button type="button" onclick="filterIntake(&#39;all&#39;)" class="intake-filter px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm" data-filter="all">All</button>
+            <button type="button" onclick="filterIntake(&#39;sos&#39;)" class="intake-filter px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm" data-filter="sos">108 SOS</button>
+            <button type="button" onclick="filterIntake(&#39;phc&#39;)" class="intake-filter px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm" data-filter="phc">PHC Transfer</button>
+          </div>
+        </div>
+
+        <div id="intakeList" class="flex flex-col gap-gutter-sm">
+          <!-- Case 1 -->
+          <article data-type="sos" class="rounded-md border border-light-outline-variant bg-light-surface p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex flex-wrap items-start justify-between gap-gutter-sm">
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Radha Verma (29y · Week 39)</h2>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">108 Ambulance · ETA 8 mins · Active Labor</p>
+              </div>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-risk-high-container text-on-risk-high-container font-label text-label-sm">Emergency 108</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">BP 150/96 mmHg · Previous C-section · Requires immediate Labor Room / OT-1 prep.</p>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-surface-container-high">
+              <span id="intake-status-radha" data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Awaiting Bed Assignment</span>
+              <button type="button" onclick="selectIntake(&#39;Radha Verma&#39;, &#39;Labor Room 2 / OT-1&#39;, &#39;radha&#39;)" class="min-h-[40px] px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Assign Bed</button>
+            </div>
+          </article>
+
+          <!-- Case 2 -->
+          <article data-type="phc" class="rounded-md border border-light-outline-variant bg-light-surface p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex flex-wrap items-start justify-between gap-gutter-sm">
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Priya Devi (28y · Week 28)</h2>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">From Rampur PHC (9.4 km) · Dr. Ananya Verma</p>
+              </div>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-risk-high-container text-on-risk-high-container font-label text-label-sm">High-Risk Transfer</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">BP 148/94 mmHg · Hb 8.6 g/dL · Pre-eclampsia observation &amp; IV iron evaluation.</p>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-surface-container-high">
+              <span id="intake-status-priya" data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Awaiting Bed Assignment</span>
+              <button type="button" onclick="selectIntake(&#39;Priya Devi&#39;, &#39;High-Risk Maternity Ward&#39;, &#39;priya&#39;)" class="min-h-[40px] px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Assign Bed</button>
+            </div>
+          </article>
+
+          <!-- Case 3 -->
+          <article data-type="phc" class="rounded-md border border-light-outline-variant bg-light-surface p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex flex-wrap items-start justify-between gap-gutter-sm">
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Meena Kumari (31y · Week 34)</h2>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">From Sitapur CHC (6.1 km) · Dr. Rajeshwar</p>
+              </div>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-risk-medium-container text-on-risk-medium-container font-label text-label-sm">PHC Transfer</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">BP 142/92 mmHg · Hb 9.1 g/dL · Scheduled Doppler scan &amp; OB consult.</p>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-surface-container-high">
+              <span id="intake-status-meena" data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Awaiting Bed Assignment</span>
+              <button type="button" onclick="selectIntake(&#39;Meena Kumari&#39;, &#39;Maternity Observation Bay&#39;, &#39;meena&#39;)" class="min-h-[40px] px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Assign Bed</button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Right: Admission & Specialist Duty Roster (5 cols) -->
+      <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+
+        <!-- Ward & Bed Admission Panel -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="border-b border-light-surface-container-high pb-gutter-sm">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Bed &amp; Ward Admission</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Confirm ward readiness and notify the referring PHC.</p>
+          </div>
+
+          <form onsubmit="confirmAdmission(event)" class="flex flex-col gap-gutter-sm">
+            <div>
+              <label for="admitPatient" class="block font-label text-label-sm text-light-on-surface-variant mb-gutter-xs">Selected Patient</label>
+              <input id="admitPatient" type="text" value="Radha Verma" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-sm font-body text-body-md">
+            </div>
+
+            <div>
+              <label for="admitWard" class="block font-label text-label-sm text-light-on-surface-variant mb-gutter-xs">Assign Ward / Unit</label>
+              <select id="admitWard" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-sm font-body text-body-md">
+                <option>Labor Room 2 / OT-1</option>
+                <option>High-Risk Maternity Ward</option>
+                <option>NICU Bay B</option>
+                <option>Maternity Observation Bay</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="admitDoctor" class="block font-label text-label-sm text-light-on-surface-variant mb-gutter-xs">Attending Specialist</label>
+              <select id="admitDoctor" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-sm font-body text-body-md">
+                <option>Dr. Kavita Rao (OB-GYN · OT-1)</option>
+                <option>Dr. S. K. Mishra (Neonatology · NICU)</option>
+                <option>Dr. Ritu Sharma (Anesthesia)</option>
+              </select>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+              <span id="admitConfirmMsg" class="hidden font-label text-label-sm text-risk-low">Bed assigned &amp; PHC notified</span>
+              <button type="submit" class="ml-auto min-h-[44px] px-gutter-lg rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">Confirm Admission</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- On-Duty Specialists -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">On-Duty Specialists</h2>
+          <div class="flex items-center justify-between p-gutter-sm rounded-md bg-light-surface-container-low">
+            <div>
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Dr. Kavita Rao</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Senior OB-GYN · OT-1</p>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-risk-low-container text-on-risk-low-container font-label text-label-sm">On Duty</span>
+          </div>
+          <div class="flex items-center justify-between p-gutter-sm rounded-md bg-light-surface-container-low">
+            <div>
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Dr. S. K. Mishra</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Neonatologist · NICU</p>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-risk-low-container text-on-risk-low-container font-label text-label-sm">On Duty</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let beds = 6;
+    let activeKey = 'radha';
+
+    function adjustBeds(delta) {
+      beds = Math.max(0, Math.min(24, beds + delta));
+      document.getElementById('bedsFree').textContent = `${beds} / 24`;
+    }
+
+    function filterIntake(mode) {
+      document.querySelectorAll('#intakeList article').forEach(card => {
+        card.style.display = (mode === 'all' || card.dataset.type === mode) ? '' : 'none';
+      });
+      document.querySelectorAll('.intake-filter').forEach(btn => {
+        btn.className = (btn.dataset.filter === mode)
+          ? "intake-filter px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm"
+          : "intake-filter px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm";
+      });
+    }
+
+    function selectIntake(name, ward, key) {
+      activeKey = key;
+      document.getElementById('admitPatient').value = name;
+      document.getElementById('admitWard').value = ward;
+      document.getElementById('admitConfirmMsg').classList.add('hidden');
+    }
+
+    function confirmAdmission(e) {
+      e.preventDefault();
+      const statusEl = document.getElementById('intake-status-' + activeKey);
+      if (statusEl && !statusEl.textContent.includes('Admitted')) {
+        const ward = document.getElementById('admitWard').value;
+        statusEl.textContent = `Admitted · ${ward}`;
+        statusEl.className = "font-label text-label-sm text-risk-low";
+        adjustBeds(-1);
+        const inc = document.getElementById('incomingCount');
+        inc.textContent = Math.max(0, Number(inc.textContent) - 1);
+      }
+      document.getElementById('admitConfirmMsg').classList.remove('hidden');
+    }
+  </script>
+
+
+</body></html>
