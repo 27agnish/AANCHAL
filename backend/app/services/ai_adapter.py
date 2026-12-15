@@ -16,6 +16,33 @@ CLINICAL_DISCLAIMER = (
     "Automated clinical decision-support screening pending doctor review. Not a medical diagnosis."
 )
 
+# Static metadata fallback matching AI_engine/app/constants.py (does not require external LLM keys)
+SUPPORTED_LANGUAGES_FALLBACK: list[dict[str, str]] = [
+    {"code": "en", "name": "English", "nativeName": "English"},
+    {"code": "as", "name": "Assamese", "nativeName": "অসমীয়া"},
+    {"code": "bn", "name": "Bengali", "nativeName": "বাংলা"},
+    {"code": "brx", "name": "Bodo", "nativeName": "बड़ो"},
+    {"code": "doi", "name": "Dogri", "nativeName": "डोगरी"},
+    {"code": "gu", "name": "Gujarati", "nativeName": "ગુજરાતી"},
+    {"code": "hi", "name": "Hindi", "nativeName": "हिन्दी"},
+    {"code": "kn", "name": "Kannada", "nativeName": "ಕನ್ನಡ"},
+    {"code": "ks", "name": "Kashmiri", "nativeName": "कॉशुर"},
+    {"code": "kok", "name": "Konkani", "nativeName": "कोंकणी"},
+    {"code": "mai", "name": "Maithili", "nativeName": "मैथिली"},
+    {"code": "ml", "name": "Malayalam", "nativeName": "മലയാളം"},
+    {"code": "mni", "name": "Manipuri", "nativeName": "মৈতৈলোন্"},
+    {"code": "mr", "name": "Marathi", "nativeName": "मराठी"},
+    {"code": "ne", "name": "Nepali", "nativeName": "नेपाली"},
+    {"code": "or", "name": "Odia", "nativeName": "ଓଡ଼ିଆ"},
+    {"code": "pa", "name": "Punjabi", "nativeName": "ਪੰਜਾਬੀ"},
+    {"code": "sa", "name": "Sanskrit", "nativeName": "संस्कृतम्"},
+    {"code": "sat", "name": "Santali", "nativeName": "ᱥᱟᱱᱛᱟᱲᱤ"},
+    {"code": "sd", "name": "Sindhi", "nativeName": "सिन्धी"},
+    {"code": "ta", "name": "Tamil", "nativeName": "தமிழ்"},
+    {"code": "te", "name": "Telugu", "nativeName": "తెలుగు"},
+    {"code": "ur", "name": "Urdu", "nativeName": "اردو"},
+]
+
 
 class AiEngineAdapter:
     """Client adapter for AI engine endpoints without duplicating AI logic."""
@@ -52,27 +79,26 @@ class AiEngineAdapter:
 
     @staticmethod
     async def list_languages() -> dict[str, Any]:
+        """Fetch supported languages from AI Engine, with reliable static metadata fallback."""
         base = AiEngineAdapter._base_url()
         if not base:
-            raise ApiError(
-                503,
-                "AI_ENGINE_UNAVAILABLE",
-                "AI language metadata service is currently unavailable.",
-            )
+            return {"languages": SUPPORTED_LANGUAGES_FALLBACK, "source": "backend-fallback"}
         settings = get_settings()
         url = f"{base}/api/v1/ai/languages"
         try:
-            async with httpx.AsyncClient(timeout=settings.service_timeout_seconds) as client:
+            timeout = min(float(settings.service_timeout_seconds), 3.0)
+            async with httpx.AsyncClient(timeout=timeout) as client:
                 resp = await client.get(url)
                 resp.raise_for_status()
-                return resp.json()
+                data = resp.json()
+                if isinstance(data, dict) and data.get("languages"):
+                    return data
         except Exception as exc:
-            logger.warning("AI engine languages lookup failed: %s", type(exc).__name__)
-            raise ApiError(
-                503,
-                "AI_ENGINE_UNAVAILABLE",
-                "AI language metadata service is currently unavailable.",
-            ) from exc
+            logger.warning(
+                "AI engine languages lookup unavailable (%s); serving fallback language list.",
+                type(exc).__name__,
+            )
+        return {"languages": SUPPORTED_LANGUAGES_FALLBACK, "source": "backend-fallback"}
 
     @staticmethod
     async def evaluate_risk_score(payload: dict[str, Any]) -> dict[str, Any] | None:

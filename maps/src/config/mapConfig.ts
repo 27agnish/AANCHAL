@@ -20,6 +20,13 @@ export const MAP_CONFIG = {
   osmTileUrl: String(env.VITE_OSM_TILE_URL || 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'),
   osmAttribution:
     '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors',
+  // OSM-derived CDN backup basemap used only if primary tile.openstreetmap.org fails (e.g. network block)
+  fallbackTileUrl: String(
+    env.VITE_FALLBACK_TILE_URL ??
+      'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png'
+  ).trim(),
+  fallbackAttribution:
+    '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener noreferrer">CARTO</a>',
   defaultCenter: {
     lat: Number(env.VITE_DEFAULT_LAT) || 26.8467,
     lng: Number(env.VITE_DEFAULT_LNG) || 80.9462,

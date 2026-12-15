@@ -7,7 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import Settings, get_settings
 from app.core.exceptions import register_exception_handlers, success_response
-from app.database.session import check_db_connectivity
+from app.database.session import check_db_connectivity, check_schema_ready
 from app.routers import (
     ai_router,
     auth_router,
@@ -64,12 +64,14 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.get("/api/health", tags=["Health"])
     def health_check():
         db_ok = check_db_connectivity()
+        schema_ok = check_schema_ready() if db_ok else False
         return success_response(
             {
-                "status": "ok" if db_ok else "degraded",
+                "status": "ok" if (db_ok and schema_ok) else "degraded",
                 "service": cfg.app_name,
                 "environment": cfg.environment,
                 "database": "connected" if db_ok else "unreachable",
+                "schemaReady": schema_ok,
             }
         )
 

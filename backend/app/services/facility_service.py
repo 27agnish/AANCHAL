@@ -91,30 +91,30 @@ def hospital_to_dict(
 ) -> dict[str, Any]:
     fac = hosp.facility
     dist: float | None = None
-    if origin_lat is not None and origin_lng is not None:
+    if fac is not None and origin_lat is not None and origin_lng is not None:
         dist = haversine_km(origin_lat, origin_lng, fac.latitude, fac.longitude)
 
-    beds = [bed_to_dict(b) for b in hosp.beds]
+    beds = [bed_to_dict(b) for b in (hosp.beds or [])]
     return {
         "id": hosp.id,
         "facilityId": hosp.facility_id,
         "hospitalCode": hosp.hospital_code,
         "registrationNumber": hosp.registration_number,
-        "name": fac.name,
-        "facilityType": fac.facility_type,
-        "address": fac.address,
-        "district": fac.district,
-        "latitude": fac.latitude,
-        "longitude": fac.longitude,
-        "contactPhone": fac.contact_phone,
-        "emergencyPhone": fac.emergency_phone,
+        "name": fac.name if fac else hosp.hospital_code,
+        "facilityType": fac.facility_type if fac else "GOV_HOSPITAL",
+        "address": fac.address if fac else "",
+        "district": fac.district if fac else "",
+        "latitude": fac.latitude if fac else 0.0,
+        "longitude": fac.longitude if fac else 0.0,
+        "contactPhone": fac.contact_phone if fac else "",
+        "emergencyPhone": fac.emergency_phone if fac else None,
         "maternityWardCount": hosp.maternity_ward_count,
         "nicuIncubatorCount": hosp.nicu_incubator_count,
         "bloodBankUnits": hosp.blood_bank_units,
         "ambulancesReady": hosp.ambulances_ready,
         "onDutySpecialists": list(hosp.on_duty_specialists or []),
         "beds": beds,
-        "totalAvailableBeds": sum(b.available_beds for b in hosp.beds),
+        "totalAvailableBeds": sum(b.available_beds for b in (hosp.beds or [])),
         "distanceKm": dist,
     }
 

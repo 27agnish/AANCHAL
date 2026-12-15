@@ -72,35 +72,58 @@ export function HealthcareMap({
   onGetDirections,
   onBookFacility,
 }: HealthcareMapProps) {
-  const [tileLoadFailed, setTileLoadFailed] = useState(false);
+  const [tileSource, setTileSource] = useState<'primary' | 'fallback' | 'failed'>('primary');
   const [tileRetryKey, setTileRetryKey] = useState(0);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const handleOnline = () => {
-      setTileLoadFailed(false);
+      setTileSource('primary');
+      setTileRetryKey((k) => k + 1);
     };
     window.addEventListener('online', handleOnline);
     return () => window.removeEventListener('online', handleOnline);
   }, []);
+
+  const handleTileError = () => {
+    const isOffline = typeof navigator !== 'undefined' && navigator.onLine === false;
+    setTileSource((prev) => {
+      if (prev === 'primary' && !isOffline && MAP_CONFIG.fallbackTileUrl) {
+        return 'fallback';
+      }
+      return 'failed';
+    });
+  };
 
   const safeCenter = isValidCoordinates(center) ? center : MAP_CONFIG.defaultCenter;
   const validFacilities = facilities.filter((f) =>
     isValidCoordinates({ lat: f.latitude, lng: f.longitude })
   );
 
+  const activeTileUrl =
+    tileSource === 'fallback' ? MAP_CONFIG.fallbackTileUrl : MAP_CONFIG.osmTileUrl;
+  const activeAttribution =
+    tileSource === 'fallback' ? MAP_CONFIG.fallbackAttribution : MAP_CONFIG.osmAttribution;
+
   return (
     <div className="aanchal-map-container" role="region" aria-label="Interactive Healthcare Facility Map">
-      {tileLoadFailed && (
+      {tileSource === 'fallback' && (
         <div className="aanchal-map-tile-alert" role="status">
           <span>
-            OpenStreetMap background tiles could not load. Facility pins and distances remain usable; check internet connectivity.
+            Primary OpenStreetMap tiles could not be reached; switched to OpenStreetMap-compatible backup basemap.
+          </span>
+        </div>
+      )}
+      {tileSource === 'failed' && (
+        <div className="aanchal-map-tile-alert" role="status">
+          <span>
+            Map background tiles could not load. Facility pins, GPS, and distances remain usable; check network connectivity.
           </span>
           <button
             type="button"
             className="aanchal-link-btn"
             onClick={() => {
-              setTileLoadFailed(false);
+              setTileSource('primary');
               setTileRetryKey((k) => k + 1);
             }}
           >
@@ -114,19 +137,20 @@ export function HealthcareMap({
         scrollWheelZoom={true}
         className="aanchal-leaflet-map"
       >
-        {/* OSM Tile Usage Policy: standard zoom cap, no retina multiplier bursts, full attribution */}
-        <TileLayer
-          key={tileRetryKey}
-          url={MAP_CONFIG.osmTileUrl}
-          attribution={MAP_CONFIG.osmAttribution}
-          maxZoom={18}
-          detectRetina={false}
-          keepBuffer={2}
-          eventHandlers={{
-            tileerror: () => setTileLoadFailed(true),
-            tileload: () => setTileLoadFailed(false),
-          }}
-        />
+        {/* OSM Tile Usage Policy: standard zoom cap, no retina multiplier bursts, bounded fallback & full attribution */}
+        {tileSource !== 'failed' && (
+          <TileLayer
+            key={`${tileSource}-${tileRetryKey}`}
+            url={activeTileUrl}
+            attribution={activeAttribution}
+            maxZoom={18}
+            detectRetina={false}
+            keepBuffer={2}
+            eventHandlers={{
+              tileerror: handleTileError,
+            }}
+          />
+        )}
 
         <MapViewportController
           center={safeCenter}

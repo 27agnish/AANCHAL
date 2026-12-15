@@ -21,10 +21,20 @@ def test_production_rejects_wildcard_cors():
     cfg = Settings(
         ENVIRONMENT="production",
         JWT_SECRET="a-very-strong-production-secret-32-chars-minimum",
+        DATABASE_URL="postgresql+psycopg://postgres:postgres@localhost:5432/aanchal_db",
         CORS_ORIGINS="*",
     )
     with pytest.raises(ValueError, match="Wildcard"):
         _ = cfg.cors_origins
+
+
+def test_production_rejects_sqlite_database():
+    with pytest.raises(ValueError, match="SQLite"):
+        Settings(
+            ENVIRONMENT="production",
+            JWT_SECRET="a-very-strong-production-secret-32-chars-minimum",
+            DATABASE_URL="sqlite:///./aanchal_dev.db",
+        )
 
 
 def test_scrypt_password_and_jwt_roundtrip():
@@ -75,3 +85,20 @@ def test_all_14_core_tables_registered_in_metadata():
         "sync_idempotency_logs",
     }
     assert expected.issubset(set(Base.metadata.tables.keys()))
+
+
+def test_database_url_normalization_for_postgres_and_relative_sqlite():
+    from app.database.session import normalize_database_url
+
+    assert normalize_database_url("postgres://u:p@host:5432/db") == "postgresql+psycopg://u:p@host:5432/db"
+    assert normalize_database_url("postgresql://u:p@host:5432/db") == "postgresql+psycopg://u:p@host:5432/db"
+    norm_sqlite = normalize_database_url("sqlite:///./aanchal_dev.db")
+    assert norm_sqlite.startswith("sqlite:///") and norm_sqlite.endswith("/backend/aanchal_dev.db")
+
+
+def test_ai_languages_returns_200_fallback_when_ai_engine_offline(client):
+    res = client.get("/api/ai/languages")
+    assert res.status_code == 200
+    body = res.json()
+    assert body["success"] is True
+    assert len(body["data"]["languages"]) >= 22

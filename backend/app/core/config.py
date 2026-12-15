@@ -3,10 +3,16 @@
 from __future__ import annotations
 
 from functools import lru_cache
+from pathlib import Path
 from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+_BACKEND_DIR = Path(__file__).resolve().parents[2]
 _DEV_DEFAULT_JWT_SECRET = "change-me-dev-only-aanchal-secret-key-min-32-chars"
+_DEV_DEFAULT_JWT_SECRETS = {
+    _DEV_DEFAULT_JWT_SECRET,
+    "kiit-hackathon-2027-mch-dev-secret-change-in-production",
+}
 
 
 class Settings(BaseSettings):
@@ -45,7 +51,7 @@ class Settings(BaseSettings):
     trusted_proxies_raw: str = Field(default="", alias="TRUSTED_PROXIES")
 
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=(str(_BACKEND_DIR / ".env"), ".env"),
         env_file_encoding="utf-8",
         extra="ignore",
         populate_by_name=True,
@@ -73,7 +79,7 @@ class Settings(BaseSettings):
         if self.is_production:
             if (
                 not self.jwt_secret
-                or self.jwt_secret == _DEV_DEFAULT_JWT_SECRET
+                or self.jwt_secret in _DEV_DEFAULT_JWT_SECRETS
                 or len(self.jwt_secret) < 32
             ):
                 raise ValueError(
