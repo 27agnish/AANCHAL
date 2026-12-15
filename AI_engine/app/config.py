@@ -32,8 +32,14 @@ class Settings(BaseSettings):
     )
 
     @property
+    def is_production(self) -> bool:
+        return self.app_env.strip().lower() == "production"
+
+    @property
     def cors_origins(self) -> list[str]:
         origins = [item.strip() for item in self.cors_origins_raw.split(",") if item.strip()]
+        if self.is_production and "*" in origins:
+            raise ValueError("Wildcard '*' CORS origin is forbidden in production.")
         return origins or ["http://localhost:5173"]
 
     @property

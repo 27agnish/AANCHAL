@@ -16,5 +16,6 @@ dist/
 # Local backend SQLite dev DB (do not ignore teammate seeded DB under maternal-child-healthcare/data/)
 backend/*.db
 
-# OS metadata
+# OS metadata & local deployment cache
 .DS_Store
+.vercel/

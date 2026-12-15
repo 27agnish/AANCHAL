@@ -21,9 +21,21 @@ class AiEngineAdapter:
     """Client adapter for AI engine endpoints without duplicating AI logic."""
 
     @staticmethod
+    def _base_url() -> str:
+        return get_settings().ai_engine_url.strip().rstrip("/")
+
+    @staticmethod
     async def health() -> dict[str, Any]:
+        base = AiEngineAdapter._base_url()
+        if not base:
+            return {
+                "status": "unconfigured",
+                "service": "AI Engine",
+                "mode": "unavailable",
+                "clinicalDisclaimer": CLINICAL_DISCLAIMER,
+            }
         settings = get_settings()
-        url = f"{settings.ai_engine_url.rstrip('/')}/api/v1/ai/health"
+        url = f"{base}/api/v1/ai/health"
         try:
             async with httpx.AsyncClient(timeout=settings.service_timeout_seconds) as client:
                 resp = await client.get(url)
@@ -40,8 +52,15 @@ class AiEngineAdapter:
 
     @staticmethod
     async def list_languages() -> dict[str, Any]:
+        base = AiEngineAdapter._base_url()
+        if not base:
+            raise ApiError(
+                503,
+                "AI_ENGINE_UNAVAILABLE",
+                "AI language metadata service is currently unavailable.",
+            )
         settings = get_settings()
-        url = f"{settings.ai_engine_url.rstrip('/')}/api/v1/ai/languages"
+        url = f"{base}/api/v1/ai/languages"
         try:
             async with httpx.AsyncClient(timeout=settings.service_timeout_seconds) as client:
                 resp = await client.get(url)
@@ -61,8 +80,11 @@ class AiEngineAdapter:
         Call POST /api/v1/ai/risk-score on the existing AI engine.
         Returns None when AI engine is unreachable so callers can apply safe pending screening.
         """
+        base = AiEngineAdapter._base_url()
+        if not base:
+            return None
         settings = get_settings()
-        url = f"{settings.ai_engine_url.rstrip('/')}/api/v1/ai/risk-score"
+        url = f"{base}/api/v1/ai/risk-score"
         try:
             async with httpx.AsyncClient(timeout=settings.service_timeout_seconds) as client:
                 resp = await client.post(url, json=payload)
@@ -85,8 +107,15 @@ class AiEngineAdapter:
     @staticmethod
     async def ask_assistant(payload: dict[str, Any]) -> dict[str, Any]:
         """Call POST /api/v1/ai/assistant with strict non-diagnostic safety framing."""
+        base = AiEngineAdapter._base_url()
+        if not base:
+            raise ApiError(
+                503,
+                "AI_ENGINE_UNAVAILABLE",
+                "Health assistant service is temporarily unavailable. If you have any danger signs, tap Emergency SOS or call 108 immediately.",
+            )
         settings = get_settings()
-        url = f"{settings.ai_engine_url.rstrip('/')}/api/v1/ai/assistant"
+        url = f"{base}/api/v1/ai/assistant"
         try:
             async with httpx.AsyncClient(timeout=settings.service_timeout_seconds) as client:
                 resp = await client.post(url, json=payload)
@@ -109,8 +138,11 @@ class AiEngineAdapter:
     @staticmethod
     async def generate_referral_summary(payload: dict[str, Any]) -> dict[str, Any] | None:
         """Call POST /api/v1/ai/referral-summary on the existing AI engine."""
+        base = AiEngineAdapter._base_url()
+        if not base:
+            return None
         settings = get_settings()
-        url = f"{settings.ai_engine_url.rstrip('/')}/api/v1/ai/referral-summary"
+        url = f"{base}/api/v1/ai/referral-summary"
         try:
             async with httpx.AsyncClient(timeout=settings.service_timeout_seconds) as client:
                 resp = await client.post(url, json=payload)

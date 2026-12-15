@@ -42,7 +42,7 @@ async function requestJson<T>(
       body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
     });
   } catch {
-    throw new ApiRequestError(503, 'NETWORK_ERROR', 'Unable to reach the Aanchal backend (:8020).');
+    throw new ApiRequestError(503, 'NETWORK_ERROR', 'Unable to reach the Aanchal backend service.');
   }
 
   const json = await res.json().catch(() => ({}));

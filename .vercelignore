@@ -1,0 +1,39 @@
+# Keep local virtual environments, caches, SQLite DBs, tests, and non-Vercel modules out of serverless bundles
+.git/
+.pytest_cache/
+**/__pycache__/
+**/*.pyc
+
+backend/.venv/
+backend/aanchal_dev.db
+backend/tests/
+
+AI_engine/tests/
+AI_engine/frontend_reference/
+
+frontend/node_modules/
+frontend/dist/
+frontend/tests/
+frontend/prototypes/
+
+maps/tests/
+
+# Isolated Auth & Notifications service uses local SQLite and must be hosted persistently off-Vercel
+maternal-child-healthcare/
+
+# Duplicate root static HTML prototypes & developer utilities
+aanchal_landing_role_portal/
+asha_worker/
+booking/
+hospital_operation_portal/
+mother/
+phc_doctor/
+database/docker-compose.yml
+docs/
+scripts/
+
+# Local environment secrets and macOS metadata
+.env
+**/.env
+.DS_Store
+**/.DS_Store

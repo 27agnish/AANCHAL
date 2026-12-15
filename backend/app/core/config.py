@@ -79,6 +79,10 @@ class Settings(BaseSettings):
                 raise ValueError(
                     "Production startup blocked: JWT_SECRET must be set to a strong >=32-char secret."
                 )
+            if self.database_url.strip().lower().startswith("sqlite"):
+                raise ValueError(
+                    "Production startup blocked: SQLite is not supported in production. Configure PostgreSQL DATABASE_URL."
+                )
         return self
 
 

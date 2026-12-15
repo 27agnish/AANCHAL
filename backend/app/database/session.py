@@ -4,9 +4,11 @@ from __future__ import annotations
 
 from collections.abc import Iterator
 from functools import lru_cache
+import os
 
 from sqlalchemy import Engine, create_engine, text
 from sqlalchemy.orm import Session, sessionmaker
+from sqlalchemy.pool import NullPool
 
 from app.core.config import get_settings
 
@@ -17,13 +19,16 @@ def get_engine(database_url: str | None = None) -> Engine:
     settings = get_settings()
     url = database_url or settings.database_url
     connect_args: dict[str, object] = {}
+    kwargs: dict[str, object] = {"echo": settings.sql_echo, "pool_pre_ping": True}
     if url.startswith("sqlite"):
         connect_args["check_same_thread"] = False
+    elif os.getenv("VERCEL") or os.getenv("SERVERLESS") == "1":
+        # Serverless functions must not hold persistent QueuePool connections across invocations.
+        kwargs["poolclass"] = NullPool
     return create_engine(
         url,
-        echo=settings.sql_echo,
-        pool_pre_ping=True,
         connect_args=connect_args,
+        **kwargs,
     )
 
 

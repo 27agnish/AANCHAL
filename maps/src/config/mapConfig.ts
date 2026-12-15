@@ -7,8 +7,14 @@ const env = ((typeof import.meta !== 'undefined' && import.meta.env) || {}) as R
   unknown
 >;
 
+const defaultApiBaseUrl = import.meta.env?.PROD ? '' : 'http://127.0.0.1:8020';
+const configuredApiBaseUrl =
+  typeof env.VITE_API_BASE_URL === 'string' && env.VITE_API_BASE_URL.trim()
+    ? env.VITE_API_BASE_URL
+    : defaultApiBaseUrl;
+
 export const MAP_CONFIG = {
-  apiBaseUrl: String(env.VITE_API_BASE_URL || 'http://127.0.0.1:8020').replace(/\/+$/, ''),
+  apiBaseUrl: String(configuredApiBaseUrl).replace(/\/+$/, ''),
   osrmBaseUrl: String(env.VITE_OSRM_BASE_URL || 'https://router.project-osrm.org').replace(/\/+$/, ''),
   // Standard OSM tile URL with explicit attribution & conservative zoom/retry behavior per OSM Tile Usage Policy
   osmTileUrl: String(env.VITE_OSM_TILE_URL || 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'),
