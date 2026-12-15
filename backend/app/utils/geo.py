@@ -8,11 +8,11 @@ EARTH_RADIUS_KM = 6371.0
 
 
 def validate_coordinates(latitude: float, longitude: float) -> tuple[float, float]:
-    """Validate WGS84 latitude/longitude bounds."""
-    if not (-90.0 <= latitude <= 90.0):
-        raise ValueError("Latitude must be between -90 and 90 degrees.")
-    if not (-180.0 <= longitude <= 180.0):
-        raise ValueError("Longitude must be between -180 and 180 degrees.")
+    """Validate finite WGS84 latitude/longitude bounds."""
+    if not math.isfinite(latitude) or not (-90.0 <= latitude <= 90.0):
+        raise ValueError("Latitude must be a finite number between -90 and 90 degrees.")
+    if not math.isfinite(longitude) or not (-180.0 <= longitude <= 180.0):
+        raise ValueError("Longitude must be a finite number between -180 and 180 degrees.")
     return float(latitude), float(longitude)
 
 

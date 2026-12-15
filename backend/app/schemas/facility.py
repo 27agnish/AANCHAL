@@ -149,3 +149,4 @@ class HospitalOut(BaseModel):
     beds: list[HospitalBedOut] = Field(default_factory=list)
     totalAvailableBeds: int
     distanceKm: float | None = None
+    distanceKm: float | None = None

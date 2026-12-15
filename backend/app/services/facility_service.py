@@ -57,7 +57,7 @@ def facility_to_dict(
     hospital_id: str | None = None
     if fac.hospital is not None:
         hospital_id = fac.hospital.id
-        total_avail_beds = sum(b.available_beds for b in fac.hospital.beds)
+        total_avail_beds = sum((b.available_beds or 0) for b in (fac.hospital.beds or []))
 
     return {
         "id": fac.id,
@@ -153,7 +153,15 @@ class FacilityService:
         for fac in rows:
             if search_lower:
                 haystack = " ".join(
-                    [fac.name, fac.address, fac.village_or_city, fac.district, *list(fac.services or [])]
+                    str(part)
+                    for part in [
+                        fac.name,
+                        fac.address,
+                        fac.village_or_city,
+                        fac.district,
+                        *list(fac.services or []),
+                    ]
+                    if part
                 ).lower()
                 if search_lower not in haystack:
                     continue

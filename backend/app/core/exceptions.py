@@ -101,7 +101,7 @@ def register_exception_handlers(app: FastAPI) -> None:
 
     @app.exception_handler(SQLAlchemyError)
     async def handle_db_error(_request: Request, exc: SQLAlchemyError) -> JSONResponse:
-        logger.error("Database error encountered: %s", type(exc).__name__)
+        logger.exception("Database error encountered (%s): %s", type(exc).__name__, exc)
         return error_response(
             500,
             "DATABASE_ERROR",
@@ -110,7 +110,7 @@ def register_exception_handlers(app: FastAPI) -> None:
 
     @app.exception_handler(Exception)
     async def handle_unexpected_error(_request: Request, exc: Exception) -> JSONResponse:
-        logger.error("Unhandled server error: %s", type(exc).__name__)
+        logger.exception("Unhandled server error (%s): %s", type(exc).__name__, exc)
         return error_response(
             500,
             "INTERNAL_SERVER_ERROR",
