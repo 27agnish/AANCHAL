@@ -1,0 +1,22 @@
+{
+  "authModalTitle": "سائن ان / رجسٹریشن",
+  "authModalSub": "جاری رکھنے کے لیے اپنا آنچل کردار منتخب کریں",
+  "authCloseAria": "سائن ان ونڈو بند کریں",
+  "authRoleTabAria": "کردار کی توثیق",
+  "authTabMother": "ماں / خاندان",
+  "authTabAsha": "آشا ورکر",
+  "authTabDoctor": "PHC ڈاکٹر",
+  "motherPhoneLabel": "فون نمبر (پاس ورڈ درکار نہیں)",
+  "verifyOtp": "OTP کی تصدیق کریں",
+  "careCardPrompt": "زچگی کیئر کارڈ کوڈ درج کریں / QR اسکین کریں",
+  "linkCard": "کارڈ منسلک کریں",
+  "ashaPhoneLabel": "آشا موبائل نمبر",
+  "offlinePinLabel": "4 ہندسوں کا آف لائن PIN",
+  "pinDigitAria": "PIN ہندسہ {{num}}",
+  "offlinePinNote": "بغیر سگنل دیہی دوروں کے لیے آف لائن PIN سیشن محفوظ",
+  "signInAshaBtn": "آشا ورکر کے طور پر سائن ان کریں",
+  "doctorIdLabel": "ڈاکٹر رجسٹریشن ID / ای میل",
+  "passwordLabel": "پاس ورڈ",
+  "signInClinicalBtn": "کلینیکل پورٹل میں سائن ان کریں",
+  "demoModeFooter": "ڈیمو موڈ فعال — فوری رسائی کے لیے لینڈنگ صفحے پر کسی بھی کردار کارڈ پر کلک کریں۔"
+}

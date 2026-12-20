@@ -1,0 +1,20 @@
+{
+  "enterIdentifierPassword": "मोबायल/ईमेल आनी पासवर्ड घालात.",
+  "signInFailed": "साइन इन अपेशी जालें.",
+  "signInLinkCareCard": "आवय जतनाय कार्ड जोडपाक पयलीं साइन इन करात.",
+  "unableLinkCareCard": "केअर कार्ड जोडूंक जमलें ना.",
+  "signInFirstSos": "पयलीं साइन इन करात (वा वयर 108 अॅम्ब्युलन्साक कॉल करात)",
+  "unableLogSos": "SOS नोंद करूंक जमलें ना; रोखडें 108 क कॉल करात",
+  "selectFacilityFirst": "पयलीं नकासो वा वळेरेंतल्यान भलायकी केंद्र निवडात.",
+  "signInBookAppointment": "भेट बुक करपाक उपकार करून भूमिका पोर्टला वरवीं (आवय वा आशा खातें) साइन इन करात.",
+  "noMotherProfile": "साइन-इन केल्ल्या खात्या खातीर आवय प्रोफाइल मेळ्ळें ना. पयलीं नोंदणी करात वा केअर कार्ड जोडात.",
+  "unableConfirmAppointment": "भेटीची खात्री करपाक जमलें ना.",
+  "unableLoadFacilities": "बॅकएंडा कडल्यान भलायकी केंद्रां लोड करपाक जमलीं नात: {{message}}",
+  "serverUnreachable": "सर्व्हर उपलब्ध ना",
+  "geolocationUnsupported": "जिओलोकेशन आदार ना",
+  "geolocationDeniedStatus": "स्थान परवानगी नकारली",
+  "geolocationUnavailableStatus": "स्थान उपलब्ध ना",
+  "geolocationDeniedOrigin": "स्थान परवानगी नकारली — नोंदणीकृत केंद्रां दाखयतात (परत यत्ना खातीर म्हजें थळ दाबात)",
+  "geolocationUnavailableOrigin": "स्थान उपलब्ध ना — नोंदणीकृत भलायकी केंद्रां दाखयतात",
+  "consultPhcDoctor": "तुमच्या PHC दोतोरा कडेन विचारपूस करात."
+}

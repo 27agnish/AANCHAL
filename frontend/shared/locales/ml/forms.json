@@ -1,0 +1,22 @@
+{
+  "authModalTitle": "സൈൻ ഇൻ / രജിസ്റ്റർ",
+  "authModalSub": "തുടരാൻ നിങ്ങളുടെ ആഞ്ചൽ റോൾ തിരഞ്ഞെടുക്കുക",
+  "authCloseAria": "സൈൻ ഇൻ വിൻഡോ അടയ്ക്കുക",
+  "authRoleTabAria": "റോൾ പ്രാമാണീകരണം",
+  "authTabMother": "അമ്മ / കുടുംബം",
+  "authTabAsha": "ആശാ വർക്കർ",
+  "authTabDoctor": "PHC ഡോക്ടർ",
+  "motherPhoneLabel": "ഫോൺ നമ്പർ (പാസ്‌വേഡ് ആവശ്യമില്ല)",
+  "verifyOtp": "OTP പരിശോധിക്കുക",
+  "careCardPrompt": "മാതൃ കെയർ കാർഡ് കോഡ് നൽകുക / QR സ്കാൻ",
+  "linkCard": "കാർഡ് ബന്ധിപ്പിക്കുക",
+  "ashaPhoneLabel": "ആശ മൊബൈൽ നമ്പർ",
+  "offlinePinLabel": "4-അക്ക ഓഫ്‌ലൈൻ PIN",
+  "pinDigitAria": "PIN അക്കം {{num}}",
+  "offlinePinNote": "സിഗ്നലില്ലാത്ത ഗ്രാമസന്ദർശനങ്ങൾക്കായി ഓഫ്‌ലൈൻ PIN സൂക്ഷിച്ചു",
+  "signInAshaBtn": "ആശാ വർക്കറായി സൈൻ ഇൻ ചെയ്യുക",
+  "doctorIdLabel": "ഡോക്ടർ രജിസ്ട്രേഷൻ ID / ഇമെയിൽ",
+  "passwordLabel": "പാസ്‌വേഡ്",
+  "signInClinicalBtn": "ക്ലിനിക്കൽ പോർട്ടലിലേക്ക് സൈൻ ഇൻ ചെയ്യുക",
+  "demoModeFooter": "ഡെമോ മോഡ് സജീവം — ഉടനടി പ്രവേശിക്കാൻ ലാൻഡിംഗ് പേജിലെ ഏതെങ്കിലും റോൾ കാർഡിൽ ക്ലിക്ക് ചെയ്യുക."
+}

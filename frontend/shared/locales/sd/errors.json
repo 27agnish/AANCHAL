@@ -1,0 +1,20 @@
+{
+  "enterIdentifierPassword": "मोबाइल/ईमेल ऐं पासवर्ड लिखो।",
+  "signInFailed": "साइन इन नाकाम थ्यो।",
+  "signInLinkCareCard": "मातृ केयर कार्ड जोड़ण लाइ पहिरियां पासवर्ड/OTP सां साइन इन कयो।",
+  "unableLinkCareCard": "केयर कार्ड जोड़े न सघियासीं।",
+  "signInFirstSos": "पहिरियां साइन इन कयो (या मथे 108 एम्बुलेंस दबाइयो)",
+  "unableLogSos": "SOS दर्ज न थी सघ्यो; तुरंत 108 कॉल कयो",
+  "selectFacilityFirst": "पहिरियां नक़्शे या सूचि मां सेहत केंद्र चूंडियो।",
+  "signInBookAppointment": "अपॉइंटमेंट बुक करण लाइ किरदार पोर्टल (माउ या आशा खाते) मां साइन इन कयो।",
+  "noMotherProfile": "साइन इन खाते लाइ माउ प्रोफ़ाइल न मिली। पहिरियां रजिस्टर या केयर कार्ड क्लेम कयो।",
+  "unableConfirmAppointment": "अपॉइंटमेंट पकी न थी सघी।",
+  "unableLoadFacilities": "बैकएंड मां सेहत केंद्र लोड न थी सघिया: {{message}}",
+  "serverUnreachable": "सर्वर पहुंच खां बाहिर",
+  "geolocationUnsupported": "जगह जी सेवा समर्थित नाहि",
+  "geolocationDeniedStatus": "जगह जी इजाज़त न मिली",
+  "geolocationUnavailableStatus": "जगह उपलब्ध नाहि",
+  "geolocationDeniedOrigin": "जगह जी इजाज़त न मिली — दर्ज केंद्र डिखाया वेंदनि (वरी कोशिश लाइ मुंहिंजी जगह दबाइयो)",
+  "geolocationUnavailableOrigin": "जगह उपलब्ध नाहि — दर्ज सेहत केंद्र डिखाया वेंदनि",
+  "consultPhcDoctor": "पंहिंजे PHC डॉक्टर सां सलाह कयो।"
+}

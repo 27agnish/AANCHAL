@@ -1,0 +1,22 @@
+{
+  "authModalTitle": "साइन इन / रजिस्टर",
+  "authModalSub": "अगिते वधण लाइ पंहिंजो आँचल किरदार चूंडियो",
+  "authCloseAria": "साइन इन बंद कयो",
+  "authRoleTabAria": "किरदार प्रमाणीकरण",
+  "authTabMother": "माउ / खानदान",
+  "authTabAsha": "आशा कार्यकर्ता",
+  "authTabDoctor": "PHC डॉक्टर",
+  "motherPhoneLabel": "फोन नंबर (पासवर्ड जी ज़रूरत न)",
+  "verifyOtp": "OTP जांची पको कयो",
+  "careCardPrompt": "मातृ केयर कार्ड कोड लिखो / QR स्कैन कयो",
+  "linkCard": "कार्ड जोड़ियो",
+  "ashaPhoneLabel": "आशा मोबाइल नंबर",
+  "offlinePinLabel": "4-अंकनि वारो ऑफ़लाइन PIN",
+  "pinDigitAria": "PIN अंक {{num}}",
+  "offlinePinNote": "बिना नेटवर्क वारे गोठनि लाइ ऑफ़लाइन PIN सत्र सहेजियल",
+  "signInAshaBtn": "आशा कार्यकर्ता तौर साइन इन कयो",
+  "doctorIdLabel": "डॉक्टर रजिस्ट्रेशन ID / ईमेल",
+  "passwordLabel": "पासवर्ड",
+  "signInClinicalBtn": "क्लिनिकल पोर्टल में साइन इन कयो",
+  "demoModeFooter": "डेमो मोड सक्रिय — या तुरंत पहुंच लाइ लैंडिंग पेज ते किंहिं बि किरदार कार्ड ते क्लिक कयो।"
+}

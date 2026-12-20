@@ -1,0 +1,12 @@
+{
+  "reviewSavedQueued": "समीक्षा बचाई ते कतार च रक्खी",
+  "otpSentDemo": "तुंदे मोबाइल पर OTP भेजेआ गेआ। डेमो सत्र तैयार!",
+  "careCardLinkedDemo": "केयर कार्ड जुड़ी गेआ! माँ दर्श खुल्ला करदा ऐ…",
+  "ashaPinCachedDemo": "आशा ऑफलाइन PIN परखेआ ते स्थानीय थाह्र बचाया।",
+  "doctorSessionDemo": "क्लिनिकल पोर्टल सत्र प्रमाणित।",
+  "signedInAs": "{{name}} ({{role}}) रूप च साइन इन होआ।",
+  "careCardLinkedApi": "केयर कार्ड {{code}} तुंदे खाते कन्नै जुड़ी गेआ।",
+  "sosAlertSent": "नेड़ले PHC गी SOS चेतावनी भेजी गेई",
+  "appointmentConfirmed": "{{facility}} च मुलाकात पक्की होई ({{token}})।",
+  "scheduled": "तय कीता"
+}

@@ -1,0 +1,22 @@
+{
+  "authModalTitle": "ছাইন ইন / পঞ্জীয়ন",
+  "authModalSub": "আগবাঢ়িবলৈ আপোনাৰ আঁচল ভূমিকা বাছনি কৰক",
+  "authCloseAria": "ছাইন ইন মডাল বন্ধ কৰক",
+  "authRoleTabAria": "ভূমিকা প্ৰমাণীকৰণ",
+  "authTabMother": "মাতৃ / পৰিয়াল",
+  "authTabAsha": "আশা কৰ্মী",
+  "authTabDoctor": "PHC চিকিৎসক",
+  "motherPhoneLabel": "ফোন নম্বৰ (পাছৱৰ্ডৰ প্ৰয়োজন নাই)",
+  "verifyOtp": "OTP পৰীক্ষা কৰক",
+  "careCardPrompt": "মাতৃ কেয়াৰ কাৰ্ড ক'ড দিয়ক / QR স্কেন কৰক",
+  "linkCard": "কাৰ্ড সংযুক্ত কৰক",
+  "ashaPhoneLabel": "আশা ম'বাইল নম্বৰ",
+  "offlinePinLabel": "৪-অংকৰ অফলাইন PIN",
+  "pinDigitAria": "PIN অংক {{num}}",
+  "offlinePinNote": "নেটৱৰ্ক নথকা গাঁও ভ্ৰমণৰ বাবে অফলাইন PIN ছেচন সংৰক্ষিত",
+  "signInAshaBtn": "আশা কৰ্মী হিচাপে ছাইন ইন কৰক",
+  "doctorIdLabel": "চিকিৎসক পঞ্জীয়ন ID / ইমেইল",
+  "passwordLabel": "পাছৱৰ্ড",
+  "signInClinicalBtn": "ক্লিনিকেল প'ৰ্টেলত ছাইন ইন কৰক",
+  "demoModeFooter": "ডেমো ম'ড সক্ৰিয় — তৎক্ষণাত প্ৰৱেশৰ বাবে লেণ্ডিং পৃষ্ঠাৰ যিকোনো ভূমিকা কাৰ্ডত ক্লিক কৰক।"
+}

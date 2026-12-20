@@ -1,12 +1,14 @@
 <!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hospital Operation Portal</title>
+  <title data-i18n="hospital:pageTitle">Hospital Operation Portal</title>
   <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="stylesheet" href="../shared/tailwind.css">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Outfit:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Noto+Nastaliq+Urdu:wght@400;600;700&amp;family=Noto+Sans+Arabic:wght@400;500;600;700&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=Noto+Sans+Gujarati:wght@400;500;600;700&amp;family=Noto+Sans+Gurmukhi:wght@400;500;600;700&amp;family=Noto+Sans+Kannada:wght@400;500;600;700&amp;family=Noto+Sans+Malayalam:wght@400;500;600;700&amp;family=Noto+Sans+Ol+Chiki:wght@400;600;700&amp;family=Noto+Sans+Oriya:wght@400;500;600;700&amp;family=Noto+Sans+Tamil:wght@400;500;600;700&amp;family=Noto+Sans+Telugu:wght@400;500;600;700&amp;family=Outfit:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="../shared/i18next.min.js"></script>
+  <script src="../shared/i18n.js"></script>
   <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
@@ -16,8 +18,14 @@
     <div class="max-w-[1280px] mx-auto px-gutter-lg py-gutter-sm">
       <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
         <div class="flex items-center gap-gutter-sm">
-          <a href="../aanchal_landing_role_portal/code.html" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-primary hover:bg-light-primary-soft">← Role Portal</a>
-          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface block">Hospital Operation Portal</span>
+          <a href="../aanchal_landing_role_portal/code.html" data-i18n="common:rolePortalBack" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-primary hover:bg-light-primary-soft">← Role Portal</a>
+          <span data-design-text-token="title-md" data-i18n="hospital:headerTitle" class="font-headline text-title-md text-light-on-surface block">Hospital Operation Portal</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <label for="hospitalLang" data-i18n="common:selectLanguageLabel" class="sr-only">Select Language</label>
+          <select id="hospitalLang" data-aanchal-lang-select="1" aria-label="Select Language" data-i18n-aria="common:selectLanguageLabel" class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm text-light-on-surface focus:outline-light-primary">
+            <option value="en">English</option>
+          </select>
         </div>
       </div>
     </div>
@@ -28,9 +36,9 @@
     <div class="max-w-[1280px] mx-auto px-gutter-lg py-gutter-xs flex flex-wrap items-center justify-between gap-gutter-sm">
       <div class="flex items-center gap-gutter-xs">
         <span class="material-symbols-outlined text-light-primary text-[18px]" aria-hidden="true">location_on</span>
-        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">District Hospital Sadar · Maternal &amp; Neonatal Wing</span>
+        <span data-design-text-token="label-sm" data-i18n="hospital:locationBanner" class="font-label text-label-sm text-light-on-surface">District Hospital Sadar · Maternal &amp; Neonatal Wing</span>
       </div>
-      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">GPS 26.8240° N, 80.9890° E · Linked to 4 PHCs</span>
+      <span data-design-text-token="mono-sm" data-i18n="hospital:gpsBanner" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">GPS 26.8240° N, 80.9890° E · Linked to 4 PHCs</span>
     </div>
   </div>
 
@@ -39,25 +47,25 @@
     <!-- 4 Hospital Capacity KPI Cards -->
     <section class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
       <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
-        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Maternity Beds Free</span>
+        <span data-design-text-token="label-sm" data-i18n="hospital:maternityBedsFree" class="font-label text-label-sm text-light-on-surface-variant">Maternity Beds Free</span>
         <div class="flex items-baseline justify-between gap-gutter-xs">
           <span id="bedsFree" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary tabular-nums">6 / 24</span>
-          <button type="button" onclick="adjustBeds(1)" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm">+1 Free</button>
+          <button type="button" onclick="adjustBeds(1)" data-i18n="hospital:plusOneFree" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm">+1 Free</button>
         </div>
       </div>
 
       <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
-        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">NICU Incubators</span>
+        <span data-design-text-token="label-sm" data-i18n="hospital:nicuIncubators" class="font-label text-label-sm text-light-on-surface-variant">NICU Incubators</span>
         <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">3 / 8</span>
       </div>
 
       <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
-        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Blood Bank (O- / B+)</span>
-        <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-secondary tabular-nums">14 Units</span>
+        <span data-design-text-token="label-sm" data-i18n="hospital:bloodBank" class="font-label text-label-sm text-light-on-surface-variant">Blood Bank (O- / B+)</span>
+        <span data-design-text-token="headline-lg" data-i18n="hospital:units" data-i18n-vars='{"count":14}' class="font-headline text-headline-lg text-light-secondary tabular-nums">14 Units</span>
       </div>
 
       <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
-        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Incoming 108 / Transfers</span>
+        <span data-design-text-token="label-sm" data-i18n="hospital:incomingTransfersKpi" class="font-label text-label-sm text-light-on-surface-variant">Incoming 108 / Transfers</span>
         <span id="incomingCount" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-risk-high tabular-nums">3</span>
       </div>
     </section>
@@ -69,13 +77,13 @@
       <div class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
         <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
           <div>
-            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Incoming Emergency &amp; PHC Transfers</h1>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Live referrals from Rampur PHC, Sitapur CHC, and 108 Ambulances.</p>
+            <h1 data-design-text-token="headline-md" data-i18n="hospital:intakeTitle" class="font-headline text-headline-md text-light-on-surface">Incoming Emergency &amp; PHC Transfers</h1>
+            <p data-design-text-token="body-md" data-i18n="hospital:intakeSub" class="font-body text-body-md text-light-on-surface-variant">Live referrals from Rampur PHC, Sitapur CHC, and 108 Ambulances.</p>
           </div>
           <div class="flex items-center gap-gutter-xs">
-            <button type="button" onclick="filterIntake(&#39;all&#39;)" class="intake-filter px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm" data-filter="all">All</button>
-            <button type="button" onclick="filterIntake(&#39;sos&#39;)" class="intake-filter px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm" data-filter="sos">108 SOS</button>
-            <button type="button" onclick="filterIntake(&#39;phc&#39;)" class="intake-filter px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm" data-filter="phc">PHC Transfer</button>
+            <button type="button" onclick="filterIntake(&#39;all&#39;)" data-i18n="hospital:filterAll" class="intake-filter px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm" data-filter="all">All</button>
+            <button type="button" onclick="filterIntake(&#39;sos&#39;)" data-i18n="hospital:filterSos" class="intake-filter px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm" data-filter="sos">108 SOS</button>
+            <button type="button" onclick="filterIntake(&#39;phc&#39;)" data-i18n="hospital:filterPhc" class="intake-filter px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm" data-filter="phc">PHC Transfer</button>
           </div>
         </div>
 
@@ -84,15 +92,15 @@
           <article data-type="sos" class="rounded-md border border-light-outline-variant bg-light-surface p-gutter-md flex flex-col gap-gutter-sm">
             <div class="flex flex-wrap items-start justify-between gap-gutter-sm">
               <div>
-                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Radha Verma (29y · Week 39)</h2>
-                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">108 Ambulance · ETA 8 mins · Active Labor</p>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Radha Verma (29y · <span data-i18n="common:weekShort" data-i18n-vars='{"weeks":39}'>Week 39</span>)</h2>
+                <p data-design-text-token="mono-sm" data-i18n="hospital:radhaSub" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">108 Ambulance · ETA 8 mins · Active Labor</p>
               </div>
-              <span class="px-gutter-sm py-gutter-xs rounded-full bg-risk-high-container text-on-risk-high-container font-label text-label-sm">Emergency 108</span>
+              <span data-i18n="hospital:badgeEmergency108" class="px-gutter-sm py-gutter-xs rounded-full bg-risk-high-container text-on-risk-high-container font-label text-label-sm">Emergency 108</span>
             </div>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">BP 150/96 mmHg · Previous C-section · Requires immediate Labor Room / OT-1 prep.</p>
+            <p data-design-text-token="body-md" data-i18n="hospital:radhaDesc" class="font-body text-body-md text-light-on-surface">BP 150/96 mmHg · Previous C-section · Requires immediate Labor Room / OT-1 prep.</p>
             <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-surface-container-high">
-              <span id="intake-status-radha" data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Awaiting Bed Assignment</span>
-              <button type="button" onclick="selectIntake(&#39;Radha Verma&#39;, &#39;Labor Room 2 / OT-1&#39;, &#39;radha&#39;)" class="min-h-[40px] px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Assign Bed</button>
+              <span id="intake-status-radha" data-admitted="0" data-i18n="hospital:awaitingBed" data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Awaiting Bed Assignment</span>
+              <button type="button" onclick="selectIntake(&#39;Radha Verma&#39;, &#39;Labor Room 2 / OT-1&#39;, &#39;radha&#39;)" data-i18n="hospital:assignBedBtn" class="min-h-[40px] px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Assign Bed</button>
             </div>
           </article>
 
@@ -100,15 +108,15 @@
           <article data-type="phc" class="rounded-md border border-light-outline-variant bg-light-surface p-gutter-md flex flex-col gap-gutter-sm">
             <div class="flex flex-wrap items-start justify-between gap-gutter-sm">
               <div>
-                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Priya Devi (28y · Week 28)</h2>
-                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">From Rampur PHC (9.4 km) · Dr. Ananya Verma</p>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Priya Devi (28y · <span data-i18n="common:weekShort" data-i18n-vars='{"weeks":28}'>Week 28</span>)</h2>
+                <p data-design-text-token="mono-sm" data-i18n="hospital:priyaSub" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">From Rampur PHC (9.4 km) · Dr. Ananya Verma</p>
               </div>
-              <span class="px-gutter-sm py-gutter-xs rounded-full bg-risk-high-container text-on-risk-high-container font-label text-label-sm">High-Risk Transfer</span>
+              <span data-i18n="hospital:badgeHighRiskTransfer" class="px-gutter-sm py-gutter-xs rounded-full bg-risk-high-container text-on-risk-high-container font-label text-label-sm">High-Risk Transfer</span>
             </div>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">BP 148/94 mmHg · Hb 8.6 g/dL · Pre-eclampsia observation &amp; IV iron evaluation.</p>
+            <p data-design-text-token="body-md" data-i18n="hospital:priyaDesc" class="font-body text-body-md text-light-on-surface">BP 148/94 mmHg · Hb 8.6 g/dL · Pre-eclampsia observation &amp; IV iron evaluation.</p>
             <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-surface-container-high">
-              <span id="intake-status-priya" data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Awaiting Bed Assignment</span>
-              <button type="button" onclick="selectIntake(&#39;Priya Devi&#39;, &#39;High-Risk Maternity Ward&#39;, &#39;priya&#39;)" class="min-h-[40px] px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Assign Bed</button>
+              <span id="intake-status-priya" data-admitted="0" data-i18n="hospital:awaitingBed" data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Awaiting Bed Assignment</span>
+              <button type="button" onclick="selectIntake(&#39;Priya Devi&#39;, &#39;High-Risk Maternity Ward&#39;, &#39;priya&#39;)" data-i18n="hospital:assignBedBtn" class="min-h-[40px] px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Assign Bed</button>
             </div>
           </article>
 
@@ -116,15 +124,15 @@
           <article data-type="phc" class="rounded-md border border-light-outline-variant bg-light-surface p-gutter-md flex flex-col gap-gutter-sm">
             <div class="flex flex-wrap items-start justify-between gap-gutter-sm">
               <div>
-                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Meena Kumari (31y · Week 34)</h2>
-                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">From Sitapur CHC (6.1 km) · Dr. Rajeshwar</p>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Meena Kumari (31y · <span data-i18n="common:weekShort" data-i18n-vars='{"weeks":34}'>Week 34</span>)</h2>
+                <p data-design-text-token="mono-sm" data-i18n="hospital:meenaSub" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">From Sitapur CHC (6.1 km) · Dr. Rajeshwar</p>
               </div>
-              <span class="px-gutter-sm py-gutter-xs rounded-full bg-risk-medium-container text-on-risk-medium-container font-label text-label-sm">PHC Transfer</span>
+              <span data-i18n="hospital:filterPhc" class="px-gutter-sm py-gutter-xs rounded-full bg-risk-medium-container text-on-risk-medium-container font-label text-label-sm">PHC Transfer</span>
             </div>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">BP 142/92 mmHg · Hb 9.1 g/dL · Scheduled Doppler scan &amp; OB consult.</p>
+            <p data-design-text-token="body-md" data-i18n="hospital:meenaDesc" class="font-body text-body-md text-light-on-surface">BP 142/92 mmHg · Hb 9.1 g/dL · Scheduled Doppler scan &amp; OB consult.</p>
             <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-surface-container-high">
-              <span id="intake-status-meena" data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Awaiting Bed Assignment</span>
-              <button type="button" onclick="selectIntake(&#39;Meena Kumari&#39;, &#39;Maternity Observation Bay&#39;, &#39;meena&#39;)" class="min-h-[40px] px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Assign Bed</button>
+              <span id="intake-status-meena" data-admitted="0" data-i18n="hospital:awaitingBed" data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Awaiting Bed Assignment</span>
+              <button type="button" onclick="selectIntake(&#39;Meena Kumari&#39;, &#39;Maternity Observation Bay&#39;, &#39;meena&#39;)" data-i18n="hospital:assignBedBtn" class="min-h-[40px] px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Assign Bed</button>
             </div>
           </article>
         </div>
@@ -136,58 +144,58 @@
         <!-- Ward & Bed Admission Panel -->
         <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
           <div class="border-b border-light-surface-container-high pb-gutter-sm">
-            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Bed &amp; Ward Admission</h2>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Confirm ward readiness and notify the referring PHC.</p>
+            <h2 data-design-text-token="headline-md" data-i18n="hospital:admissionTitle" class="font-headline text-headline-md text-light-on-surface">Bed &amp; Ward Admission</h2>
+            <p data-design-text-token="body-md" data-i18n="hospital:admissionSub" class="font-body text-body-md text-light-on-surface-variant">Confirm ward readiness and notify the referring PHC.</p>
           </div>
 
           <form onsubmit="confirmAdmission(event)" class="flex flex-col gap-gutter-sm">
             <div>
-              <label for="admitPatient" class="block font-label text-label-sm text-light-on-surface-variant mb-gutter-xs">Selected Patient</label>
+              <label for="admitPatient" data-i18n="hospital:selectedPatientLabel" class="block font-label text-label-sm text-light-on-surface-variant mb-gutter-xs">Selected Patient</label>
               <input id="admitPatient" type="text" value="Radha Verma" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-sm font-body text-body-md">
             </div>
 
             <div>
-              <label for="admitWard" class="block font-label text-label-sm text-light-on-surface-variant mb-gutter-xs">Assign Ward / Unit</label>
+              <label for="admitWard" data-i18n="hospital:assignWardLabel" class="block font-label text-label-sm text-light-on-surface-variant mb-gutter-xs">Assign Ward / Unit</label>
               <select id="admitWard" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-sm font-body text-body-md">
-                <option>Labor Room 2 / OT-1</option>
-                <option>High-Risk Maternity Ward</option>
-                <option>NICU Bay B</option>
-                <option>Maternity Observation Bay</option>
+                <option value="Labor Room 2 / OT-1" data-i18n-opt="hospital:wardLaborOt">Labor Room 2 / OT-1</option>
+                <option value="High-Risk Maternity Ward" data-i18n-opt="hospital:wardHighRisk">High-Risk Maternity Ward</option>
+                <option value="NICU Bay B" data-i18n-opt="hospital:wardNicu">NICU Bay B</option>
+                <option value="Maternity Observation Bay" data-i18n-opt="hospital:wardObs">Maternity Observation Bay</option>
               </select>
             </div>
 
             <div>
-              <label for="admitDoctor" class="block font-label text-label-sm text-light-on-surface-variant mb-gutter-xs">Attending Specialist</label>
+              <label for="admitDoctor" data-i18n="hospital:attendingSpecialistLabel" class="block font-label text-label-sm text-light-on-surface-variant mb-gutter-xs">Attending Specialist</label>
               <select id="admitDoctor" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-sm font-body text-body-md">
-                <option>Dr. Kavita Rao (OB-GYN · OT-1)</option>
-                <option>Dr. S. K. Mishra (Neonatology · NICU)</option>
-                <option>Dr. Ritu Sharma (Anesthesia)</option>
+                <option value="Dr. Kavita Rao (OB-GYN · OT-1)" data-i18n-opt="hospital:docKavitaOpt">Dr. Kavita Rao (OB-GYN · OT-1)</option>
+                <option value="Dr. S. K. Mishra (Neonatology · NICU)" data-i18n-opt="hospital:docMishraOpt">Dr. S. K. Mishra (Neonatology · NICU)</option>
+                <option value="Dr. Ritu Sharma (Anesthesia)" data-i18n-opt="hospital:docRituOpt">Dr. Ritu Sharma (Anesthesia)</option>
               </select>
             </div>
 
             <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
-              <span id="admitConfirmMsg" class="hidden font-label text-label-sm text-risk-low">Bed assigned &amp; PHC notified</span>
-              <button type="submit" class="ml-auto min-h-[44px] px-gutter-lg rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">Confirm Admission</button>
+              <span id="admitConfirmMsg" data-i18n="hospital:bedAssignedNotified" class="hidden font-label text-label-sm text-risk-low">Bed assigned &amp; PHC notified</span>
+              <button type="submit" data-i18n="hospital:confirmAdmissionBtn" class="ml-auto min-h-[44px] px-gutter-lg rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">Confirm Admission</button>
             </div>
           </form>
         </div>
 
         <!-- On-Duty Specialists -->
         <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
-          <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">On-Duty Specialists</h2>
+          <h2 data-design-text-token="title-md" data-i18n="hospital:specialistsTitle" class="font-headline text-title-md text-light-on-surface">On-Duty Specialists</h2>
           <div class="flex items-center justify-between p-gutter-sm rounded-md bg-light-surface-container-low">
             <div>
               <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Dr. Kavita Rao</p>
-              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Senior OB-GYN · OT-1</p>
+              <p data-design-text-token="body-md" data-i18n="hospital:kavitaRole" class="font-body text-body-md text-light-on-surface-variant">Senior OB-GYN · OT-1</p>
             </div>
-            <span class="px-gutter-sm py-gutter-xs rounded-full bg-risk-low-container text-on-risk-low-container font-label text-label-sm">On Duty</span>
+            <span data-i18n="common:onDuty" class="px-gutter-sm py-gutter-xs rounded-full bg-risk-low-container text-on-risk-low-container font-label text-label-sm">On Duty</span>
           </div>
           <div class="flex items-center justify-between p-gutter-sm rounded-md bg-light-surface-container-low">
             <div>
               <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Dr. S. K. Mishra</p>
-              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Neonatologist · NICU</p>
+              <p data-design-text-token="body-md" data-i18n="hospital:mishraRole" class="font-body text-body-md text-light-on-surface-variant">Neonatologist · NICU</p>
             </div>
-            <span class="px-gutter-sm py-gutter-xs rounded-full bg-risk-low-container text-on-risk-low-container font-label text-label-sm">On Duty</span>
+            <span data-i18n="common:onDuty" class="px-gutter-sm py-gutter-xs rounded-full bg-risk-low-container text-on-risk-low-container font-label text-label-sm">On Duty</span>
           </div>
         </div>
 
@@ -198,6 +206,13 @@
   <script>
     let beds = 6;
     let activeKey = 'radha';
+
+    function tr(key, vars, fallback) {
+      if (window.AanchalI18n && typeof window.AanchalI18n.t === 'function') {
+        return window.AanchalI18n.t(key, vars, fallback);
+      }
+      return fallback || key;
+    }
 
     function adjustBeds(delta) {
       beds = Math.max(0, Math.min(24, beds + delta));
@@ -225,9 +240,15 @@
     function confirmAdmission(e) {
       e.preventDefault();
       const statusEl = document.getElementById('intake-status-' + activeKey);
-      if (statusEl && !statusEl.textContent.includes('Admitted')) {
-        const ward = document.getElementById('admitWard').value;
-        statusEl.textContent = `Admitted · ${ward}`;
+      if (statusEl && statusEl.dataset.admitted !== '1') {
+        const wardSel = document.getElementById('admitWard');
+        const wardLabel = wardSel.options[wardSel.selectedIndex]
+          ? wardSel.options[wardSel.selectedIndex].textContent
+          : wardSel.value;
+        statusEl.dataset.admitted = '1';
+        statusEl.setAttribute('data-i18n', 'hospital:admittedWard');
+        statusEl.setAttribute('data-i18n-vars', JSON.stringify({ ward: wardLabel }));
+        statusEl.textContent = tr('hospital:admittedWard', { ward: wardLabel }, `Admitted · ${wardLabel}`);
         statusEl.className = "font-label text-label-sm text-risk-low";
         adjustBeds(-1);
         const inc = document.getElementById('incomingCount');

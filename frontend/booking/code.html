@@ -1,13 +1,15 @@
 <!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Booking</title>
+  <title data-i18n="booking:pageTitle">Booking</title>
   <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="stylesheet" href="../shared/tailwind.css">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Outfit:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Noto+Nastaliq+Urdu:wght@400;600;700&amp;family=Noto+Sans+Arabic:wght@400;500;600;700&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=Noto+Sans+Gujarati:wght@400;500;600;700&amp;family=Noto+Sans+Gurmukhi:wght@400;500;600;700&amp;family=Noto+Sans+Kannada:wght@400;500;600;700&amp;family=Noto+Sans+Malayalam:wght@400;500;600;700&amp;family=Noto+Sans+Ol+Chiki:wght@400;600;700&amp;family=Noto+Sans+Oriya:wght@400;500;600;700&amp;family=Noto+Sans+Tamil:wght@400;500;600;700&amp;family=Noto+Sans+Telugu:wght@400;500;600;700&amp;family=Outfit:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <link rel="stylesheet" href="../shared/leaflet/leaflet.css">
+  <script src="../shared/i18next.min.js"></script>
+  <script src="../shared/i18n.js"></script>
   <style>
     .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     #bookingMap { min-height: 380px; position: relative; z-index: 0; }
@@ -24,10 +26,16 @@
     <div class="max-w-[1280px] mx-auto px-gutter-lg py-gutter-sm">
       <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
         <div class="flex items-center gap-gutter-sm">
-          <a href="../aanchal_landing_role_portal/code.html" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-primary hover:bg-light-primary-soft">← Role Portal</a>
-          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface block">Booking</span>
+          <a href="../aanchal_landing_role_portal/code.html" data-i18n="common:rolePortalBack" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-primary hover:bg-light-primary-soft">← Role Portal</a>
+          <span data-design-text-token="title-md" data-i18n="booking:headerTitle" class="font-headline text-title-md text-light-on-surface block">Booking</span>
         </div>
-        <span id="bookingLocationStatus" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Interactive Map Active</span>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <label for="bookingLang" data-i18n="common:selectLanguageLabel" class="sr-only">Select Language</label>
+          <select id="bookingLang" data-aanchal-lang-select="1" aria-label="Select Language" data-i18n-aria="common:selectLanguageLabel" class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm text-light-on-surface focus:outline-light-primary">
+            <option value="en">English</option>
+          </select>
+          <span id="bookingLocationStatus" data-design-text-token="label-sm" data-i18n="booking:statusMapActive" class="font-label text-label-sm text-light-on-surface-variant">Interactive Map Active</span>
+        </div>
       </div>
     </div>
   </div>
@@ -37,9 +45,9 @@
     <div class="max-w-[1280px] mx-auto px-gutter-lg py-gutter-xs flex flex-wrap items-center justify-between gap-gutter-sm">
       <div class="flex items-center gap-gutter-xs">
         <span class="material-symbols-outlined text-light-primary text-[18px]" aria-hidden="true">location_on</span>
-        <span id="bookingOriginText" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Detecting location or showing registered facilities...</span>
+        <span id="bookingOriginText" data-design-text-token="label-sm" data-i18n="booking:originDetecting" class="font-label text-label-sm text-light-on-surface">Detecting location or showing registered facilities...</span>
       </div>
-      <span id="bookingOriginStats" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Loading facilities...</span>
+      <span id="bookingOriginStats" data-design-text-token="mono-sm" data-i18n="booking:originStatsLoading" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Loading facilities...</span>
     </div>
   </div>
 
@@ -48,13 +56,13 @@
     <!-- Filter Chips -->
     <div class="flex flex-wrap items-center justify-between gap-gutter-md">
       <div>
-        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Find Nearby Doctors &amp; Book Visit</h1>
-        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Tap any facility pin on the map or card below to view live doctor availability and book an appointment.</p>
+        <h1 data-design-text-token="headline-lg" data-i18n="booking:heading" class="font-headline text-headline-lg text-light-on-surface">Find Nearby Doctors &amp; Book Visit</h1>
+        <p data-design-text-token="body-md" data-i18n="booking:subheading" class="font-body text-body-md text-light-on-surface-variant">Tap any facility pin on the map or card below to view live doctor availability and book an appointment.</p>
       </div>
       <div class="flex flex-wrap items-center gap-gutter-xs">
-        <button id="filterAllBtn" type="button" onclick="filterMap(&#39;all&#39;)" class="map-filter px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm" data-filter="all">All</button>
-        <button type="button" onclick="filterMap(&#39;available&#39;)" class="map-filter px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm" data-filter="available">Doctors Available Now</button>
-        <button type="button" onclick="filterMap(&#39;near&#39;)" class="map-filter px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm" data-filter="near">Within 5 km</button>
+        <button id="filterAllBtn" type="button" onclick="filterMap(&#39;all&#39;)" data-i18n="common:all" class="map-filter px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm" data-filter="all">All</button>
+        <button type="button" onclick="filterMap(&#39;available&#39;)" data-i18n="booking:filterAvailable" class="map-filter px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm" data-filter="available">Doctors Available Now</button>
+        <button type="button" onclick="filterMap(&#39;near&#39;)" data-i18n="booking:filterNear" class="map-filter px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm" data-filter="near">Within 5 km</button>
       </div>
     </div>
 
@@ -65,38 +73,38 @@
       <div class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
         <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
           <div>
-            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface block">Nearby Healthcare Facilities Map</span>
-            <span id="bookingMapStatus" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">OpenStreetMap · Loading facilities...</span>
+            <span data-design-text-token="title-md" data-i18n="booking:mapCardTitle" class="font-headline text-title-md text-light-on-surface block">Nearby Healthcare Facilities Map</span>
+            <span id="bookingMapStatus" data-design-text-token="mono-sm" data-i18n="booking:mapStatusLoading" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">OpenStreetMap · Loading facilities...</span>
           </div>
           <button id="bookingLocateBtn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-light-primary text-light-primary hover:bg-light-primary-soft font-label text-label-sm">
             <span class="material-symbols-outlined text-[16px]" aria-hidden="true">my_location</span>
-            <span>Locate Me</span>
+            <span data-i18n="booking:locateMe">Locate Me</span>
           </button>
         </div>
 
         <div id="bookingTileAlert" class="hidden rounded-md border border-risk-medium bg-risk-medium-container text-on-risk-medium-container px-gutter-sm py-gutter-xs flex items-center justify-between gap-gutter-sm font-label text-label-sm" role="status">
-          <span id="bookingTileAlertText">OpenStreetMap tiles could not load on this network. Healthcare facility markers remain interactive.</span>
-          <button id="bookingTileRetryBtn" type="button" class="underline shrink-0 font-semibold">Retry Tiles</button>
+          <span id="bookingTileAlertText" data-i18n="booking:tileAlert">OpenStreetMap tiles could not load on this network. Healthcare facility markers remain interactive.</span>
+          <button id="bookingTileRetryBtn" type="button" data-i18n="booking:retryTiles" class="underline shrink-0 font-semibold">Retry Tiles</button>
         </div>
 
         <div class="rounded-md overflow-hidden border border-light-outline-variant bg-light-surface-warm">
-          <div id="bookingMap" class="w-full h-[380px] sm:h-[420px]" role="region" aria-label="Interactive geographical map of healthcare facilities"></div>
+          <div id="bookingMap" class="w-full h-[380px] sm:h-[420px]" role="region" aria-label="Interactive geographical map of healthcare facilities" data-i18n-aria="booking:mapRegionAria"></div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-gutter-sm text-light-on-surface-variant font-label text-label-sm" aria-label="Map marker legend">
-          <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-full inline-block" style="background:#00514D"></span>Gov Hospital</span>
-          <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-full inline-block" style="background:#047857"></span>PHC</span>
-          <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-full inline-block" style="background:#0F766E"></span>CHC</span>
-          <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-full inline-block" style="background:#1D4ED8"></span>Private / Clinic</span>
-          <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-full inline-block" style="background:#B91C1C"></span>Emergency</span>
-          <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-full inline-block" style="background:#A23E18"></span>Your Location</span>
+        <div class="flex flex-wrap items-center gap-gutter-sm text-light-on-surface-variant font-label text-label-sm" aria-label="Map marker legend" data-i18n-aria="booking:legendAria">
+          <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-full inline-block" style="background:#00514D"></span><span data-i18n="booking:legendGovHospital">Gov Hospital</span></span>
+          <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-full inline-block" style="background:#047857"></span><span data-i18n="booking:legendPhc">PHC</span></span>
+          <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-full inline-block" style="background:#0F766E"></span><span data-i18n="booking:legendChc">CHC</span></span>
+          <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-full inline-block" style="background:#1D4ED8"></span><span data-i18n="booking:legendPrivate">Private / Clinic</span></span>
+          <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-full inline-block" style="background:#B91C1C"></span><span data-i18n="booking:legendEmergency">Emergency</span></span>
+          <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-full inline-block" style="background:#A23E18"></span><span data-i18n="booking:legendYourLocation">Your Location</span></span>
         </div>
 
         <div id="bookingFilterNotice" class="hidden rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-xs font-body text-body-md text-light-on-surface-variant" role="status"></div>
 
         <!-- Facility Cards Grid -->
         <div id="facilityList" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
-          <div class="col-span-full rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-md font-body text-body-md text-light-on-surface-variant">
+          <div data-i18n="booking:loadingFacilities" class="col-span-full rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-md font-body text-body-md text-light-on-surface-variant">
             Loading healthcare facilities from backend...
           </div>
         </div>
@@ -106,25 +114,25 @@
       <div class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
         <div class="flex items-start justify-between gap-gutter-sm border-b border-light-surface-container-high pb-gutter-sm">
           <div>
-            <h2 id="bookFacilityTitle" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Book Doctor Appointment</h2>
-            <p id="bookDoctorSub" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Select a healthcare facility on the map or list</p>
+            <h2 id="bookFacilityTitle" data-design-text-token="headline-md" data-i18n="booking:bookTitleDefault" class="font-headline text-headline-md text-light-on-surface">Book Doctor Appointment</h2>
+            <p id="bookDoctorSub" data-design-text-token="body-md" data-i18n="booking:bookSubDefault" class="font-body text-body-md text-light-on-surface-variant">Select a healthcare facility on the map or list</p>
           </div>
-          <span id="bookAvailBadge" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm shrink-0">Loading</span>
+          <span id="bookAvailBadge" data-i18n="common:loading" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm shrink-0">Loading</span>
         </div>
 
         <form onsubmit="confirmAppointment(event)" class="flex flex-col gap-gutter-sm">
           <div>
-            <label for="aptPatient" class="block font-label text-label-sm text-light-on-surface-variant mb-gutter-xs">Patient Name</label>
-            <input id="aptPatient" type="text" placeholder="Sign in to auto-fill patient profile" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-sm font-body text-body-md">
+            <label for="aptPatient" data-i18n="booking:patientNameLabel" class="block font-label text-label-sm text-light-on-surface-variant mb-gutter-xs">Patient Name</label>
+            <input id="aptPatient" type="text" placeholder="Sign in to auto-fill patient profile" data-i18n-placeholder="booking:patientNamePlaceholder" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-sm font-body text-body-md">
           </div>
 
           <div class="grid grid-cols-2 gap-gutter-sm">
             <div>
-              <label for="aptDate" class="block font-label text-label-sm text-light-on-surface-variant mb-gutter-xs">Visit Date</label>
+              <label for="aptDate" data-i18n="booking:visitDateLabel" class="block font-label text-label-sm text-light-on-surface-variant mb-gutter-xs">Visit Date</label>
               <input id="aptDate" type="date" value="2026-12-21" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-sm font-mono text-mono-sm tabular-nums">
             </div>
             <div>
-              <label for="aptSlot" class="block font-label text-label-sm text-light-on-surface-variant mb-gutter-xs">Time Slot</label>
+              <label for="aptSlot" data-i18n="booking:timeSlotLabel" class="block font-label text-label-sm text-light-on-surface-variant mb-gutter-xs">Time Slot</label>
               <select id="aptSlot" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-sm font-mono text-mono-sm tabular-nums">
                 <option>10:30 AM</option>
                 <option>11:30 AM</option>
@@ -135,27 +143,27 @@
           </div>
 
           <div>
-            <label for="aptReason" class="block font-label text-label-sm text-light-on-surface-variant mb-gutter-xs">Reason for Visit</label>
+            <label for="aptReason" data-i18n="booking:reasonLabel" class="block font-label text-label-sm text-light-on-surface-variant mb-gutter-xs">Reason for Visit</label>
             <select id="aptReason" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-sm font-body text-body-md">
-              <option>Routine ANC Checkup</option>
-              <option>High-Risk BP Follow-up</option>
-              <option>Hemoglobin &amp; Iron Review</option>
-              <option>Newborn Immunization</option>
+              <option value="Routine ANC Checkup" data-i18n-opt="booking:reasonRoutineAnc">Routine ANC Checkup</option>
+              <option value="High-Risk BP Follow-up" data-i18n-opt="booking:reasonHighRiskBp">High-Risk BP Follow-up</option>
+              <option value="Hemoglobin &amp; Iron Review" data-i18n-opt="booking:reasonHbReview">Hemoglobin &amp; Iron Review</option>
+              <option value="Newborn Immunization" data-i18n-opt="booking:reasonImmunization">Newborn Immunization</option>
             </select>
           </div>
 
           <div id="bookingFormMsg" class="hidden rounded-md px-gutter-sm py-gutter-xs font-label text-label-sm" role="status"></div>
 
-          <button type="submit" class="min-h-[48px] w-full rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+          <button type="submit" data-i18n="booking:confirmAppointmentBtn" class="min-h-[48px] w-full rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
             Confirm Doctor Appointment
           </button>
         </form>
 
         <!-- Confirmed Appointments List -->
         <div class="border-t border-light-surface-container-high pt-gutter-md flex flex-col gap-gutter-xs">
-          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Upcoming Appointments</span>
+          <span data-design-text-token="label-sm" data-i18n="booking:upcomingAppointments" class="font-label text-label-sm text-light-on-surface-variant">Upcoming Appointments</span>
           <div id="aptConfirmedList" class="flex flex-col gap-gutter-xs">
-            <p class="font-body text-body-md text-light-on-surface-variant">Sign in via the Role Portal to view and manage your confirmed appointments.</p>
+            <p data-i18n="booking:signInToManage" class="font-body text-body-md text-light-on-surface-variant">Sign in via the Role Portal to view and manage your confirmed appointments.</p>
           </div>
         </div>
       </div>

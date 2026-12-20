@@ -1,0 +1,12 @@
+{
+  "reviewSavedQueued": "য়েংশিনবা সেভ তৌরে অমসুং পরেংদা থম্লে",
+  "otpSentDemo": "নহাক্কী মোবাইলদা OTP থারে। ডেমো সেসন শেম-শারে!",
+  "careCardLinkedDemo": "কেয়ার কার্দ শম্নরে! মমা মীৎয়েং হাংদোক্লি…",
+  "ashaPinCachedDemo": "আশা ওফলাইন PIN চেক তৌরে অমসুং লোকেন্দা সেভ তৌরে।",
+  "doctorSessionDemo": "ক্লিনিকেল পোর্তেল সেসন প্রমাণ তৌরে।",
+  "signedInAs": "{{name}} ({{role}}) ওইনা সাইন ইন তৌরে।",
+  "careCardLinkedApi": "কেয়ার কার্দ {{code}} নহাক্কী একাউন্তকা শম্নরে।",
+  "sosAlertSent": "খ্বাইদগী নকপা PHC দা SOS পাউজেল থারে",
+  "appointmentConfirmed": "{{facility}} দা এপোইন্তমেন্ত চপ চারে ({{token}})।",
+  "scheduled": "মতম লেপ্পে"
+}

@@ -1,0 +1,22 @@
+{
+  "authModalTitle": "साइन इन / रजिस्टर",
+  "authModalSub": "बोंठ पखने ख़ातिर प्यन आँचल किरदार चुनिउ",
+  "authCloseAria": "साइन इन विंडो बंद करिव",
+  "authRoleTabAria": "किरदार तस्दीक़",
+  "authTabMother": "माज / ख़ानदान",
+  "authTabAsha": "आशा कारकुन",
+  "authTabDoctor": "PHC डाक्टर",
+  "motherPhoneLabel": "फ़ोन नम्बर (पासवर्ड ज़रूरत नि)",
+  "verifyOtp": "OTP तस्दीक़ करिव",
+  "careCardPrompt": "माज देखभाल कार्ड कोड दर्ज करिव / QR स्कैन",
+  "linkCard": "कार्ड जोडिउ",
+  "ashaPhoneLabel": "आशा मोबाइल नम्बर",
+  "offlinePinLabel": "4-हंदसि ऑफ़लाइन PIN",
+  "pinDigitAria": "PIN हंदस {{num}}",
+  "offlinePinNote": "सिगनेल वर्ज़ि गाँव दौरन ख़ातिर ऑफ़लाइन PIN बचाविथ",
+  "signInAshaBtn": "आशा कारकुन तौर साइन इन करिव",
+  "doctorIdLabel": "डाक्टर रजिस्ट्रेशन ID / ईमेल",
+  "passwordLabel": "पासवर्ड",
+  "signInClinicalBtn": "क्लिनिकल पोर्टलस मंज़ साइन इन करिव",
+  "demoModeFooter": "डेमो मोड फ़ाल छु — फ़ौरन दाख़िलह ख़ातिर लैंडिंग वर्क़स प्यठ कान्ह किरदार कार्ड दबाविउ।"
+}

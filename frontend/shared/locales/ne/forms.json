@@ -1,0 +1,22 @@
+{
+  "authModalTitle": "साइन इन / दर्ता",
+  "authModalSub": "जारी राख्न आफ्नो आँचल भूमिका छान्नुहोस्",
+  "authCloseAria": "साइन इन विन्डो बन्द गर्नुहोस्",
+  "authRoleTabAria": "भूमिका प्रमाणीकरण",
+  "authTabMother": "आमा / परिवार",
+  "authTabAsha": "आशा कार्यकर्ता",
+  "authTabDoctor": "PHC डाक्टर",
+  "motherPhoneLabel": "फोन नम्बर (पासवर्ड आवश्यक छैन)",
+  "verifyOtp": "OTP प्रमाणित गर्नुहोस्",
+  "careCardPrompt": "मातृ हेरचाह कार्ड कोड हाल्नुहोस् / QR स्क्यान",
+  "linkCard": "कार्ड जोड्नुहोस्",
+  "ashaPhoneLabel": "आशा मोबाइल नम्बर",
+  "offlinePinLabel": "4-अङ्कको अफलाइन PIN",
+  "pinDigitAria": "PIN अङ्क {{num}}",
+  "offlinePinNote": "सिग्नल नभएको गाउँ भ्रमणको लागि अफलाइन PIN सुरक्षित",
+  "signInAshaBtn": "आशा कार्यकर्ताको रूपमा साइन इन गर्नुहोस्",
+  "doctorIdLabel": "डाक्टर दर्ता ID / इमेल",
+  "passwordLabel": "पासवर्ड",
+  "signInClinicalBtn": "क्लिनिकल पोर्टलमा साइन इन गर्नुहोस्",
+  "demoModeFooter": "डेमो मोड सक्रिय — तुरुन्त प्रवेशको लागि ल्यान्डिङ पृष्ठको कुनै भूमिका कार्डमा क्लिक गर्नुहोस्।"
+}

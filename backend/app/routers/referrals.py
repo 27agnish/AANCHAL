@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 
 from app.core.dependencies import extract_bearer_or_cookie_token, get_current_user, require_roles
 from app.core.exceptions import success_response
+from app.core.i18n import resolve_request_lang, translate
 from app.database.session import get_db
 from app.models.mother import Mother
 from app.models.operations import NotificationCategory, NotificationSource
@@ -41,13 +42,14 @@ async def create_referral(
         payload,
         ai_summary_fn=AiEngineAdapter.generate_referral_summary,
     )
+    lang = resolve_request_lang(request)
     if not deduplicated and ref_dto.get("assignedDoctorId"):
         token = extract_bearer_or_cookie_token(request)
         await NotificationAdapter.create_notification(
             db,
             recipient_id=ref_dto["assignedDoctorId"],
             sender_id=current_user.id,
-            title=f"New {ref_dto['priority']} Referral: {ref_dto.get('motherName') or 'Mother'}",
+            title=translate("REFERRAL_NEW_TITLE", lang, priority=ref_dto["priority"], mother=ref_dto.get("motherName") or "Mother"),
             message=ref_dto["triggerReason"],
             category=NotificationCategory.DOCTOR_APPOINTMENT,
             source=NotificationSource.ASHA,
@@ -59,6 +61,7 @@ async def create_referral(
     return success_response(
         {"referral": ref_dto, "deduplicated": deduplicated},
         status_code=status_code,
+        extra_meta={"languageCode": lang},
     )
 
 

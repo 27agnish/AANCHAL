@@ -1,0 +1,22 @@
+{
+  "authModalTitle": "साइन इन / मुं थिसननाय",
+  "authModalSub": "सिगांनो थांनो नोंथांनि आँचल बिबान सायख'",
+  "authCloseAria": "साइन इन जनेल बन्द खालाम",
+  "authRoleTabAria": "बिबान थार खालामनाय",
+  "authTabMother": "बिमा / नखर",
+  "authTabAsha": "आशा मावगिरि",
+  "authTabDoctor": "PHC डाक्टर",
+  "motherPhoneLabel": "फन नम्बर (पासवर्ड नाङा)",
+  "verifyOtp": "OTP आनजाद खालाम",
+  "careCardPrompt": "बिमा जतनाय कार्ड कड हो / QR स्केन",
+  "linkCard": "कार्ड नांजाब",
+  "ashaPhoneLabel": "आशा मबाइल नम्बर",
+  "offlinePinLabel": "4-अंकनि अफलाइन PIN",
+  "pinDigitAria": "PIN अंक {{num}}",
+  "offlinePinNote": "सिगनेल गैयि गामि दावबायनायनि थाखाय अफलाइन PIN दोनथुमबाय",
+  "signInAshaBtn": "आशा मावगिरि महरै साइन इन खालाम",
+  "doctorIdLabel": "डाक्टर मुं थिसन ID / इमेल",
+  "passwordLabel": "पासवर्ड",
+  "signInClinicalBtn": "क्लिनिकल पर्टेलआव साइन इन खालाम",
+  "demoModeFooter": "डेमो मड सोलिगासिनो — थाब हाबनो लेन्डिं बिलाइआव जायखिजाया बिबान कार्ड थु।"
+}

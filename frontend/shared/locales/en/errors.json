@@ -1,0 +1,20 @@
+{
+  "enterIdentifierPassword": "Enter mobile/email and password.",
+  "signInFailed": "Sign-in failed.",
+  "signInLinkCareCard": "Sign in via credentials first to link your Maternal Care Card.",
+  "unableLinkCareCard": "Unable to link Care Card.",
+  "signInFirstSos": "Sign in first (or tap Call 108 Ambulance above)",
+  "unableLogSos": "Unable to log SOS; Call 108 immediately",
+  "selectFacilityFirst": "Select a healthcare facility from the map or list first.",
+  "signInBookAppointment": "Please sign in via Role Portal (Mother or ASHA account) to book an appointment.",
+  "noMotherProfile": "No mother profile found for the signed-in account. Register or claim a Care Card first.",
+  "unableConfirmAppointment": "Unable to confirm appointment.",
+  "unableLoadFacilities": "Unable to load healthcare facilities from backend: {{message}}",
+  "serverUnreachable": "Server unreachable",
+  "geolocationUnsupported": "Geolocation Unsupported",
+  "geolocationDeniedStatus": "Location Permission Denied",
+  "geolocationUnavailableStatus": "Location Unavailable",
+  "geolocationDeniedOrigin": "Location access denied — showing registered facilities (tap Locate Me to retry)",
+  "geolocationUnavailableOrigin": "Location unavailable — showing registered healthcare facilities",
+  "consultPhcDoctor": "Consult your PHC doctor."
+}

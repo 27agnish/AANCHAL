@@ -1,0 +1,20 @@
+{
+  "enterIdentifierPassword": "मोबाइल/इमेल र पासवर्ड हाल्नुहोस्।",
+  "signInFailed": "साइन इन असफल भयो।",
+  "signInLinkCareCard": "मातृ हेरचाह कार्ड जोड्न पहिले साइन इन गर्नुहोस्।",
+  "unableLinkCareCard": "केयर कार्ड जोड्न सकिएन।",
+  "signInFirstSos": "पहिले साइन इन गर्नुहोस् (वा माथि 108 एम्बुलेन्समा कल गर्नुहोस्)",
+  "unableLogSos": "SOS दर्ता हुन सकेन; तुरुन्त 108 मा कल गर्नुहोस्",
+  "selectFacilityFirst": "पहिले नक्सा वा सूचीबाट स्वास्थ्य केन्द्र छान्नुहोस्।",
+  "signInBookAppointment": "भेटघाट बुक गर्न कृपया भूमिका पोर्टल (आमा वा आशा खाता) बाट साइन इन गर्नुहोस्।",
+  "noMotherProfile": "साइन-इन खाताको लागि आमा प्रोफाइल भेटिएन। पहिले दर्ता गर्नुहोस् वा केयर कार्ड जोड्नुहोस्।",
+  "unableConfirmAppointment": "भेटघाट सुनिश्चित गर्न सकिएन।",
+  "unableLoadFacilities": "ब्याकएन्डबाट स्वास्थ्य केन्द्र लोड हुन सकेन: {{message}}",
+  "serverUnreachable": "सर्भर उपलब्ध छैन",
+  "geolocationUnsupported": "जियोलोकेसन समर्थित छैन",
+  "geolocationDeniedStatus": "स्थान अनुमति अस्वीकृत",
+  "geolocationUnavailableStatus": "स्थान अनुपलब्ध",
+  "geolocationDeniedOrigin": "स्थान अनुमति अस्वीकृत — दर्ता भएका केन्द्र देखाइँदैछन् (पुनः प्रयासका लागि मेरो स्थान थिच्नुहोस्)",
+  "geolocationUnavailableOrigin": "स्थान उपलब्ध छैन — दर्ता भएका स्वास्थ्य केन्द्र देखाइँदैछन्",
+  "consultPhcDoctor": "आफ्नो PHC डाक्टरसँग सल्लाह लिनुहोस्।"
+}

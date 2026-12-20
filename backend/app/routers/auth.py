@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 
 from app.core.dependencies import extract_bearer_or_cookie_token, get_current_user, require_roles
 from app.core.exceptions import ApiError, success_response
+from app.core.i18n import resolve_request_lang, translate
 from app.core.rate_limiter import rate_limiter, resolve_client_ip
 from app.core.security import decode_access_token
 from app.database.session import get_db
@@ -32,8 +33,13 @@ async def register(
     db: Session = Depends(get_db),
 ) -> JSONResponse:
     rate_limiter.check_and_record("auth_register", resolve_client_ip(request), limit=20, window_seconds=300)
+    lang = resolve_request_lang(request)
     data = await AuthAdapter.register(db, payload)
-    return success_response(data, status_code=201)
+    return success_response(
+        data,
+        status_code=201,
+        extra_meta={"languageCode": lang, "localizedMessage": translate("AUTH_REGISTERED", lang)},
+    )
 
 
 @router.post("/login")
@@ -45,8 +51,12 @@ async def login(
     ip = resolve_client_ip(request)
     rate_limiter.check_and_record("auth_login_ip", ip, limit=25, window_seconds=300)
     rate_limiter.check_and_record("auth_login_id", payload.identifier, limit=15, window_seconds=300)
+    lang = resolve_request_lang(request)
     data = await AuthAdapter.login(db, payload)
-    return success_response(data)
+    return success_response(
+        data,
+        extra_meta={"languageCode": lang, "localizedMessage": translate("AUTH_LOGGED_IN", lang)},
+    )
 
 
 @router.get("/me")

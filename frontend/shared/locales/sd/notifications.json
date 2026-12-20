@@ -1,0 +1,12 @@
+{
+  "reviewSavedQueued": "समीक्षा सहेजी वेई ऐं कतार में रखी वेई",
+  "otpSentDemo": "तव्हांजे मोबाइल ते OTP मोकिलियो वियो। डेमो सत्र तयार आहि!",
+  "careCardLinkedDemo": "केयर कार्ड जुड़िजी वियो! माउ नज़ारो खुले प्यो…",
+  "ashaPinCachedDemo": "आशा ऑफ़लाइन PIN जांचो वियो ऐं स्थानीय सहेजियो वियो।",
+  "doctorSessionDemo": "क्लिनिकल पोर्टल सत्र प्रमाणित थ्यो।",
+  "signedInAs": "{{name}} ({{role}}) तौर साइन इन थियल।",
+  "careCardLinkedApi": "केयर कार्ड {{code}} तव्हांजे खाते सां जुड़िजी वियो।",
+  "sosAlertSent": "विझे PHC डे SOS अलर्ट मोकिलियो वियो",
+  "appointmentConfirmed": "{{facility}} ते अपॉइंटमेंट पकी थई ({{token}})।",
+  "scheduled": "तय थियल"
+}

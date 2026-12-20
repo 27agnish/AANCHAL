@@ -1,0 +1,12 @@
+{
+  "reviewSavedQueued": "Review saved & queued",
+  "otpSentDemo": "OTP sent to your mobile. Demo session ready!",
+  "careCardLinkedDemo": "Care Card linked! Opening Mother View…",
+  "ashaPinCachedDemo": "ASHA offline PIN verified & cached locally.",
+  "doctorSessionDemo": "Clinical Portal session authenticated.",
+  "signedInAs": "Signed in as {{name}} ({{role}}).",
+  "careCardLinkedApi": "Care Card {{code}} linked to your account.",
+  "sosAlertSent": "SOS Alert Sent to Nearest PHC",
+  "appointmentConfirmed": "Appointment confirmed at {{facility}} ({{token}}).",
+  "scheduled": "Scheduled"
+}

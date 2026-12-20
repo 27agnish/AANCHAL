@@ -1,0 +1,22 @@
+{
+  "authModalTitle": "ਸਾਈਨ ਇਨ / ਰਜਿਸਟ੍ਰੇਸ਼ਨ",
+  "authModalSub": "ਅੱਗੇ ਵਧਣ ਲਈ ਆਪਣੀ ਆਂਚਲ ਭੂਮਿਕਾ ਚੁਣੋ",
+  "authCloseAria": "ਸਾਈਨ ਇਨ ਵਿੰਡੋ ਬੰਦ ਕਰੋ",
+  "authRoleTabAria": "ਭੂਮਿਕਾ ਪ੍ਰਮਾਣਿਕਤਾ",
+  "authTabMother": "ਮਾਤਾ / ਪਰਿਵਾਰ",
+  "authTabAsha": "ਆਸ਼ਾ ਵਰਕਰ",
+  "authTabDoctor": "PHC ਡਾਕਟਰ",
+  "motherPhoneLabel": "ਫ਼ੋਨ ਨੰਬਰ (ਪਾਸਵਰਡ ਦੀ ਲੋੜ ਨਹੀਂ)",
+  "verifyOtp": "OTP ਤਸਦੀਕ ਕਰੋ",
+  "careCardPrompt": "ਮਾਤਾ ਕੇਅਰ ਕਾਰਡ ਕੋਡ ਦਰਜ ਕਰੋ / QR ਸਕੈਨ ਕਰੋ",
+  "linkCard": "ਕਾਰਡ ਜੋੜੋ",
+  "ashaPhoneLabel": "ਆਸ਼ਾ ਮੋਬਾਈਲ ਨੰਬਰ",
+  "offlinePinLabel": "4-ਅੰਕੀ ਆਫ਼ਲਾਈਨ PIN",
+  "pinDigitAria": "PIN ਅੰਕ {{num}}",
+  "offlinePinNote": "ਬਿਨਾਂ ਸਿਗਨਲ ਵਾਲੇ ਪਿੰਡ ਦੌਰਿਆਂ ਲਈ ਆਫ਼ਲਾਈਨ PIN ਸੈਸ਼ਨ ਸੁਰੱਖਿਅਤ",
+  "signInAshaBtn": "ਆਸ਼ਾ ਵਰਕਰ ਵਜੋਂ ਸਾਈਨ ਇਨ ਕਰੋ",
+  "doctorIdLabel": "ਡਾਕਟਰ ਰਜਿਸਟ੍ਰੇਸ਼ਨ ID / ਈਮੇਲ",
+  "passwordLabel": "ਪਾਸਵਰਡ",
+  "signInClinicalBtn": "ਕਲੀਨਿਕਲ ਪੋਰਟਲ ਵਿੱਚ ਸਾਈਨ ਇਨ ਕਰੋ",
+  "demoModeFooter": "ਡੈਮੋ ਮੋਡ ਸਰਗਰਮ — ਤੁਰੰਤ ਪਹੁੰਚ ਲਈ ਲੈਂਡਿੰਗ ਪੰਨੇ 'ਤੇ ਕਿਸੇ ਵੀ ਭੂਮਿਕਾ ਕਾਰਡ 'ਤੇ ਕਲਿੱਕ ਕਰੋ।"
+}

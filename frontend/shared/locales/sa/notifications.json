@@ -1,0 +1,12 @@
+{
+  "reviewSavedQueued": "समीक्षा रक्षिता पङ्क्तौ स्थिता च",
+  "otpSentDemo": "भवत्याः चलदूरवाण्याम् OTP प्रेषितः। प्रदर्शन-सत्रं सज्जम्!",
+  "careCardLinkedDemo": "सेवा-पत्रं युक्तम्! मातृ-दर्शनम् उद्घाट्यते…",
+  "ashaPinCachedDemo": "आशा असम्पर्क-PIN सत्यापितः स्थानीयतया सङ्गृहीतश्च।",
+  "doctorSessionDemo": "चिकित्सा-द्वार-सत्रं प्रमाणीकृतम्।",
+  "signedInAs": "{{name}} ({{role}}) रूपेण प्रविष्टम्।",
+  "careCardLinkedApi": "सेवा-पत्रं {{code}} भवत्याः लेखेन सह युक्तम्।",
+  "sosAlertSent": "निकटतमं PHC प्रति SOS सूचना प्रेषिता",
+  "appointmentConfirmed": "{{facility}} अत्र दर्शनं निश्चितम् ({{token}})।",
+  "scheduled": "निश्चितम्"
+}

@@ -1,0 +1,20 @@
+{
+  "enterIdentifierPassword": "ਮੋਬਾਈਲ/ਈਮੇਲ ਅਤੇ ਪਾਸਵਰਡ ਦਰਜ ਕਰੋ।",
+  "signInFailed": "ਸਾਈਨ ਇਨ ਅਸਫ਼ਲ ਰਿਹਾ।",
+  "signInLinkCareCard": "ਮਾਤਾ ਕੇਅਰ ਕਾਰਡ ਜੋੜਨ ਲਈ ਪਹਿਲਾਂ ਸਾਈਨ ਇਨ ਕਰੋ।",
+  "unableLinkCareCard": "ਕੇਅਰ ਕਾਰਡ ਜੋੜਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।",
+  "signInFirstSos": "ਪਹਿਲਾਂ ਸਾਈਨ ਇਨ ਕਰੋ (ਜਾਂ ਉੱਪਰ 108 ਐਂਬੂਲੈਂਸ ਨੂੰ ਕਾਲ ਕਰੋ)",
+  "unableLogSos": "SOS ਦਰਜ ਨਹੀਂ ਹੋ ਸਕਿਆ; ਤੁਰੰਤ 108 ਨੂੰ ਕਾਲ ਕਰੋ",
+  "selectFacilityFirst": "ਪਹਿਲਾਂ ਨਕਸ਼ੇ ਜਾਂ ਸੂਚੀ ਵਿੱਚੋਂ ਕੋਈ ਸਿਹਤ ਕੇਂਦਰ ਚੁਣੋ।",
+  "signInBookAppointment": "ਮੁਲਾਕਾਤ ਬੁੱਕ ਕਰਨ ਲਈ ਕਿਰਪਾ ਕਰਕੇ ਭੂਮਿਕਾ ਪੋਰਟਲ (ਮਾਤਾ ਜਾਂ ਆਸ਼ਾ ਖਾਤੇ) ਰਾਹੀਂ ਸਾਈਨ ਇਨ ਕਰੋ।",
+  "noMotherProfile": "ਸਾਈਨ-ਇਨ ਖਾਤੇ ਲਈ ਕੋਈ ਮਾਤਾ ਪ੍ਰੋਫਾਈਲ ਨਹੀਂ ਮਿਲਿਆ। ਪਹਿਲਾਂ ਰਜਿਸਟਰ ਕਰੋ ਜਾਂ ਕੇਅਰ ਕਾਰਡ ਜੋੜੋ।",
+  "unableConfirmAppointment": "ਮੁਲਾਕਾਤ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਹੋ ਸਕੀ।",
+  "unableLoadFacilities": "ਬੈਕਐਂਡ ਤੋਂ ਸਿਹਤ ਕੇਂਦਰ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੇ: {{message}}",
+  "serverUnreachable": "ਸਰਵਰ ਉਪਲਬਧ ਨਹੀਂ",
+  "geolocationUnsupported": "ਜੀਓਲੋਕੇਸ਼ਨ ਸਮਰਥਿਤ ਨਹੀਂ",
+  "geolocationDeniedStatus": "ਟਿਕਾਣੇ ਦੀ ਇਜਾਜ਼ਤ ਰੱਦ",
+  "geolocationUnavailableStatus": "ਟਿਕਾਣਾ ਉਪਲਬਧ ਨਹੀਂ",
+  "geolocationDeniedOrigin": "ਟਿਕਾਣੇ ਦੀ ਇਜਾਜ਼ਤ ਰੱਦ — ਰਜਿਸਟਰਡ ਕੇਂਦਰ ਦਿਖਾਏ ਜਾ ਰਹੇ ਹਨ (ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਲਈ ਮੇਰਾ ਟਿਕਾਣਾ ਦਬਾਓ)",
+  "geolocationUnavailableOrigin": "ਟਿਕਾਣਾ ਉਪਲਬਧ ਨਹੀਂ — ਰਜਿਸਟਰਡ ਸਿਹਤ ਕੇਂਦਰ ਦਿਖਾਏ ਜਾ ਰਹੇ ਹਨ",
+  "consultPhcDoctor": "ਆਪਣੇ PHC ਡਾਕਟਰ ਨਾਲ ਸਲਾਹ ਕਰੋ।"
+}

@@ -1,0 +1,20 @@
+{
+  "enterIdentifierPassword": "दूरभाष-ईमेलं गूढशब्दं च लिखतु।",
+  "signInFailed": "प्रवेशः विफलः।",
+  "signInLinkCareCard": "मातृ-सेवा-पत्रं योजयितुं प्रथमं परिचय-प्रवेशं करोतु।",
+  "unableLinkCareCard": "सेवा-पत्रं योजयितुम् असमर्थः।",
+  "signInFirstSos": "प्रथमं प्रविशतु (अथवा उपरि 108 रोगवाहिकां स्पृशतु)",
+  "unableLogSos": "SOS अङ्कयितुम् असमर्थः; सद्यः 108 आह्वयतु",
+  "selectFacilityFirst": "प्रथमं मानचित्रात् सूच्याः वा स्वास्थ्य-केन्द्रं चिनोतु।",
+  "signInBookAppointment": "दर्शनं निश्चेतुं कृपया भूमिका-द्वारेण (मातृ-आशा-लेखेन वा) प्रविशतु।",
+  "noMotherProfile": "प्रविष्ट-लेखात् मातृ-परिचयः न प्राप्तः। प्रथमं पञ्जीकरणं करोतु।",
+  "unableConfirmAppointment": "दर्शनं निश्चेतुम् असमर्थः।",
+  "unableLoadFacilities": "प्रमुख-यन्त्रात् स्वास्थ्य-केन्द्राणि आरोपयितुम् असमर्थः: {{message}}",
+  "serverUnreachable": "प्रमुख-यन्त्रम् अगम्यम्",
+  "geolocationUnsupported": "स्थान-ज्ञानम् असमर्थितम्",
+  "geolocationDeniedStatus": "स्थानानुमतिः अस्वीकृता",
+  "geolocationUnavailableStatus": "स्थानम् अनुपलब्धम्",
+  "geolocationDeniedOrigin": "स्थानानुमतिः अस्वीकृता — पञ्जीकृत-केन्द्राणि दर्श्यन्ते (पुनः प्रयत्नाय मम स्थानं स्पृशतु)",
+  "geolocationUnavailableOrigin": "स्थानम् अनुपलब्धम् — पञ्जीकृत-स्वास्थ्य-केन्द्राणि दर्श्यन्ते",
+  "consultPhcDoctor": "स्वकीय-PHC-वैद्येन सह परामर्शं करोतु।"
+}

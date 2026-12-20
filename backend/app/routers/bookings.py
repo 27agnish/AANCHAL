@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 
 from app.core.dependencies import extract_bearer_or_cookie_token, get_current_user
 from app.core.exceptions import success_response
+from app.core.i18n import resolve_request_lang, translate
 from app.database.session import get_db
 from app.models.mother import Mother
 from app.models.operations import NotificationCategory, NotificationSource
@@ -28,19 +29,27 @@ async def create_booking(
 ) -> JSONResponse:
     booking = BookingService.create_booking(db, current_user, payload)
     mother = db.get(Mother, booking["motherId"])
+    lang = resolve_request_lang(request)
+    facility_name = booking.get("facilityName") or "PHC"
+    title = translate("BOOKING_CONFIRMED_TITLE", lang, token=booking["bookingToken"])
+    message = translate("BOOKING_CONFIRMED_BODY", lang, facility=facility_name, slot=booking["timeSlotLabel"])
     if mother and mother.user_id:
         await NotificationAdapter.create_notification(
             db,
             recipient_id=mother.user_id,
             sender_id=current_user.id,
-            title=f"Appointment Confirmed ({booking['bookingToken']})",
-            message=f"Scheduled at {booking.get('facilityName') or 'PHC'} ({booking['timeSlotLabel']}).",
+            title=title,
+            message=message,
             category=NotificationCategory.DOCTOR_APPOINTMENT,
             source=NotificationSource.SYSTEM,
             dedupe_key=f"booking-{booking['id']}",
             forward_bearer_token=extract_bearer_or_cookie_token(request),
         )
-    return success_response({"booking": booking}, status_code=201)
+    return success_response(
+        {"booking": booking},
+        status_code=201,
+        extra_meta={"languageCode": lang, "localizedMessage": f"{title} — {message}"},
+    )
 
 
 @router.get("")

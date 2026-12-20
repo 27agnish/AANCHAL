@@ -1,0 +1,20 @@
+{
+  "enterIdentifierPassword": "ᱢᱚᱵᱟᱭᱤᱞ/ᱤᱢᱮᱞ ᱟᱨ ᱯᱟᱥᱣᱟᱨᱰ ᱚᱞ ᱢᱮ᱾",
+  "signInFailed": "ᱥᱟᱭᱤᱱ ᱤᱱ ᱵᱟᱝ ᱦᱩᱭ ᱞᱮᱱᱟ᱾",
+  "signInLinkCareCard": "ᱟᱭᱳ ᱠᱮᱭᱟᱨ ᱠᱟᱨᱰ ᱡᱚᱲᱟᱣ ᱞᱟᱹᱜᱤᱫ ᱯᱩᱭᱞᱩ ᱯᱟᱥᱣᱟᱨᱰ/OTP ᱛᱮ ᱥᱟᱭᱤᱱ ᱤᱱ ᱢᱮ᱾",
+  "unableLinkCareCard": "ᱠᱮᱭᱟᱨ ᱠᱟᱨᱰ ᱵᱟᱝ ᱡᱚᱲᱟᱣ ᱫᱟᱲᱮᱭᱟᱫᱟ᱾",
+  "signInFirstSos": "ᱯᱩᱭᱞᱩ ᱥᱟᱭᱤᱱ ᱤᱱ ᱢᱮ (ᱥᱮ ᱪᱮᱛᱟᱱ 108 ᱮᱢᱵᱩᱞᱮᱱᱥ ᱠᱚᱞ ᱚᱛᱟᱭ ᱢᱮ)",
+  "unableLogSos": "SOS ᱵᱟᱝ ᱚᱞ ᱫᱟᱲᱮᱭᱟᱫᱟ; ᱞᱚᱜᱚᱱ 108 ᱠᱚᱞ ᱢᱮ",
+  "selectFacilityFirst": "ᱯᱩᱭᱞᱩ ᱱᱚᱠᱥᱟ ᱥᱮ ᱛᱟᱞᱤᱠᱟ ᱠᱷᱚᱱ ᱥᱟᱶᱟᱨ ᱛᱟᱞᱢᱟ ᱵᱟᱪᱷᱟᱣ ᱢᱮ᱾",
+  "signInBookAppointment": "ᱵᱷᱮᱴ ᱵᱩᱠ ᱞᱟᱹᱜᱤᱫ ᱨᱚᱞ ᱯᱚᱨᱴᱟᱞ (ᱟᱭᱳ ᱥᱮ ᱟᱥᱟ ᱮᱠᱟᱣᱩᱱᱴ) ᱠᱷᱚᱱ ᱥᱟᱭᱤᱱ ᱤᱱ ᱢᱮ᱾",
+  "noMotherProfile": "ᱥᱟᱭᱤᱱ ᱤᱱ ᱮᱠᱟᱣᱩᱱᱴ ᱞᱟᱹᱜᱤᱫ ᱟᱭᱳ ᱯᱨᱚᱯᱷᱟᱭᱤᱞ ᱵᱟᱝ ᱧᱟᱢ ᱞᱮᱱᱟ᱾ ᱯᱩᱭᱞᱩ ᱨᱮᱡᱤᱥᱴᱟᱨ ᱢᱮ᱾",
+  "unableConfirmAppointment": "ᱵᱷᱮᱴ ᱵᱟᱝ ᱴᱷᱤᱠ ᱫᱟᱲᱮᱭᱟᱫᱟ᱾",
+  "unableLoadFacilities": "ᱵᱮᱠᱮᱱᱰ ᱠᱷᱚᱱ ᱥᱟᱶᱟᱨ ᱛᱟᱞᱢᱟ ᱵᱟᱝ ᱞᱚᱰ ᱫᱟᱲᱮᱭᱟᱫᱟ: {{message}}",
+  "serverUnreachable": "ᱥᱟᱨᱵᱷᱟᱨ ᱵᱟᱝ ᱥᱮᱴᱮᱨᱚᱜ",
+  "geolocationUnsupported": "ᱴᱷᱟᱶ ᱥᱮᱵᱟ ᱥᱟᱯᱚᱴ ᱵᱟᱹᱱᱩᱜ",
+  "geolocationDeniedStatus": "ᱴᱷᱟᱶ ᱟᱱᱩᱢᱟᱛᱤ ᱢᱟᱱᱟ",
+  "geolocationUnavailableStatus": "ᱴᱷᱟᱶ ᱵᱟᱝ ᱧᱟᱢᱚᱜ",
+  "geolocationDeniedOrigin": "ᱴᱷᱟᱶ ᱟᱱᱩᱢᱟᱛᱤ ᱢᱟᱱᱟ — ᱨᱮᱡᱤᱥᱴᱟᱨ ᱛᱟᱞᱢᱟ ᱩᱫᱩᱜ ᱠᱟᱱᱟ (ᱫᱚᱦᱲᱟ ᱞᱟᱹᱜᱤᱫ ᱤᱧᱟᱜ ᱴᱷᱟᱶ ᱚᱛᱟᱭ ᱢᱮ)",
+  "geolocationUnavailableOrigin": "ᱴᱷᱟᱶ ᱵᱟᱝ ᱧᱟᱢᱚᱜ — ᱨᱮᱡᱤᱥᱴᱟᱨ ᱥᱟᱶᱟᱨ ᱛᱟᱞᱢᱟ ᱩᱫᱩᱜ ᱠᱟᱱᱟ",
+  "consultPhcDoctor": "ᱟᱢᱟᱜ PHC ᱰᱟᱠᱛᱚᱨ ᱥᱟᱶ ᱥᱟᱞᱟᱦ ᱢᱮ᱾"
+}

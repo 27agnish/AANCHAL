@@ -1,0 +1,12 @@
+{
+  "reviewSavedQueued": "ਸਮੀਖਿਆ ਸੁਰੱਖਿਅਤ ਤੇ ਕਤਾਰਬੱਧ",
+  "otpSentDemo": "ਤੁਹਾਡੇ ਮੋਬਾਈਲ 'ਤੇ OTP ਭੇਜਿਆ ਗਿਆ। ਡੈਮੋ ਸੈਸ਼ਨ ਤਿਆਰ!",
+  "careCardLinkedDemo": "ਕੇਅਰ ਕਾਰਡ ਜੁੜ ਗਿਆ! ਮਾਤਾ ਦ੍ਰਿਸ਼ ਖੁੱਲ੍ਹ ਰਿਹਾ ਹੈ…",
+  "ashaPinCachedDemo": "ਆਸ਼ਾ ਆਫ਼ਲਾਈਨ PIN ਤਸਦੀਕ ਤੇ ਸਥਾਨਕ ਤੌਰ 'ਤੇ ਸੁਰੱਖਿਅਤ।",
+  "doctorSessionDemo": "ਕਲੀਨਿਕਲ ਪੋਰਟਲ ਸੈਸ਼ਨ ਪ੍ਰਮਾਣਿਤ।",
+  "signedInAs": "{{name}} ({{role}}) ਵਜੋਂ ਸਾਈਨ ਇਨ ਕੀਤਾ।",
+  "careCardLinkedApi": "ਕੇਅਰ ਕਾਰਡ {{code}} ਤੁਹਾਡੇ ਖਾਤੇ ਨਾਲ ਜੁੜ ਗਿਆ।",
+  "sosAlertSent": "ਨੇੜਲੇ PHC ਨੂੰ SOS ਚੇਤਾਵਨੀ ਭੇਜੀ ਗਈ",
+  "appointmentConfirmed": "{{facility}} ਵਿਖੇ ਮੁਲਾਕਾਤ ਪੱਕੀ ਹੋਈ ({{token}})।",
+  "scheduled": "ਨਿਰਧਾਰਤ"
+}

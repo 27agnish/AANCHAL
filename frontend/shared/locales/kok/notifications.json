@@ -1,0 +1,12 @@
+{
+  "reviewSavedQueued": "नियाळ सांबाळलो आनी रांगेंत दवरलो",
+  "otpSentDemo": "तुमच्या मोबायलाचेर OTP धाडलो. डेमो सत्र तयार!",
+  "careCardLinkedDemo": "केअर कार्ड जोडलें! आवयचें दृश्य उगडटा…",
+  "ashaPinCachedDemo": "आशा ऑफलायन PIN तपासलो आनी थळाव्या जाग्यार सांबाळलो.",
+  "doctorSessionDemo": "क्लिनिकल पोर्टल सत्र प्रमाणित जालें.",
+  "signedInAs": "{{name}} ({{role}}) म्हूण साइन इन जालें.",
+  "careCardLinkedApi": "केअर कार्ड {{code}} तुमच्या खात्या कडेन जोडलें.",
+  "sosAlertSent": "लागींच्या PHC क SOS शिटकावणी धाडली",
+  "appointmentConfirmed": "{{facility}} हांगा भेट निश्चित जाली ({{token}}).",
+  "scheduled": "निश्चित"
+}

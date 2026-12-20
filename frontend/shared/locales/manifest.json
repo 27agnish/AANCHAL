@@ -1,0 +1,159 @@
+{
+  "version": "1.0.0",
+  "totalLanguages": 23,
+  "totalModules": 11,
+  "keysPerLanguage": 458,
+  "modules": [
+    "common",
+    "landing",
+    "mother",
+    "asha",
+    "booking",
+    "hospital",
+    "phc_doctor",
+    "notifications",
+    "forms",
+    "errors",
+    "ai_assistant"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "name": "English",
+      "nativeName": "English",
+      "rtl": false
+    },
+    {
+      "code": "as",
+      "name": "Assamese",
+      "nativeName": "অসমীয়া",
+      "rtl": false
+    },
+    {
+      "code": "bn",
+      "name": "Bengali",
+      "nativeName": "বাংলা",
+      "rtl": false
+    },
+    {
+      "code": "brx",
+      "name": "Bodo",
+      "nativeName": "बड़ो",
+      "rtl": false
+    },
+    {
+      "code": "doi",
+      "name": "Dogri",
+      "nativeName": "डोगरी",
+      "rtl": false
+    },
+    {
+      "code": "gu",
+      "name": "Gujarati",
+      "nativeName": "ગુજરાતી",
+      "rtl": false
+    },
+    {
+      "code": "hi",
+      "name": "Hindi",
+      "nativeName": "हिन्दी",
+      "rtl": false
+    },
+    {
+      "code": "kn",
+      "name": "Kannada",
+      "nativeName": "ಕನ್ನಡ",
+      "rtl": false
+    },
+    {
+      "code": "ks",
+      "name": "Kashmiri",
+      "nativeName": "कॉशुर",
+      "rtl": false
+    },
+    {
+      "code": "kok",
+      "name": "Konkani",
+      "nativeName": "कोंकणी",
+      "rtl": false
+    },
+    {
+      "code": "mai",
+      "name": "Maithili",
+      "nativeName": "मैथिली",
+      "rtl": false
+    },
+    {
+      "code": "ml",
+      "name": "Malayalam",
+      "nativeName": "മലയാളം",
+      "rtl": false
+    },
+    {
+      "code": "mni",
+      "name": "Manipuri",
+      "nativeName": "মৈতৈলোন্",
+      "rtl": false
+    },
+    {
+      "code": "mr",
+      "name": "Marathi",
+      "nativeName": "मराठी",
+      "rtl": false
+    },
+    {
+      "code": "ne",
+      "name": "Nepali",
+      "nativeName": "नेपाली",
+      "rtl": false
+    },
+    {
+      "code": "or",
+      "name": "Odia",
+      "nativeName": "ଓଡ଼ିଆ",
+      "rtl": false
+    },
+    {
+      "code": "pa",
+      "name": "Punjabi",
+      "nativeName": "ਪੰਜਾਬੀ",
+      "rtl": false
+    },
+    {
+      "code": "sa",
+      "name": "Sanskrit",
+      "nativeName": "संस्कृतम्",
+      "rtl": false
+    },
+    {
+      "code": "sat",
+      "name": "Santali",
+      "nativeName": "ᱥᱟᱱᱛᱟᱲᱤ",
+      "rtl": false
+    },
+    {
+      "code": "sd",
+      "name": "Sindhi",
+      "nativeName": "सिन्धी",
+      "rtl": false
+    },
+    {
+      "code": "ta",
+      "name": "Tamil",
+      "nativeName": "தமிழ்",
+      "rtl": false
+    },
+    {
+      "code": "te",
+      "name": "Telugu",
+      "nativeName": "తెలుగు",
+      "rtl": false
+    },
+    {
+      "code": "ur",
+      "name": "Urdu",
+      "nativeName": "اردو",
+      "rtl": true
+    }
+  ]
+}

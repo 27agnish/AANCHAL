@@ -1,0 +1,20 @@
+{
+  "enterIdentifierPassword": "मोबाइल/ईमेल आ पासवर्ड दिअ।",
+  "signInFailed": "साइन इन असफल भेल।",
+  "signInLinkCareCard": "मातृ देखभाल कार्ड जोड़बा सँ पहिने साइन इन करू।",
+  "unableLinkCareCard": "केयर कार्ड जोड़ल नहि जा सकल।",
+  "signInFirstSos": "पहिने साइन इन करू (वा ऊपर 108 एम्बुलेंस कें कॉल करू)",
+  "unableLogSos": "SOS दर्ज नहि भऽ सकल; तुरंत 108 कें कॉल करू",
+  "selectFacilityFirst": "पहिने नक्शा वा सूची सँ कोनो स्वास्थ्य केंद्र चुनू।",
+  "signInBookAppointment": "अपॉइंटमेंट बुक करबाक लेल कृपया भूमिका पोर्टल (माय वा आशा खाता) सँ साइन इन करू।",
+  "noMotherProfile": "साइन-इन खाता लेल कोनो माय प्रोफाइल नहि भेटल। पहिने पंजीकरण करू वा केयर कार्ड जोड़ू।",
+  "unableConfirmAppointment": "अपॉइंटमेंटक पुष्टि नहि भऽ सकल।",
+  "unableLoadFacilities": "बैकएंड सँ स्वास्थ्य केंद्र लोड नहि भऽ सकल: {{message}}",
+  "serverUnreachable": "सर्वर अनुपलब्ध",
+  "geolocationUnsupported": "जियोलोकेशन समर्थित नहि",
+  "geolocationDeniedStatus": "स्थान अनुमति अस्वीकृत",
+  "geolocationUnavailableStatus": "स्थान अनुपलब्ध",
+  "geolocationDeniedOrigin": "स्थान अनुमति अस्वीकृत — पंजीकृत केंद्र देखा रहल अछि (पुनः प्रयास लेल हमर स्थान दबाउ)",
+  "geolocationUnavailableOrigin": "स्थान उपलब्ध नहि — पंजीकृत स्वास्थ्य केंद्र देखा रहल अछि",
+  "consultPhcDoctor": "अपन PHC डॉक्टर सँ परामर्श करू।"
+}

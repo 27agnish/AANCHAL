@@ -45,9 +45,26 @@
       .replace(/"/g, '&quot;');
   }
 
+  function getActiveLang() {
+    if (typeof window !== 'undefined' && window.AanchalI18n && typeof window.AanchalI18n.getLanguage === 'function') {
+      return window.AanchalI18n.getLanguage();
+    }
+    return (typeof window !== 'undefined' && window.localStorage.getItem('aanchal_preferred_lang_v1')) || 'en';
+  }
+
+  function t(key, vars, fallback) {
+    if (typeof window !== 'undefined' && window.AanchalI18n && typeof window.AanchalI18n.t === 'function') {
+      return window.AanchalI18n.t(key, vars, fallback);
+    }
+    return fallback || key;
+  }
+
   async function apiRequest(path, options) {
     const opts = options || {};
     const headers = Object.assign({}, opts.headers || {});
+    const lang = getActiveLang();
+    if (!headers['X-Aanchal-Lang']) headers['X-Aanchal-Lang'] = lang;
+    if (!headers['Accept-Language']) headers['Accept-Language'] = lang;
     const token = getToken();
     if (token && !headers.Authorization) {
       headers.Authorization = 'Bearer ' + token;
@@ -64,7 +81,7 @@
       return {};
     });
     if (!res.ok || json.success === false) {
-      const msg = (json && json.error && json.error.message) || 'HTTP ' + res.status;
+      const msg = (json && json.error && (json.error.localizedMessage || json.error.message)) || 'HTTP ' + res.status;
       throw new Error(msg);
     }
     return json.data || json;
@@ -80,7 +97,7 @@
     return 'landing';
   }
 
-  function updateSyncBadge(online, labelText) {
+  function updateSyncBadge(online, i18nKey, fallbackText) {
     const btn = document.getElementById('syncPillBtn') || document.getElementById('ashaSyncBtn');
     const icon = document.getElementById('syncIcon') || document.getElementById('ashaSyncIcon');
     const label = document.getElementById('syncLabel') || document.getElementById('ashaSyncText');
@@ -88,49 +105,61 @@
     if (online) {
       btn.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-risk-low-container text-on-risk-low-container font-label text-label-sm border border-light-outline-variant shrink-0';
       icon.className = 'w-2 h-2 rounded-full bg-risk-low inline-block';
-      label.textContent = labelText || 'Online • API Synced';
+      label.setAttribute('data-i18n', i18nKey || 'common:onlineApiSynced');
+      label.textContent = t(i18nKey || 'common:onlineApiSynced', null, fallbackText || 'Online • API Synced');
     } else {
       btn.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-risk-medium-container text-on-risk-medium-container font-label text-label-sm border border-light-outline-variant shrink-0';
       icon.className = 'w-2 h-2 rounded-full bg-risk-medium inline-block';
-      label.textContent = labelText || 'Offline • Demo Mode';
+      label.setAttribute('data-i18n', i18nKey || 'common:offlineDemo');
+      label.textContent = t(i18nKey || 'common:offlineDemo', null, fallbackText || 'Offline • Demo Mode');
     }
   }
 
   async function syncHealthAndLanguages() {
     try {
       const h = await apiRequest('/api/health');
-      updateSyncBadge(h.status === 'ok', h.status === 'ok' ? 'Online • API Synced' : 'Online • Degraded');
+      if (h.status === 'ok') {
+        updateSyncBadge(true, 'common:onlineApiSynced', 'Online • API Synced');
+      } else {
+        updateSyncBadge(true, 'common:onlineDegraded', 'Online • Degraded');
+      }
     } catch {
-      updateSyncBadge(false, 'Offline • Demo Mode');
+      updateSyncBadge(false, 'common:offlineDemo', 'Offline • Demo Mode');
     }
 
-    const langSelect =
-      document.getElementById('langSelect') ||
-      document.getElementById('motherLang') ||
-      document.getElementById('ashaLang') ||
-      document.getElementById('docLang');
-    if (langSelect) {
-      try {
-        const res = await apiRequest('/api/ai/languages');
-        if (Array.isArray(res.languages) && res.languages.length > 0) {
-          const prev = langSelect.value || 'en';
-          langSelect.innerHTML = res.languages
-            .map(function (l) {
-              const label = l.nativeName && l.nativeName !== l.name ? l.nativeName + ' (' + l.name + ')' : l.name;
-              return '<option value="' + escapeHtml(l.code) + '">' + escapeHtml(label) + '</option>';
-            })
-            .join('');
-          langSelect.value = prev;
+    if (window.AanchalI18n && typeof window.AanchalI18n.populateSelectors === 'function') {
+      window.AanchalI18n.populateSelectors(document);
+    } else {
+      const langSelect =
+        document.getElementById('langSelect') ||
+        document.getElementById('motherLang') ||
+        document.getElementById('ashaLang') ||
+        document.getElementById('docLang') ||
+        document.getElementById('bookingLang') ||
+        document.getElementById('hospitalLang');
+      if (langSelect) {
+        try {
+          const res = await apiRequest('/api/ai/languages');
+          if (Array.isArray(res.languages) && res.languages.length > 0) {
+            const prev = langSelect.value || getActiveLang();
+            langSelect.innerHTML = res.languages
+              .map(function (l) {
+                const label = l.nativeName && l.nativeName !== l.name ? l.nativeName + ' (' + l.name + ')' : l.name;
+                return '<option value="' + escapeHtml(l.code) + '">' + escapeHtml(label) + '</option>';
+              })
+              .join('');
+            langSelect.value = prev;
+          }
+        } catch {
+          // Keep existing static <option> list untouched when offline
         }
-      } catch {
-        // Keep existing static <option> list untouched when offline
       }
     }
   }
 
   function wireAuthModal(onAuthenticated) {
     const docForm = document.getElementById('auth-panel-doctor');
-    const careCodeBtn = document.querySelector('#auth-panel-mother button[onclick*="Care Card"]');
+    const careCodeBtn = document.querySelector('#auth-panel-mother button[data-i18n="forms:linkCard"], #auth-panel-mother button[onclick*="Care Card"]');
     const statusEl = document.getElementById('authStatusMsg');
     const showAuthStatus = function (msg, isError) {
       if (!statusEl) return;
@@ -147,7 +176,7 @@
         const id = (document.getElementById('authDocId') || {}).value || '';
         const pw = (document.getElementById('authDocPass') || {}).value || '';
         if (!id.trim() || !pw) {
-          showAuthStatus('Enter mobile/email and password.', true);
+          showAuthStatus(t('errors:enterIdentifierPassword', null, 'Enter mobile/email and password.'), true);
           return;
         }
         try {
@@ -156,14 +185,17 @@
             body: { identifier: id.trim(), password: pw },
           });
           setSession(res.accessToken, res.user);
-          showAuthStatus('Signed in as ' + res.user.fullName + ' (' + res.user.role + ').', false);
+          showAuthStatus(
+            t('notifications:signedInAs', { name: res.user.fullName, role: res.user.role }, 'Signed in as ' + res.user.fullName + ' (' + res.user.role + ').'),
+            false
+          );
           if (typeof onAuthenticated === 'function') await onAuthenticated(res.user);
           setTimeout(function () {
             const dlg = document.getElementById('authModal');
             if (dlg && dlg.open) dlg.close();
           }, 600);
         } catch (err) {
-          showAuthStatus(err.message || 'Sign-in failed.', true);
+          showAuthStatus(err.message || t('errors:signInFailed', null, 'Sign-in failed.'), true);
         }
       };
     }
@@ -173,7 +205,7 @@
         const code = ((document.getElementById('authCareCode') || {}).value || '').trim();
         if (!code) return;
         if (!getToken()) {
-          showAuthStatus('Sign in via credentials first to link your Maternal Care Card.', true);
+          showAuthStatus(t('errors:signInLinkCareCard', null, 'Sign in via credentials first to link your Maternal Care Card.'), true);
           return;
         }
         try {
@@ -181,24 +213,34 @@
             method: 'POST',
             body: { careCardId: code },
           });
-          showAuthStatus('Care Card ' + code + ' linked to your account.', false);
+          showAuthStatus(t('notifications:careCardLinkedApi', { code: code }, 'Care Card ' + code + ' linked to your account.'), false);
           if (typeof onAuthenticated === 'function') await onAuthenticated();
         } catch (err) {
-          showAuthStatus(err.message || 'Unable to link Care Card.', true);
+          showAuthStatus(err.message || t('errors:unableLinkCareCard', null, 'Unable to link Care Card.'), true);
         }
       };
     }
   }
 
   async function initLandingPortal() {
+    let nearestFacility = null;
+    const renderNearestGps = function () {
+      const gpsEl = document.getElementById('landingGps');
+      if (!gpsEl || !nearestFacility) return;
+      const d = typeof nearestFacility.distanceKm === 'number'
+        ? t('common:kmAway', { km: nearestFacility.distanceKm }, nearestFacility.distanceKm + ' km')
+        : t('landing:nearby', null, 'nearby');
+      gpsEl.setAttribute('data-i18n', 'landing:gpsNearestFacility');
+      gpsEl.setAttribute('data-i18n-vars', JSON.stringify({ name: nearestFacility.name, dist: d }));
+      gpsEl.textContent = t('landing:gpsNearestFacility', { name: nearestFacility.name, dist: d }, 'GPS 26.8467° N, 80.9462° E · Nearest: ' + nearestFacility.name + ' (' + d + ')');
+    };
+
     try {
       const facRes = await apiRequest('/api/facilities?lat=26.8467&lng=80.9462');
       const facs = facRes.facilities || [];
       if (facs.length > 0 && document.getElementById('landingGps')) {
-        const nearest = facs[0];
-        const d = typeof nearest.distanceKm === 'number' ? nearest.distanceKm + ' km' : 'nearby';
-        document.getElementById('landingGps').textContent =
-          'GPS 26.8467° N, 80.9462° E · Nearest: ' + nearest.name + ' (' + d + ')';
+        nearestFacility = facs[0];
+        renderNearestGps();
       }
     } catch {
       // Preserve static baseline text offline
@@ -217,18 +259,20 @@
             const preg = m.activePregnancy || {};
             const rawRisk = String(preg.currentRiskLevel || 'ROUTINE').toUpperCase();
             const riskKey = rawRisk === 'URGENT' ? 'high' : rawRisk === 'MONITOR' ? 'medium' : 'low';
+            const riskI18nKey = riskKey === 'high' ? 'common:highRisk' : riskKey === 'medium' ? 'common:mediumRisk' : 'common:lowRisk';
             const badgeCls =
               riskKey === 'high'
                 ? 'bg-risk-high-container text-on-risk-high-container'
                 : riskKey === 'medium'
                   ? 'bg-risk-medium-container text-on-risk-medium-container'
                   : 'bg-risk-low-container text-on-risk-low-container';
+            const wks = preg.gestationalWeeks || '--';
             return (
               '<tr data-risk="' + riskKey + '">' +
               '<td class="py-gutter-sm px-gutter-sm font-title text-title-md text-light-on-surface">' + escapeHtml(m.fullName) + '</td>' +
               '<td class="py-gutter-sm px-gutter-sm font-mono text-mono-sm text-light-on-surface-variant">' + escapeHtml(m.village) + '</td>' +
-              '<td class="py-gutter-sm px-gutter-sm font-mono text-mono-sm">' + escapeHtml(preg.gestationalWeeks || '--') + ' wks</td>' +
-              '<td class="py-gutter-sm px-gutter-sm"><span class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm ' + badgeCls + '">' + escapeHtml(rawRisk) + '</span></td>' +
+              '<td class="py-gutter-sm px-gutter-sm font-mono text-mono-sm"><span data-i18n="common:weekShort" data-i18n-vars=\'' + escapeHtml(JSON.stringify({ weeks: wks })) + '\'>' + escapeHtml(t('common:weekShort', { weeks: wks }, 'Week ' + wks)) + '</span></td>' +
+              '<td class="py-gutter-sm px-gutter-sm"><span data-i18n="' + riskI18nKey + '" class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm ' + badgeCls + '">' + escapeHtml(t(riskI18nKey, null, rawRisk)) + '</span></td>' +
               '</tr>'
             );
           })
@@ -237,6 +281,7 @@
         // Ignore if unauthorized/offline
       }
     };
+    window.addEventListener('aanchal:languagechange', renderNearestGps);
     await loadCohort();
     wireAuthModal(loadCohort);
   }
@@ -269,7 +314,11 @@
         if (mothers.length === 0) return;
         activeMother = mothers[0];
         const greet = document.getElementById('motherGreeting');
-        if (greet) greet.textContent = 'Namaste, ' + activeMother.fullName;
+        if (greet) {
+          greet.setAttribute('data-i18n', 'mother:greeting');
+          greet.setAttribute('data-i18n-vars', JSON.stringify({ name: activeMother.fullName }));
+          greet.textContent = t('mother:greeting', { name: activeMother.fullName }, 'Namaste, ' + activeMother.fullName);
+        }
 
         const [ciRes, histRes] = await Promise.allSettled([
           apiRequest('/api/mothers/' + encodeURIComponent(activeMother.id) + '/care-instructions'),
@@ -277,7 +326,10 @@
         ]);
         if (ciRes.status === 'fulfilled' && Array.isArray(ciRes.value.careInstructions) && ciRes.value.careInstructions[0]) {
           const instrEl = document.getElementById('doctorInstruction');
-          if (instrEl) instrEl.textContent = ciRes.value.careInstructions[0].instructionText;
+          if (instrEl) {
+            instrEl.removeAttribute('data-i18n');
+            instrEl.textContent = ciRes.value.careInstructions[0].instructionText;
+          }
         }
         if (histRes.status === 'fulfilled' && Array.isArray(histRes.value.checkups) && histRes.value.checkups.length > 0) {
           const latest = histRes.value.checkups[histRes.value.checkups.length - 1];
@@ -301,7 +353,7 @@
       if (!query) return;
       if (getToken()) {
         try {
-          const lang = (document.getElementById('motherLang') || {}).value || 'en';
+          const lang = getActiveLang();
           const reply = await apiRequest('/api/ai/assistant', {
             method: 'POST',
             body: { message: query, languageCode: lang, role: 'mother' },
@@ -309,7 +361,7 @@
           const doList = document.getElementById('doList');
           const dontList = document.getElementById('dontList');
           if (doList) {
-            doList.innerHTML = '<li>' + escapeHtml(reply.reply || reply.guidance || 'Consult your PHC doctor.') + '</li>';
+            doList.innerHTML = '<li>' + escapeHtml(reply.reply || reply.guidance || t('errors:consultPhcDoctor', null, 'Consult your PHC doctor.')) + '</li>';
           }
           if (dontList && reply.clinicalDisclaimer) {
             dontList.innerHTML = '<li>' + escapeHtml(reply.clinicalDisclaimer) + '</li>';
@@ -341,9 +393,9 @@
             },
           });
           const booking = bRes.booking || {};
-          document.getElementById('nextVisitSummary').textContent = booking.timeSlotLabel || 'Scheduled';
+          document.getElementById('nextVisitSummary').textContent = booking.timeSlotLabel || t('notifications:scheduled', null, 'Scheduled');
           document.getElementById('nextVisitFacility').textContent = booking.facilityName || facText;
-          document.getElementById('nextVisitStatus').textContent = booking.status || 'Confirmed';
+          document.getElementById('nextVisitStatus').textContent = booking.status || t('common:confirmed', null, 'Confirmed');
           document.getElementById('ancBookingModal').close();
           return;
         } catch {
@@ -359,11 +411,13 @@
       const btn = document.createElement('button');
       btn.id = 'sosLogBtn';
       btn.type = 'button';
+      btn.setAttribute('data-i18n', 'mother:logLiveGpsSos');
       btn.className = 'min-h-[44px] w-full rounded-full border border-risk-high text-risk-high font-label text-label-lg';
-      btn.textContent = 'Log Live GPS Emergency Alert';
+      btn.textContent = t('mother:logLiveGpsSos', null, 'Log Live GPS Emergency Alert');
       btn.onclick = async function () {
         if (!getToken()) {
-          btn.textContent = 'Sign in first (or tap Call 108 Ambulance above)';
+          btn.setAttribute('data-i18n', 'errors:signInFirstSos');
+          btn.textContent = t('errors:signInFirstSos', null, 'Sign in first (or tap Call 108 Ambulance above)');
           return;
         }
         try {
@@ -376,13 +430,24 @@
               symptoms: ['Emergency SOS from Mother Portal'],
             },
           });
-          btn.textContent = 'SOS Alert Sent to Nearest PHC';
+          btn.setAttribute('data-i18n', 'notifications:sosAlertSent');
+          btn.textContent = t('notifications:sosAlertSent', null, 'SOS Alert Sent to Nearest PHC');
         } catch (err) {
-          btn.textContent = err.message || 'Unable to log SOS; Call 108 immediately';
+          btn.removeAttribute('data-i18n');
+          btn.textContent = err.message || t('errors:unableLogSos', null, 'Unable to log SOS; Call 108 immediately');
         }
       };
       sosFooter.insertBefore(btn, sosFooter.lastElementChild);
     }
+
+    window.addEventListener('aanchal:languagechange', function (ev) {
+      if (getToken() && activeMother && activeMother.id && ev && ev.detail && ev.detail.lang) {
+        apiRequest('/api/mothers/' + encodeURIComponent(activeMother.id), {
+          method: 'PATCH',
+          body: { preferredLanguage: ev.detail.lang },
+        }).catch(function () {});
+      }
+    });
 
     await loadMotherData();
     wireAuthModal(loadMotherData);
@@ -563,12 +628,20 @@
     const markerById = {};
     let tileErrorReported = false;
 
-    const FACILITY_STYLES = {
-      GOV_HOSPITAL: { code: 'G', label: 'Government Hospital', color: '#00514D' },
-      PHC: { code: 'P', label: 'Primary Health Centre (PHC)', color: '#047857' },
-      CHC: { code: 'C', label: 'Community Health Centre (CHC)', color: '#0F766E' },
-      PRIVATE_HOSPITAL: { code: 'H', label: 'Private Hospital / Clinic', color: '#1D4ED8' },
-      EMERGENCY: { code: 'E', label: 'Emergency Unit', color: '#B91C1C' },
+    const getFacilityStyle = function (facilityType) {
+      const map = {
+        GOV_HOSPITAL: { code: 'G', labelKey: 'booking:typeGovHospital', fallback: 'Government Hospital', color: '#00514D' },
+        PHC: { code: 'P', labelKey: 'booking:typePhc', fallback: 'Primary Health Centre (PHC)', color: '#047857' },
+        CHC: { code: 'C', labelKey: 'booking:typeChc', fallback: 'Community Health Centre (CHC)', color: '#0F766E' },
+        PRIVATE_HOSPITAL: { code: 'H', labelKey: 'booking:typePrivate', fallback: 'Private Hospital / Clinic', color: '#1D4ED8' },
+        EMERGENCY: { code: 'E', labelKey: 'booking:typeEmergency', fallback: 'Emergency Unit', color: '#B91C1C' },
+      };
+      const meta = map[facilityType] || { code: 'C', labelKey: '', fallback: facilityType || 'Clinic', color: '#0F766E' };
+      return {
+        code: meta.code,
+        color: meta.color,
+        label: meta.labelKey ? t(meta.labelKey, null, meta.fallback) : meta.fallback,
+      };
     };
 
     const setFormMsg = function (msg, isError) {
@@ -593,7 +666,7 @@
         const res = await apiRequest('/api/bookings');
         const items = res.bookings || [];
         if (items.length === 0) {
-          list.innerHTML = '<p class="font-body text-body-md text-light-on-surface-variant">No appointments booked yet.</p>';
+          list.innerHTML = '<p data-i18n="booking:noBookingsYet" class="font-body text-body-md text-light-on-surface-variant">' + escapeHtml(t('booking:noBookingsYet', null, 'No appointments booked yet.')) + '</p>';
           return;
         }
         list.innerHTML = items
@@ -601,7 +674,7 @@
             return (
               '<div class="bg-light-primary-soft rounded-md p-gutter-sm flex items-center justify-between gap-gutter-sm">' +
               '<div>' +
-              '<p class="font-label text-label-lg text-light-on-surface">' + escapeHtml(b.facilityName || 'Healthcare Facility') + '</p>' +
+              '<p class="font-label text-label-lg text-light-on-surface">' + escapeHtml(b.facilityName || t('booking:typePrivate', null, 'Healthcare Facility')) + '</p>' +
               '<p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">' +
               escapeHtml((b.scheduledAt || '').slice(0, 10) + ' · ' + b.timeSlotLabel + ' · ' + b.bookingToken) +
               '</p>' +
@@ -634,11 +707,7 @@
     }
 
     const buildFacilityIcon = function (facility, isSelected) {
-      const meta = FACILITY_STYLES[facility.facilityType] || {
-        code: 'C',
-        label: facility.facilityType || 'Clinic',
-        color: '#0F766E',
-      };
+      const meta = getFacilityStyle(facility.facilityType);
       const ring = isSelected ? 'box-shadow:0 0 0 5px rgba(0,81,77,0.35),0 2px 8px rgba(0,0,0,0.35);transform:scale(1.12);' : 'box-shadow:0 2px 6px rgba(0,0,0,0.28);';
       return window.L.divIcon({
         className: 'aanchal-facility-div-icon',
@@ -657,18 +726,22 @@
     };
 
     const buildPopupHtml = function (f) {
-      const meta = FACILITY_STYLES[f.facilityType] || { label: f.facilityType || 'Healthcare Facility' };
-      const servicesList = Array.isArray(f.services) && f.services.length > 0 ? f.services.join(', ') : 'General Maternal Care';
-      const distLine = typeof f.distanceKm === 'number' ? '<p style="margin:3px 0;font-size:12px;color:#00514D;font-weight:600;">Distance: ' + escapeHtml(f.distanceKm) + ' km</p>' : '';
-      const bedsLine = typeof f.totalAvailableBeds === 'number' ? '<p style="margin:3px 0;font-size:12px;">Available Beds: ' + escapeHtml(f.totalAvailableBeds) + '</p>' : '';
-      const emgPhone = f.emergencyPhone ? ' · Emergency: ' + escapeHtml(f.emergencyPhone) : '';
+      const meta = getFacilityStyle(f.facilityType);
+      const servicesList = Array.isArray(f.services) && f.services.length > 0 ? f.services.join(', ') : t('booking:generalMaternalCare', null, 'General Maternal Care');
+      const distLine = typeof f.distanceKm === 'number'
+        ? '<p style="margin:3px 0;font-size:12px;color:#00514D;font-weight:600;">' + escapeHtml(t('booking:popupDistance', null, 'Distance')) + ': ' + escapeHtml(t('common:kmAway', { km: f.distanceKm }, f.distanceKm + ' km')) + '</p>'
+        : '';
+      const bedsLine = typeof f.totalAvailableBeds === 'number'
+        ? '<p style="margin:3px 0;font-size:12px;">' + escapeHtml(t('booking:popupAvailableBeds', null, 'Available Beds')) + ': ' + escapeHtml(f.totalAvailableBeds) + '</p>'
+        : '';
+      const emgPhone = f.emergencyPhone ? ' · ' + escapeHtml(t('booking:popupEmergency', null, 'Emergency')) + ': ' + escapeHtml(f.emergencyPhone) : '';
       return (
-        '<div style="min-width:210px;max-width:260px;font-family:DM Sans,sans-serif;color:#181C1C;">' +
+        '<div style="min-width:210px;max-width:260px;font-family:DM Sans,Noto Sans,sans-serif;color:#181C1C;">' +
         '<div style="font-size:11px;font-weight:700;color:#00514D;text-transform:uppercase;margin-bottom:2px;">' + escapeHtml(meta.label) + '</div>' +
         '<strong style="font-size:14px;display:block;margin-bottom:4px;">' + escapeHtml(f.name) + '</strong>' +
         '<p style="margin:3px 0;font-size:12px;color:#3F4947;">' + escapeHtml(f.address) + '</p>' +
-        '<p style="margin:3px 0;font-size:12px;">Phone: ' + escapeHtml(f.contactPhone || 'N/A') + emgPhone + '</p>' +
-        '<p style="margin:3px 0;font-size:12px;">Services: ' + escapeHtml(servicesList) + '</p>' +
+        '<p style="margin:3px 0;font-size:12px;">' + escapeHtml(t('booking:popupPhone', null, 'Phone')) + ': ' + escapeHtml(f.contactPhone || 'N/A') + emgPhone + '</p>' +
+        '<p style="margin:3px 0;font-size:12px;">' + escapeHtml(t('booking:popupServices', null, 'Services')) + ': ' + escapeHtml(servicesList) + '</p>' +
         distLine +
         bedsLine +
         '</div>'
@@ -765,20 +838,22 @@
       const sub = document.getElementById('bookDoctorSub');
       const badge = document.getElementById('bookAvailBadge');
       if (!f) {
-        if (titleEl) titleEl.textContent = 'Book Doctor Appointment';
-        if (sub) sub.textContent = 'Select a healthcare facility on the map or list';
+        if (titleEl) titleEl.textContent = t('booking:bookTitleDefault', null, 'Book Doctor Appointment');
+        if (sub) sub.textContent = t('booking:bookSubDefault', null, 'Select a healthcare facility on the map or list');
         if (badge) {
-          badge.textContent = 'Select Facility';
+          badge.textContent = t('booking:mapStatusUnavailable', null, 'Unavailable');
           badge.className = 'px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm shrink-0';
         }
         return;
       }
-      const dist = typeof f.distanceKm === 'number' ? ' · ' + f.distanceKm + ' km' : '';
-      if (titleEl) titleEl.textContent = 'Book at ' + f.name;
+      const dist = typeof f.distanceKm === 'number' ? ' · ' + t('common:kmAway', { km: f.distanceKm }, f.distanceKm + ' km') : '';
+      if (titleEl) titleEl.textContent = t('booking:bookTitleFacility', { name: f.name }, 'Book at ' + f.name);
       if (sub) sub.textContent = f.address + dist;
       if (badge) {
         const docs = Number(f.doctorsAvailableCount || 0);
-        badge.textContent = docs > 0 ? docs + ' Doctors Available' : (f.is24x7 ? 'Open 24x7' : 'Open');
+        badge.textContent = docs > 0
+          ? t('booking:doctorsAvailableCount', { count: docs }, docs + ' Doctors Available')
+          : (f.is24x7 ? t('booking:open24x7', null, 'Open 24x7') : t('booking:openNow', null, 'Open'));
         badge.className = 'px-gutter-sm py-gutter-xs rounded-full bg-risk-low-container text-on-risk-low-container font-label text-label-sm shrink-0';
       }
     };
@@ -819,12 +894,14 @@
       const map = ensureLeafletMap();
       const filtered = getFilteredFacilities();
       const allBtn = document.getElementById('filterAllBtn');
-      if (allBtn) allBtn.textContent = 'All (' + liveFacilities.length + ')';
+      if (allBtn) {
+        allBtn.textContent = t('common:allCount', { count: liveFacilities.length }, 'All (' + liveFacilities.length + ')');
+      }
 
       const noticeEl = document.getElementById('bookingFilterNotice');
       if (noticeEl) {
         if (activeFilter === 'near' && !userCoords) {
-          noticeEl.textContent = 'Tap "Locate Me" above to measure facilities within 5 km of your actual location.';
+          noticeEl.textContent = t('booking:nearNoticeNeedLocation', null, 'Tap "Locate Me" above to measure facilities within 5 km of your actual location.');
           noticeEl.classList.remove('hidden');
         } else {
           noticeEl.classList.add('hidden');
@@ -868,18 +945,18 @@
 
       const mapStatus = document.getElementById('bookingMapStatus');
       if (mapStatus) {
-        mapStatus.textContent = 'OpenStreetMap · ' + filtered.length + ' of ' + liveFacilities.length + ' Facilities Shown';
+        mapStatus.textContent = t('booking:mapStatusCount', { shown: filtered.length, total: liveFacilities.length }, 'OpenStreetMap · ' + filtered.length + ' of ' + liveFacilities.length + ' Facilities Shown');
       }
 
       const listEl = document.getElementById('facilityList');
       if (!listEl) return;
       if (filtered.length === 0) {
         const emptyMsg = liveFacilities.length === 0
-          ? 'No healthcare facilities are currently registered in the database.'
-          : 'No healthcare facilities match this filter.';
+          ? t('booking:emptyDatabase', null, 'No healthcare facilities are currently registered in the database.')
+          : t('booking:emptyFilter', null, 'No healthcare facilities match this filter.');
         listEl.innerHTML =
           '<div class="col-span-full rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-md font-body text-body-md text-light-on-surface-variant">' +
-          emptyMsg +
+          escapeHtml(emptyMsg) +
           '</div>';
         return;
       }
@@ -887,16 +964,23 @@
       listEl.innerHTML = filtered
         .map(function (f, idx) {
           const isSel = selectedFacility && selectedFacility.id === f.id;
-          const bedsInfo = typeof f.totalAvailableBeds === 'number' ? ' · ' + f.totalAvailableBeds + ' Beds Free' : '';
-          const distText = typeof f.distanceKm === 'number' ? f.distanceKm + ' km' : (f.district || f.villageOrCity || '');
-          const docsInfo = Number(f.doctorsAvailableCount || 0) > 0 ? ' · ' + f.doctorsAvailableCount + ' Doctors' : '';
+          const style = getFacilityStyle(f.facilityType);
+          const bedsInfo = typeof f.totalAvailableBeds === 'number'
+            ? ' · ' + t('booking:bedsFree', { count: f.totalAvailableBeds }, f.totalAvailableBeds + ' Beds Free')
+            : '';
+          const distText = typeof f.distanceKm === 'number'
+            ? t('common:kmAway', { km: f.distanceKm }, f.distanceKm + ' km')
+            : (f.district || f.villageOrCity || '');
+          const docsInfo = Number(f.doctorsAvailableCount || 0) > 0
+            ? ' · ' + t('booking:doctorsCount', { count: f.doctorsAvailableCount }, f.doctorsAvailableCount + ' Doctors')
+            : '';
           return (
             '<article data-fac-id="' + escapeHtml(f.id) + '" class="cursor-pointer rounded-md border ' +
             (isSel ? 'border-light-primary bg-light-primary-soft' : 'border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low') +
             ' p-gutter-sm flex flex-col gap-gutter-xs">' +
             '<div class="flex items-center justify-between gap-gutter-xs">' +
             '<h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">' + (idx + 1) + '. ' + escapeHtml(f.name) + '</h2>' +
-            '<span class="px-gutter-sm py-gutter-xs rounded-full bg-risk-low-container text-on-risk-low-container font-label text-label-sm shrink-0">' + escapeHtml(f.facilityType) + '</span>' +
+            '<span class="px-gutter-sm py-gutter-xs rounded-full bg-risk-low-container text-on-risk-low-container font-label text-label-sm shrink-0">' + escapeHtml(style.label) + '</span>' +
             '</div>' +
             '<p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">' + escapeHtml(f.address) + '</p>' +
             '<p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">' + escapeHtml(distText + docsInfo + bedsInfo) + '</p>' +
@@ -930,25 +1014,25 @@
 
         if (originStats) {
           originStats.textContent = coords
-            ? coords.lat.toFixed(4) + '°, ' + coords.lng.toFixed(4) + '° · ' + liveFacilities.length + ' Facilities'
-            : liveFacilities.length + ' Registered Facilities';
+            ? t('booking:originShowingCoords', { lat: coords.lat.toFixed(4), lng: coords.lng.toFixed(4), count: liveFacilities.length }, coords.lat.toFixed(4) + '°, ' + coords.lng.toFixed(4) + '° · ' + liveFacilities.length + ' Facilities')
+            : t('booking:originRegisteredCount', { count: liveFacilities.length }, liveFacilities.length + ' Registered Facilities');
         }
         if (originText && !coords) {
-          originText.textContent = 'Showing registered healthcare facilities (allow location for live distance sorting)';
+          originText.textContent = t('booking:originShowingHint', null, 'Showing registered healthcare facilities (allow location for live distance sorting)');
         }
       } catch (err) {
         liveFacilities = [];
         updateBookingHeader(null);
         renderFacilitiesAndMarkers(false);
         const mapStatus = document.getElementById('bookingMapStatus');
-        if (mapStatus) mapStatus.textContent = 'OpenStreetMap · Facilities Unavailable';
+        if (mapStatus) mapStatus.textContent = t('booking:mapStatusUnavailable', null, 'OpenStreetMap · Facilities Unavailable');
         if (listEl) {
           listEl.innerHTML =
             '<div class="col-span-full rounded-md border border-risk-high bg-risk-high-container text-on-risk-high-container p-gutter-md font-body text-body-md">' +
-            escapeHtml('Unable to load healthcare facilities from backend: ' + (err.message || 'Server unreachable')) +
+            escapeHtml(t('errors:unableLoadFacilities', { message: err.message || t('errors:serverUnreachable', null, 'Server unreachable') }, 'Unable to load healthcare facilities from backend: ' + (err.message || 'Server unreachable'))) +
             '</div>';
         }
-        if (originStats) originStats.textContent = 'Facilities unavailable';
+        if (originStats) originStats.textContent = t('booking:originUnavailable', null, 'Facilities unavailable');
       }
     };
 
@@ -958,6 +1042,7 @@
       if (userMarker && map.hasLayer(userMarker)) {
         map.removeLayer(userMarker);
       }
+      const userLocLabel = t('booking:yourCurrentLocation', null, 'Your Current Location');
       userMarker = window.L.marker([coords.lat, coords.lng], {
         icon: window.L.divIcon({
           className: 'aanchal-user-loc-icon',
@@ -965,9 +1050,9 @@
           iconSize: [18, 18],
           iconAnchor: [9, 9],
         }),
-        title: 'Your Current Location',
+        title: userLocLabel,
       })
-        .bindPopup('<strong>Your Current Location</strong>')
+        .bindPopup('<strong>' + escapeHtml(userLocLabel) + '</strong>')
         .addTo(map);
     };
 
@@ -975,18 +1060,17 @@
       const statusEl = document.getElementById('bookingLocationStatus');
       const originText = document.getElementById('bookingOriginText');
       if (typeof navigator === 'undefined' || !navigator.geolocation) {
-        if (statusEl) statusEl.textContent = 'Geolocation Unsupported';
+        if (statusEl) statusEl.textContent = t('errors:geolocationUnsupported', null, 'Geolocation Unsupported');
         return;
       }
-      if (statusEl) statusEl.textContent = 'Locating...';
+      if (statusEl) statusEl.textContent = t('common:loading', null, 'Locating...');
       navigator.geolocation.getCurrentPosition(
         function (pos) {
           userCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
           updateUserLocationMarker(userCoords);
-          if (statusEl) statusEl.textContent = 'GPS Active';
+          if (statusEl) statusEl.textContent = t('booking:statusGpsActive', null, 'GPS Active');
           if (originText) {
-            originText.textContent =
-              'Origin: Current GPS (' + userCoords.lat.toFixed(4) + '°, ' + userCoords.lng.toFixed(4) + '°)';
+            originText.textContent = t('booking:originLiveGps', null, 'Using your browser GPS location for distance sorting');
           }
           void loadFacilitiesFromApi(userCoords, recenterAfter);
           if (recenterAfter && leafletMap) {
@@ -995,11 +1079,15 @@
         },
         function (geoErr) {
           const denied = geoErr && geoErr.code === 1;
-          if (statusEl) statusEl.textContent = denied ? 'Location Permission Denied' : 'Location Unavailable';
+          if (statusEl) {
+            statusEl.textContent = denied
+              ? t('errors:geolocationDeniedStatus', null, 'Location Permission Denied')
+              : t('errors:geolocationUnavailableStatus', null, 'Location Unavailable');
+          }
           if (originText) {
             originText.textContent = denied
-              ? 'Location access denied — showing registered facilities (tap Locate Me to retry)'
-              : 'Location unavailable — showing registered healthcare facilities';
+              ? t('errors:geolocationDeniedOrigin', null, 'Location access denied — showing registered facilities (tap Locate Me to retry)')
+              : t('errors:geolocationUnavailableOrigin', null, 'Location unavailable — showing registered healthcare facilities');
           }
         },
         { enableHighAccuracy: false, timeout: 8000, maximumAge: 60000 }
@@ -1023,6 +1111,12 @@
       };
     }
 
+    window.addEventListener('aanchal:languagechange', function () {
+      if (userCoords) updateUserLocationMarker(userCoords);
+      updateBookingHeader(selectedFacility);
+      renderFacilitiesAndMarkers(false);
+    });
+
     ensureLeafletMap();
     await loadFacilitiesFromApi(null, true);
     requestBrowserLocation(false);
@@ -1031,15 +1125,15 @@
       if (e) e.preventDefault();
       setFormMsg('', false);
       if (!selectedFacility) {
-        setFormMsg('Select a healthcare facility from the map or list first.', true);
+        setFormMsg(t('errors:selectFacilityFirst', null, 'Select a healthcare facility from the map or list first.'), true);
         return;
       }
       if (!getToken()) {
-        setFormMsg('Please sign in via Role Portal (Mother or ASHA account) to book an appointment.', true);
+        setFormMsg(t('errors:signInBookAppointment', null, 'Please sign in via Role Portal (Mother or ASHA account) to book an appointment.'), true);
         return;
       }
       if (!activeMotherId) {
-        setFormMsg('No mother profile found for the signed-in account. Register or claim a Care Card first.', true);
+        setFormMsg(t('errors:noMotherProfile', null, 'No mother profile found for the signed-in account. Register or claim a Care Card first.'), true);
         return;
       }
       try {
@@ -1057,10 +1151,17 @@
           },
         });
         const b = bRes.booking || {};
-        setFormMsg('Appointment confirmed at ' + (b.facilityName || selectedFacility.name) + ' (' + (b.bookingToken || 'Booked') + ').', false);
+        setFormMsg(
+          t(
+            'notifications:appointmentConfirmed',
+            { facility: b.facilityName || selectedFacility.name, token: b.bookingToken || t('booking:bookedToken', null, 'Booked') },
+            'Appointment confirmed at ' + (b.facilityName || selectedFacility.name) + ' (' + (b.bookingToken || 'Booked') + ').'
+          ),
+          false
+        );
         await renderConfirmedBookings();
       } catch (err) {
-        setFormMsg(err.message || 'Unable to confirm appointment.', true);
+        setFormMsg(err.message || t('errors:unableConfirmAppointment', null, 'Unable to confirm appointment.'), true);
       }
     };
   }
@@ -1078,7 +1179,11 @@
       }
       if (hospitals[0]) {
         const kpiCards = document.querySelectorAll('main > section.grid span.font-headline.text-headline-lg');
-        if (kpiCards[2]) kpiCards[2].textContent = hospitals[0].bloodBankUnits + ' Units';
+        if (kpiCards[2]) {
+          kpiCards[2].setAttribute('data-i18n', 'hospital:units');
+          kpiCards[2].setAttribute('data-i18n-vars', JSON.stringify({ count: hospitals[0].bloodBankUnits }));
+          kpiCards[2].textContent = t('hospital:units', { count: hospitals[0].bloodBankUnits }, hospitals[0].bloodBankUnits + ' Units');
+        }
       }
     } catch {
       // Preserve static Stitch capacity preview offline
@@ -1108,9 +1213,15 @@
   }
 
   let portalBooted = false;
-  function bootAanchalPortal() {
+  async function bootAanchalPortal() {
     if (portalBooted) return;
     portalBooted = true;
+    if (window.AanchalI18n && window.AanchalI18n.ready) {
+      await Promise.race([
+        window.AanchalI18n.ready,
+        new Promise(function (resolve) { setTimeout(resolve, 1500); }),
+      ]);
+    }
     void syncHealthAndLanguages();
     const portal = detectPortal();
     if (portal === 'landing') void initLandingPortal();

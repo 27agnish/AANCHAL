@@ -1,0 +1,20 @@
+{
+  "enterIdentifierPassword": "मोबाइल/ईमेल ति पासवर्ड दियु।",
+  "signInFailed": "साइन इन नाकाम गोव।",
+  "signInLinkCareCard": "माज देखभाल कार्ड जोडने ख़ातिर गॉडनिथ साइन इन करिव।",
+  "unableLinkCareCard": "केयर कार्ड जोडिथ गोव नि।",
+  "signInFirstSos": "गॉडनिथ साइन इन करिव (या प्यठ 108 एम्बुलेंस कॉल करिव)",
+  "unableLogSos": "SOS दर्ज गोव नि; फ़ौरन 108 प्यठ कॉल करिव",
+  "selectFacilityFirst": "गॉडनिथ नक़्शह या फ़हरिस्त मंज़ कान्ह सेहत केंद्र चुनिउ।",
+  "signInBookAppointment": "अपॉइंटमेंट बुक करने ख़ातिर मेहरबानी करिथ किरदार पोर्टल (माज या आशा खाता) ज़रीये साइन इन करिव।",
+  "noMotherProfile": "साइन-इन खाता ख़ातिर कान्ह तिय माज प्रोफ़ाइल मिल्योव नि। गॉडनिथ रजिस्टर करिव या केयर कार्ड जोडिउ।",
+  "unableConfirmAppointment": "अपॉइंटमेंट पक्का गोव नि।",
+  "unableLoadFacilities": "बैकएंड प्यठ सेहत केंद्र लोड गोव नि: {{message}}",
+  "serverUnreachable": "सर्वर दस्तयाब नि",
+  "geolocationUnsupported": "ज्योलोकेशन मदद नि",
+  "geolocationDeniedStatus": "जाय इजाज़त नामंज़ूर",
+  "geolocationUnavailableStatus": "जाय दस्तयाब नि",
+  "geolocationDeniedOrigin": "जाय इजाज़त नामंज़ूर — रजिस्टर्ड केंद्र हावान छि (दुबारह कोशिश ख़ातिर म्यॉन जाय दबाविउ)",
+  "geolocationUnavailableOrigin": "जाय दस्तयाब नि — रजिस्टर्ड सेहत केंद्र हावान छि",
+  "consultPhcDoctor": "पनि PHC डाक्टर स्यथ मशवरह करिव।"
+}

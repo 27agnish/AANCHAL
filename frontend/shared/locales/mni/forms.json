@@ -1,0 +1,22 @@
+{
+  "authModalTitle": "চঙবা / রেজিস্তর",
+  "authModalSub": "মখা চৎথনবা নহাক্কী আঁচল থৌদাং খনউ",
+  "authCloseAria": "সাইন ইন বোক্স লোইশিল্লু",
+  "authRoleTabAria": "থৌদাং প্রমাণীকরণ",
+  "authTabMother": "মমা / ইমুং",
+  "authTabAsha": "আশা কর্মী",
+  "authTabDoctor": "PHC দোক্তর",
+  "motherPhoneLabel": "ফোন নম্বর (পাসৱর্দ দরকার লৈতে)",
+  "verifyOtp": "OTP চেক তৌউ",
+  "careCardPrompt": "মেতর্নেল কেয়ার কার্দ কোদ ইউ / QR স্কেন তৌউ",
+  "linkCard": "কার্দ শম্নহল্লু",
+  "ashaPhoneLabel": "আশা মোবাইল নম্বর",
+  "offlinePinLabel": "অঙ্ক 4 গী ওফলাইন PIN",
+  "pinDigitAria": "PIN অঙ্ক {{num}}",
+  "offlinePinNote": "সিগনেল লৈতবা খুঙ্গং চৎনবা ওফলাইন PIN সেসন সেভ তৌরে",
+  "signInAshaBtn": "আশা কর্মী ওইনা সাইন ইন তৌউ",
+  "doctorIdLabel": "দোক্তর রেজিস্ত্রেসন ID / ইমেল",
+  "passwordLabel": "পাসৱর্দ",
+  "signInClinicalBtn": "ক্লিনিকেল পোর্তেলদা সাইন ইন তৌউ",
+  "demoModeFooter": "ডেমো মোড চলাইরি — নত্রগা খুদক্তা চঙনবা লেন্দিং পেজদা থৌদাং কার্দ অমত্তদা ক্লিক তৌউ।"
+}

@@ -1,0 +1,22 @@
+{
+  "authModalTitle": "સાઇન ઇન / નોંધણી",
+  "authModalSub": "આગળ વધવા તમારી આંચલ ભૂમિકા પસંદ કરો",
+  "authCloseAria": "સાઇન ઇન વિન્ડો બંધ કરો",
+  "authRoleTabAria": "ભૂમિકા પ્રમાણીકરણ",
+  "authTabMother": "માતા / પરિવાર",
+  "authTabAsha": "આશા કાર્યકર",
+  "authTabDoctor": "PHC ડૉક્ટર",
+  "motherPhoneLabel": "ફોન નંબર (પાસવર્ડ જરૂરી નથી)",
+  "verifyOtp": "OTP ચકાસો",
+  "careCardPrompt": "માતા કેર કાર્ડ કોડ દાખલ કરો / QR સ્કેન કરો",
+  "linkCard": "કાર્ડ જોડો",
+  "ashaPhoneLabel": "આશા મોબાઇલ નંબર",
+  "offlinePinLabel": "4-અંકનો ઓફલાઇન PIN",
+  "pinDigitAria": "PIN અંક {{num}}",
+  "offlinePinNote": "નેટવર્ક વગરના ગામની મુલાકાત માટે ઓફલાઇન PIN સત્ર સંગ્રહિત",
+  "signInAshaBtn": "આશા કાર્યકર તરીકે સાઇન ઇન કરો",
+  "doctorIdLabel": "ડૉક્ટર નોંધણી ID / ઇમેઇલ",
+  "passwordLabel": "પાસવર્ડ",
+  "signInClinicalBtn": "ક્લિનિકલ પોર્ટલમાં સાઇન ઇન કરો",
+  "demoModeFooter": "ડેમો મોડ સક્રિય — તાત્કાલિક પ્રવેશ માટે લેન્ડિંગ પૃષ્ઠ પરના કોઈપણ ભૂમિકા કાર્ડ પર ક્લિક કરો."
+}

@@ -1,0 +1,20 @@
+{
+  "enterIdentifierPassword": "موبائل/ای میل اور پاس ورڈ درج کریں۔",
+  "signInFailed": "سائن ان ناکام رہا۔",
+  "signInLinkCareCard": "زچگی کیئر کارڈ منسلک کرنے کے لیے پہلے سائن ان کریں۔",
+  "unableLinkCareCard": "کیئر کارڈ منسلک نہ ہو سکا۔",
+  "signInFirstSos": "پہلے سائن ان کریں (یا اوپر 108 ایمبولینس کو کال کریں)",
+  "unableLogSos": "SOS درج نہ ہو سکا؛ فوری طور پر 108 پر کال کریں",
+  "selectFacilityFirst": "پہلے نقشے یا فہرست سے کوئی صحت مرکز منتخب کریں۔",
+  "signInBookAppointment": "اپائنٹمنٹ بک کرنے کے لیے براہ کرم رول پورٹل (ماں یا آشا اکاؤنٹ) سے سائن ان کریں۔",
+  "noMotherProfile": "سائن ان اکاؤنٹ کے لیے کوئی ماں پروفائل نہیں ملا۔ پہلے رجسٹر کریں یا کیئر کارڈ منسلک کریں۔",
+  "unableConfirmAppointment": "اپائنٹمنٹ کی تصدیق نہیں ہو سکی۔",
+  "unableLoadFacilities": "بیک اینڈ سے صحت مراکز لوڈ نہیں ہو سکے: {{message}}",
+  "serverUnreachable": "سرور دستیاب نہیں",
+  "geolocationUnsupported": "جیو لوکیشن دستیاب نہیں",
+  "geolocationDeniedStatus": "مقام کی اجازت مسترد",
+  "geolocationUnavailableStatus": "مقام دستیاب نہیں",
+  "geolocationDeniedOrigin": "مقام کی اجازت مسترد — رجسٹرڈ مراکز دکھائے جا رہے ہیں (دوبارہ کوشش کے لیے میرا مقام دبائیں)",
+  "geolocationUnavailableOrigin": "مقام دستیاب نہیں — رجسٹرڈ صحت مراکز دکھائے جا رہے ہیں",
+  "consultPhcDoctor": "اپنے PHC ڈاکٹر سے مشورہ کریں۔"
+}

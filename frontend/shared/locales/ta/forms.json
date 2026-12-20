@@ -1,0 +1,22 @@
+{
+  "authModalTitle": "உள்நுழை / பதிவு செய்",
+  "authModalSub": "தொடர உங்கள் ஆஞ்சல் பங்கைத் தேர்ந்தெடுக்கவும்",
+  "authCloseAria": "உள்நுழை சாளரத்தை மூடு",
+  "authRoleTabAria": "பங்கு அங்கீகாரம்",
+  "authTabMother": "தாய் / குடும்பம்",
+  "authTabAsha": "ஆஷா பணியாளர்",
+  "authTabDoctor": "PHC மருத்துவர்",
+  "motherPhoneLabel": "தொலைபேசி எண் (கடவுச்சொல் தேவையில்லை)",
+  "verifyOtp": "OTP சரிபார்",
+  "careCardPrompt": "தாய் நல அட்டை குறியீட்டை உள்ளிடவும் / QR ஸ்கேன்",
+  "linkCard": "அட்டையை இணை",
+  "ashaPhoneLabel": "ஆஷா மொபைல் எண்",
+  "offlinePinLabel": "4-இலக்க ஆஃப்லைன் PIN",
+  "pinDigitAria": "PIN இலக்கம் {{num}}",
+  "offlinePinNote": "சிக்னல் இல்லாத கிராமப் பயணங்களுக்கு ஆஃப்லைன் PIN சேமிக்கப்பட்டது",
+  "signInAshaBtn": "ஆஷா பணியாளராக உள்நுழையவும்",
+  "doctorIdLabel": "மருத்துவர் பதிவு ID / மின்னஞ்சல்",
+  "passwordLabel": "கடவுச்சொல்",
+  "signInClinicalBtn": "மருத்துவத் தளத்தில் உள்நுழையவும்",
+  "demoModeFooter": "டெமோ பயன்முறை செயலில் — உடனடி அணுகலுக்கு முகப்புப் பக்கத்தில் உள்ள எந்தப் பங்கு அட்டையையும் கிளிக் செய்யவும்."
+}

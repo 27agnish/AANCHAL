@@ -1,0 +1,20 @@
+{
+  "enterIdentifierPassword": "મોબાઇલ/ઇમેઇલ અને પાસવર્ડ દાખલ કરો.",
+  "signInFailed": "સાઇન ઇન નિષ્ફળ ગયું.",
+  "signInLinkCareCard": "માતા કેર કાર્ડ જોડવા પહેલાં સાઇન ઇન કરો.",
+  "unableLinkCareCard": "કેર કાર્ડ જોડી શકાયું નહીં.",
+  "signInFirstSos": "પહેલાં સાઇન ઇન કરો (અથવા ઉપર 108 એમ્બ્યુલન્સને કૉલ કરો)",
+  "unableLogSos": "SOS નોંધી શકાયો નહીં; તરત 108 પર કૉલ કરો",
+  "selectFacilityFirst": "પહેલાં નકશા અથવા યાદીમાંથી આરોગ્ય કેન્દ્ર પસંદ કરો.",
+  "signInBookAppointment": "એપોઇન્ટમેન્ટ બુક કરવા કૃપા કરીને ભૂમિકા પોર્ટલ (માતા અથવા આશા ખાતું) દ્વારા સાઇન ઇન કરો.",
+  "noMotherProfile": "સાઇન-ઇન ખાતા માટે કોઈ માતા પ્રોફાઇલ મળી નથી. પહેલાં નોંધણી કરો અથવા કેર કાર્ડ જોડો.",
+  "unableConfirmAppointment": "એપોઇન્ટમેન્ટની પુષ્ટિ થઈ શકી નહીં.",
+  "unableLoadFacilities": "બેકએન્ડમાંથી આરોગ્ય કેન્દ્રો લોડ થઈ શક્યા નહીં: {{message}}",
+  "serverUnreachable": "સર્વર ઉપલબ્ધ નથી",
+  "geolocationUnsupported": "જીઓલોકેશન સમર્થિત નથી",
+  "geolocationDeniedStatus": "સ્થાન પરવાનગી નકારાઈ",
+  "geolocationUnavailableStatus": "સ્થાન ઉપલબ્ધ નથી",
+  "geolocationDeniedOrigin": "સ્થાન પરવાનગી નકારાઈ — નોંધાયેલા કેન્દ્રો બતાવી રહ્યા છીએ (ફરી પ્રયાસ માટે મારું સ્થાન દબાવો)",
+  "geolocationUnavailableOrigin": "સ્થાન ઉપલબ્ધ નથી — નોંધાયેલા આરોગ્ય કેન્દ્રો બતાવી રહ્યા છીએ",
+  "consultPhcDoctor": "તમારા PHC ડૉક્ટરની સલાહ લો."
+}

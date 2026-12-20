@@ -1,0 +1,12 @@
+{
+  "reviewSavedQueued": "સમીક્ષા સાચવી અને કતારમાં મૂકી",
+  "otpSentDemo": "તમારા મોબાઇલ પર OTP મોકલ્યો છે. ડેમો સત્ર તૈયાર!",
+  "careCardLinkedDemo": "કેર કાર્ડ જોડાયું! માતા દૃશ્ય ખૂલી રહ્યું છે…",
+  "ashaPinCachedDemo": "આશા ઓફલાઇન PIN ચકાસાયેલ અને સ્થાનિક રીતે સંગ્રહિત.",
+  "doctorSessionDemo": "ક્લિનિકલ પોર્ટલ સત્ર પ્રમાણિત.",
+  "signedInAs": "{{name}} ({{role}}) તરીકે સાઇન ઇન થયું.",
+  "careCardLinkedApi": "કેર કાર્ડ {{code}} તમારા ખાતા સાથે જોડાયું.",
+  "sosAlertSent": "નજીકના PHC ને SOS ચેતવણી મોકલાઈ",
+  "appointmentConfirmed": "{{facility}} ખાતે એપોઇન્ટમેન્ટ પુષ્ટિ ({{token}}).",
+  "scheduled": "નિર્ધારિત"
+}

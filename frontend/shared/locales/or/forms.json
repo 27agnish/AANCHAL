@@ -1,0 +1,22 @@
+{
+  "authModalTitle": "ସାଇନ୍ ଇନ୍ / ପଞ୍ଜୀକରଣ",
+  "authModalSub": "ଆଗକୁ ବଢ଼ିବାକୁ ଆପଣଙ୍କ ଆଞ୍ଚଳ ଭୂମିକା ବାଛନ୍ତୁ",
+  "authCloseAria": "ସାଇନ୍ ଇନ୍ ୱିଣ୍ଡୋ ବନ୍ଦ କରନ୍ତୁ",
+  "authRoleTabAria": "ଭୂମିକା ପ୍ରମାଣୀକରଣ",
+  "authTabMother": "ମାଆ / ପରିବାର",
+  "authTabAsha": "ଆଶା କର୍ମୀ",
+  "authTabDoctor": "PHC ଡାକ୍ତର",
+  "motherPhoneLabel": "ଫୋନ୍ ନମ୍ବର (ପାସୱାର୍ଡ ଆବଶ୍ୟକ ନାହିଁ)",
+  "verifyOtp": "OTP ଯାଞ୍ଚ କରନ୍ତୁ",
+  "careCardPrompt": "ମାତୃ କେୟାର୍ କାର୍ଡ କୋଡ୍ ଦିଅନ୍ତୁ / QR ସ୍କାନ୍ କରନ୍ତୁ",
+  "linkCard": "କାର୍ଡ ଯୋଡ଼ନ୍ତୁ",
+  "ashaPhoneLabel": "ଆଶା ମୋବାଇଲ୍ ନମ୍ବର",
+  "offlinePinLabel": "୪-ଅଙ୍କ ଅଫଲାଇନ୍ PIN",
+  "pinDigitAria": "PIN ଅଙ୍କ {{num}}",
+  "offlinePinNote": "ନେଟୱର୍କ ନଥିବା ଗାଁ ଗସ୍ତ ପାଇଁ ଅଫଲାଇନ୍ PIN ସେସନ୍ ସଂରକ୍ଷିତ",
+  "signInAshaBtn": "ଆଶା କର୍ମୀ ଭାବେ ସାଇନ୍ ଇନ୍ କରନ୍ତୁ",
+  "doctorIdLabel": "ଡାକ୍ତର ପଞ୍ଜୀକରଣ ID / ଇମେଲ୍",
+  "passwordLabel": "ପାସୱାର୍ଡ",
+  "signInClinicalBtn": "କ୍ଲିନିକାଲ୍ ପୋର୍ଟାଲରେ ସାଇନ୍ ଇନ୍ କରନ୍ତୁ",
+  "demoModeFooter": "ଡେମୋ ମୋଡ୍ ସକ୍ରିୟ — ତୁରନ୍ତ ପ୍ରବେଶ ପାଇଁ ଲ୍ୟାଣ୍ଡିଂ ପୃଷ୍ଠାର ଯେକୌଣସି ଭୂମିକା କାର୍ଡରେ କ୍ଲିକ୍ କରନ୍ତୁ।"
+}

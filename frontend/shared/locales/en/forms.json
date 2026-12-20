@@ -1,0 +1,22 @@
+{
+  "authModalTitle": "Sign In / Register",
+  "authModalSub": "Select your Aanchal role to continue",
+  "authCloseAria": "Close Sign In modal",
+  "authRoleTabAria": "Role Authentication",
+  "authTabMother": "Mother / Family",
+  "authTabAsha": "ASHA Worker",
+  "authTabDoctor": "PHC Doctor",
+  "motherPhoneLabel": "Phone Number (No password required)",
+  "verifyOtp": "Verify OTP",
+  "careCardPrompt": "Enter Maternal Care Card Code / Scan QR",
+  "linkCard": "Link Card",
+  "ashaPhoneLabel": "ASHA Mobile Number",
+  "offlinePinLabel": "4-Digit Offline PIN",
+  "pinDigitAria": "PIN digit {{num}}",
+  "offlinePinNote": "Offline PIN session cached for zero-signal village visits",
+  "signInAshaBtn": "Sign In as ASHA Worker",
+  "doctorIdLabel": "Doctor Registration ID / Email",
+  "passwordLabel": "Password",
+  "signInClinicalBtn": "Sign In to Clinical Portal",
+  "demoModeFooter": "Demo Mode Active — Or click any role card on the Landing Page for instant access."
+}

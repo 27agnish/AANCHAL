@@ -4,9 +4,10 @@
   "private": true,
   "description": "Local production Tailwind CSS build for the six AANCHAL healthcare portals",
   "scripts": {
+    "build:i18n": "node ./build-i18n.mjs",
     "build:css": "tailwindcss --postcss -i ./shared/tailwind.input.css -o ./shared/tailwind.css --minify",
     "watch:css": "tailwindcss --postcss -i ./shared/tailwind.input.css -o ./shared/tailwind.css --watch",
-    "build": "npm run build:css",
+    "build": "npm run build:i18n && npm run build:css",
     "vercel:build": "node ./build-vercel.mjs"
   },
   "devDependencies": {
@@ -15,5 +16,8 @@
     "autoprefixer": "^10.4.20",
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.17"
+  },
+  "dependencies": {
+    "i18next": "^27.2.16"
   }
 }

@@ -1,0 +1,22 @@
+{
+  "authModalTitle": "साइन इन / नोंदणी",
+  "authModalSub": "फुडें वचपाक तुमची आँचल भूमिका निवडात",
+  "authCloseAria": "साइन इन जनेल बंद करात",
+  "authRoleTabAria": "भूमिका प्रमाणीकरण",
+  "authTabMother": "आवय / कुटुंब",
+  "authTabAsha": "आशा कार्यकर्ती",
+  "authTabDoctor": "PHC दोतोर",
+  "motherPhoneLabel": "फोन नंबर (पासवर्ड नाका)",
+  "verifyOtp": "OTP तपासात",
+  "careCardPrompt": "आवय जतनाय कार्ड कोड घालात / QR स्कॅन",
+  "linkCard": "कार्ड जोडात",
+  "ashaPhoneLabel": "आशा मोबायल नंबर",
+  "offlinePinLabel": "4-अंकी ऑफलायन PIN",
+  "pinDigitAria": "PIN अंक {{num}}",
+  "offlinePinNote": "सिग्नल नाशिल्ल्या गांव भेटीं खातीर ऑफलायन PIN सांबाळला",
+  "signInAshaBtn": "आशा कार्यकर्ती म्हूण साइन इन करात",
+  "doctorIdLabel": "दोतोर नोंदणी ID / ईमेल",
+  "passwordLabel": "पासवर्ड",
+  "signInClinicalBtn": "क्लिनिकल पोर्टलांत साइन इन करात",
+  "demoModeFooter": "डेमो मोड चालू आसा — रोखड्या प्रवेशा खातीर लँडिंग पाना वयल्या खंयच्याय भूमिका कार्डाचेर क्लिक करात."
+}

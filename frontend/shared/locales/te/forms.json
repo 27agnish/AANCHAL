@@ -1,0 +1,22 @@
+{
+  "authModalTitle": "సైన్ ఇన్ / నమోదు",
+  "authModalSub": "కొనసాగడానికి మీ ఆంచల్ పాత్రను ఎంచుకోండి",
+  "authCloseAria": "సైన్ ఇన్ విండో మూసివేయి",
+  "authRoleTabAria": "పాత్ర ధృవీకరణ",
+  "authTabMother": "తల్లి / కుటుంబం",
+  "authTabAsha": "ఆశా కార్యకర్త",
+  "authTabDoctor": "PHC డాక్టర్",
+  "motherPhoneLabel": "ఫోన్ నంబర్ (పాస్‌వర్డ్ అవసరం లేదు)",
+  "verifyOtp": "OTP ధృవీకరించండి",
+  "careCardPrompt": "తల్లి సంరక్షణ కార్డ్ కోడ్ నమోదు చేయండి / QR స్కాన్",
+  "linkCard": "కార్డ్ లింక్ చేయి",
+  "ashaPhoneLabel": "ఆశా మొబైల్ నంబర్",
+  "offlinePinLabel": "4-అంకెల ఆఫ్‌లైన్ PIN",
+  "pinDigitAria": "PIN అంకె {{num}}",
+  "offlinePinNote": "సిగ్నల్ లేని గ్రామ పర్యటనల కోసం ఆఫ్‌లైన్ PIN సెషన్ సేవ్ అయింది",
+  "signInAshaBtn": "ఆశా కార్యకర్తగా సైన్ ఇన్ చేయండి",
+  "doctorIdLabel": "డాక్టర్ నమోదు ID / ఇమెయిల్",
+  "passwordLabel": "పాస్‌వర్డ్",
+  "signInClinicalBtn": "క్లినికల్ పోర్టల్‌లోకి సైన్ ఇన్ చేయండి",
+  "demoModeFooter": "డెమో మోడ్ సక్రియం — తక్షణ ప్రవేశం కోసం ల్యాండింగ్ పేజీలోని ఏదైనా పాత్ర కార్డ్‌పై క్లిక్ చేయండి."
+}

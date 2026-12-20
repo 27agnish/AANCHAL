@@ -1,0 +1,12 @@
+{
+  "reviewSavedQueued": "ᱧᱮᱞ ᱥᱟᱧᱪᱟᱣ ᱟᱨ ᱫᱷᱟᱹᱲ ᱨᱮ ᱫᱚᱦᱚ ᱮᱱᱟ",
+  "otpSentDemo": "ᱟᱢᱟᱜ ᱢᱚᱵᱟᱭᱤᱞ ᱨᱮ OTP ᱠᱩᱞ ᱮᱱᱟ᱾ ᱰᱮᱢᱚ ᱥᱮᱥᱚᱱ ᱥᱟᱯᱲᱟᱣ!",
+  "careCardLinkedDemo": "ᱠᱮᱭᱟᱨ ᱠᱟᱨᱰ ᱡᱚᱲᱟᱣ ᱮᱱᱟ! ᱟᱭᱳ ᱧᱮᱞ ᱡᱷᱤᱡᱚᱜ ᱠᱟᱱᱟ…",
+  "ashaPinCachedDemo": "ᱟᱥᱟ ᱚᱯᱷᱞᱟᱭᱤᱱ PIN ᱡᱟᱸᱪ ᱟᱨ ᱞᱚᱠᱟᱞ ᱥᱟᱧᱪᱟᱣ ᱮᱱᱟ᱾",
+  "doctorSessionDemo": "ᱠᱞᱤᱱᱤᱠᱟᱞ ᱯᱚᱨᱴᱟᱞ ᱥᱮᱥᱚᱱ ᱴᱷᱤᱠ ᱮᱱᱟ᱾",
+  "signedInAs": "{{name}} ({{role}}) ᱞᱮᱠᱟᱛᱮ ᱥᱟᱭᱤᱱ ᱤᱱ ᱟᱠᱟᱱᱟ᱾",
+  "careCardLinkedApi": "ᱠᱮᱭᱟᱨ ᱠᱟᱨᱰ {{code}} ᱟᱢᱟᱜ ᱮᱠᱟᱣᱩᱱᱴ ᱥᱟᱶ ᱡᱚᱲᱟᱣ ᱮᱱᱟ᱾",
+  "sosAlertSent": "ᱥᱩᱨ PHC ᱛᱮ SOS ᱥᱟᱱᱫᱮᱥ ᱠᱩᱞ ᱮᱱᱟ",
+  "appointmentConfirmed": "{{facility}} ᱨᱮ ᱵᱷᱮᱴ ᱴᱷᱤᱠ ᱮᱱᱟ ({{token}})᱾",
+  "scheduled": "ᱴᱷᱤᱠ ᱟᱠᱟᱱᱟ"
+}

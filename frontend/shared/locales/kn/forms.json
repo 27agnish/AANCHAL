@@ -1,0 +1,22 @@
+{
+  "authModalTitle": "ಸೈನ್ ಇನ್ / ನೋಂದಣಿ",
+  "authModalSub": "ಮುಂದುವರೆಯಲು ನಿಮ್ಮ ಆಂಚಲ್ ಪಾತ್ರವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+  "authCloseAria": "ಸೈನ್ ಇನ್ ವಿಂಡೋ ಮುಚ್ಚಿ",
+  "authRoleTabAria": "ಪಾತ್ರ ದೃಢೀಕರಣ",
+  "authTabMother": "ತಾಯಿ / ಕುಟುಂಬ",
+  "authTabAsha": "ಆಶಾ ಕಾರ್ಯಕರ್ತೆ",
+  "authTabDoctor": "PHC ವೈದ್ಯರು",
+  "motherPhoneLabel": "ಫೋನ್ ಸಂಖ್ಯೆ (ಪಾಸ್‌ವರ್ಡ್ ಅಗತ್ಯವಿಲ್ಲ)",
+  "verifyOtp": "OTP ಪರಿಶೀಲಿಸಿ",
+  "careCardPrompt": "ತಾಯಿ ಕೇರ್ ಕಾರ್ಡ್ ಕೋಡ್ ನಮೂದಿಸಿ / QR ಸ್ಕ್ಯಾನ್",
+  "linkCard": "ಕಾರ್ಡ್ ಲಿಂಕ್ ಮಾಡಿ",
+  "ashaPhoneLabel": "ಆಶಾ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ",
+  "offlinePinLabel": "4-ಅಂಕಿಯ ಆಫ್‌ಲೈನ್ PIN",
+  "pinDigitAria": "PIN ಅಂಕೆ {{num}}",
+  "offlinePinNote": "ಸಿಗ್ನಲ್ ಇಲ್ಲದ ಗ್ರಾಮ ಭೇಟಿಗಳಿಗಾಗಿ ಆಫ್‌ಲೈನ್ PIN ಉಳಿಸಲಾಗಿದೆ",
+  "signInAshaBtn": "ಆಶಾ ಕಾರ್ಯಕರ್ತೆಯಾಗಿ ಸೈನ್ ಇನ್ ಮಾಡಿ",
+  "doctorIdLabel": "ವೈದ್ಯರ ನೋಂದಣಿ ID / ಇಮೇಲ್",
+  "passwordLabel": "ಪಾಸ್‌ವರ್ಡ್",
+  "signInClinicalBtn": "ಕ್ಲಿನಿಕಲ್ ಪೋರ್ಟಲ್‌ಗೆ ಸೈನ್ ಇನ್ ಮಾಡಿ",
+  "demoModeFooter": "ಡೆಮೋ ಮೋಡ್ ಸಕ್ರಿಯ — ತಕ್ಷಣ ಪ್ರವೇಶಕ್ಕಾಗಿ ಲ್ಯಾಂಡಿಂಗ್ ಪುಟದಲ್ಲಿ ಯಾವುದೇ ಪಾತ್ರ ಕಾರ್ಡ್ ಕ್ಲಿಕ್ ಮಾಡಿ."
+}

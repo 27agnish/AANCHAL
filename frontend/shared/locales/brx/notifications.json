@@ -1,0 +1,12 @@
+{
+  "reviewSavedQueued": "नायफिननाय दोनथुमबाय आरो सारियाव दं",
+  "otpSentDemo": "नोंथांनि मबाइलआव OTP हरबाय। डेमो सेसन थियारि!",
+  "careCardLinkedDemo": "केयर कार्ड नांजाबबाय! बिमानि नुजाथि खेवगासिनो…",
+  "ashaPinCachedDemo": "आशा अफलाइन PIN आनजाद खालामबाय आरो जायगायाव दोनथुमबाय।",
+  "doctorSessionDemo": "क्लिनिकल पर्टेल सेसन थार जाबाय।",
+  "signedInAs": "{{name}} ({{role}}) महरै साइन इन जाबाय।",
+  "careCardLinkedApi": "केयर कार्ड {{code}} नोंथांनि एकाउन्टजों नांजाबबाय।",
+  "sosAlertSent": "खाथिसिन PHC आव SOS अलर्ट हरबाय",
+  "appointmentConfirmed": "{{facility}} आव बुकिं थार जाबाय ({{token}})।",
+  "scheduled": "थि खालामनाय"
+}

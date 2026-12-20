@@ -1,0 +1,22 @@
+{
+  "authModalTitle": "ᱥᱟᱭᱤᱱ ᱤᱱ / ᱨᱮᱡᱤᱥᱴᱟᱨ",
+  "authModalSub": "ᱞᱟᱦᱟ ᱪᱟᱞᱟᱜ ᱞᱟᱹᱜᱤᱫ ᱟᱢᱟᱜ ᱟᱸᱪᱟᱞ ᱨᱚᱞ ᱵᱟᱪᱷᱟᱣ ᱢᱮ",
+  "authCloseAria": "ᱥᱟᱭᱤᱱ ᱤᱱ ᱵᱚᱱᱫᱚᱭ ᱢᱮ",
+  "authRoleTabAria": "ᱨᱚᱞ ᱯᱨᱚᱢᱟᱱ",
+  "authTabMother": "ᱟᱭᱳ / ᱜᱷᱟᱨᱚᱸᱡᱽ",
+  "authTabAsha": "ᱟᱥᱟ ᱠᱟᱹᱢᱤᱭᱟᱹ",
+  "authTabDoctor": "PHC ᱰᱟᱠᱛᱚᱨ",
+  "motherPhoneLabel": "ᱯᱷᱚᱱ ᱱᱚᱢᱵᱚᱨ (ᱯᱟᱥᱣᱟᱨᱰ ᱵᱟᱝ ᱞᱟᱹᱠᱛᱤ)",
+  "verifyOtp": "OTP ᱡᱟᱸᱪ ᱢᱮ",
+  "careCardPrompt": "ᱟᱭᱳ ᱠᱮᱭᱟᱨ ᱠᱟᱨᱰ ᱠᱚᱰ ᱚᱞ / QR ᱥᱠᱮᱱ ᱢᱮ",
+  "linkCard": "ᱠᱟᱨᱰ ᱡᱚᱲᱟᱣ ᱢᱮ",
+  "ashaPhoneLabel": "ᱟᱥᱟ ᱢᱚᱵᱟᱭᱤᱞ ᱱᱚᱢᱵᱚᱨ",
+  "offlinePinLabel": "4-ᱮᱞ ᱟᱱ ᱚᱯᱷᱞᱟᱭᱤᱱ PIN",
+  "pinDigitAria": "PIN ᱮᱞ {{num}}",
+  "offlinePinNote": "ᱥᱤᱜᱱᱟᱞ ᱵᱟᱹᱱᱩᱜ ᱟᱹᱛᱩ ᱞᱟᱹᱜᱤᱫ ᱚᱯᱷᱞᱟᱭᱤᱱ PIN ᱥᱮᱥᱚᱱ ᱥᱟᱧᱪᱟᱣ ᱟᱠᱟᱱᱟ",
+  "signInAshaBtn": "ᱟᱥᱟ ᱠᱟᱹᱢᱤᱭᱟᱹ ᱞᱮᱠᱟᱛᱮ ᱥᱟᱭᱤᱱ ᱤᱱ",
+  "doctorIdLabel": "ᱰᱟᱠᱛᱚᱨ ᱨᱮᱡᱤᱥᱴᱨᱮᱥᱚᱱ ID / ᱤᱢᱮᱞ",
+  "passwordLabel": "ᱯᱟᱥᱣᱟᱨᱰ",
+  "signInClinicalBtn": "ᱠᱞᱤᱱᱤᱠᱟᱞ ᱯᱚᱨᱴᱟᱞ ᱨᱮ ᱥᱟᱭᱤᱱ ᱤᱱ",
+  "demoModeFooter": "ᱰᱮᱢᱚ ᱢᱚᱰ ᱪᱟᱹᱞᱩ — ᱥᱮ ᱞᱚᱜᱚᱱ ᱵᱚᱞᱚᱱ ᱞᱟᱹᱜᱤᱫ ᱞᱮᱱᱰᱤᱝ ᱥᱟᱦᱴᱟ ᱨᱮ ᱨᱚᱞ ᱠᱟᱨᱰ ᱠᱞᱤᱠ ᱢᱮ᱾"
+}

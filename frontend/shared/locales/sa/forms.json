@@ -1,0 +1,22 @@
+{
+  "authModalTitle": "प्रवेशः / पञ्जीकरणम्",
+  "authModalSub": "अग्रे गन्तुम् आँचल-भूमिकां चिनोतु",
+  "authCloseAria": "प्रवेश-पटलं पिदधातु",
+  "authRoleTabAria": "भूमिका-प्रमाणीकरणम्",
+  "authTabMother": "माता / परिवारः",
+  "authTabAsha": "आशा-कार्यकर्त्री",
+  "authTabDoctor": "PHC वैद्यः",
+  "motherPhoneLabel": "दूरभाष-सङ्ख्या (गूढशब्दः नावश्यकः)",
+  "verifyOtp": "OTP सत्यापयतु",
+  "careCardPrompt": "मातृ-सेवा-पत्र-सङ्केतं लिखतु / QR पठतु",
+  "linkCard": "पत्रं योजयतु",
+  "ashaPhoneLabel": "आशा-चलदूरवाणी-सङ्ख्या",
+  "offlinePinLabel": "4-अङ्क-असम्पर्क-PIN",
+  "pinDigitAria": "PIN अङ्कः {{num}}",
+  "offlinePinNote": "सङ्केत-रहित-ग्राम-दर्शनेभ्यः असम्पर्क-PIN सत्रं सङ्गृहीतम्",
+  "signInAshaBtn": "आशा-कार्यकर्त्र्या रूपेण प्रविशतु",
+  "doctorIdLabel": "वैद्य-पञ्जीकरण-ID / ईमेलः",
+  "passwordLabel": "गूढशब्दः",
+  "signInClinicalBtn": "चिकित्सा-द्वारे प्रविशतु",
+  "demoModeFooter": "प्रदर्शन-स्थितिः सक्रिया — त्वरित-प्रवेशाय मुखपृष्ठे यत्किमपि भूमिका-पत्रं स्पृशतु।"
+}

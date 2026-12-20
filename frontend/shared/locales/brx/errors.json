@@ -1,0 +1,20 @@
+{
+  "enterIdentifierPassword": "मबाइल/इमेल आरो पासवर्ड हो।",
+  "signInFailed": "साइन इन फेलें जाबाय।",
+  "signInLinkCareCard": "बिमा जतनाय कार्ड नांजाबनो सिगां साइन इन खालाम।",
+  "unableLinkCareCard": "केयर कार्ड नांजाबनो हायाखै।",
+  "signInFirstSos": "सिगां साइन इन खालाम (एबा गोजौआव 108 एम्बुलेन्सआव कल खालाम)",
+  "unableLogSos": "SOS थिसननो हायाखै; थाबनो 108 आव कल खालाम",
+  "selectFacilityFirst": "सिगां नक्सा एबा फारिलाइनिफ्राय सावस्रि मिरु सायख'।",
+  "signInBookAppointment": "बुकिं खालामनो अन्नानै बिबान पर्टेल (बिमा एबा आशा एकाउन्ट) निफ्राय साइन इन खालाम।",
+  "noMotherProfile": "साइन इन एकाउन्टनि थाखाय बिमानि प्रफाइल मोनाखै। सिगां मुं थिसन एबा केयर कार्ड नांजाब।",
+  "unableConfirmAppointment": "बुकिं थार खालामनो हायाखै।",
+  "unableLoadFacilities": "बेकएन्डनिफ्राय सावस्रि मिरु लड खालामनो हायाखै: {{message}}",
+  "serverUnreachable": "सार्भार मोनाखै",
+  "geolocationUnsupported": "जिय'लकेसन मदद गैया",
+  "geolocationDeniedStatus": "जायगा गनायथि नेवसिबाय",
+  "geolocationUnavailableStatus": "जायगा मोनाखै",
+  "geolocationDeniedOrigin": "जायगा गनायथि नेवसिबाय — थिसननाय मिरु दिन्थिदों (फिन नाजानो आंनि जायगा थु)",
+  "geolocationUnavailableOrigin": "जायगा मोनाखै — थिसननाय सावस्रि मिरु दिन्थिदों",
+  "consultPhcDoctor": "नोंथांनि PHC डाक्टरजों रायज्लाय।"
+}

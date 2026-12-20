@@ -13,6 +13,7 @@ from app.constants import (
     SUPPORTED_LANGUAGES,
 )
 from app.data.multilingual_templates import (
+    CONTEXT_TEMPLATES,
     EMERGENCY_TEMPLATES,
     ROLE_PREFACES,
     TOPIC_TEMPLATES,
@@ -166,14 +167,7 @@ def detect_topic(message: str, ctx: PatientContext | None) -> str:
 
 
 def _build_emergency_reply(lang_code: str, lang_name: str, native_name: str) -> str:
-    if lang_code in EMERGENCY_TEMPLATES:
-        return EMERGENCY_TEMPLATES[lang_code]
-    # Scheduled Indian languages without a dedicated script block get native label + clear bilingual alert
-    return (
-        f"[{native_name} / {lang_name}] "
-        f"{EMERGENCY_TEMPLATES['en']} "
-        f"({EMERGENCY_TEMPLATES['hi']})"
-    )
+    return EMERGENCY_TEMPLATES.get(lang_code, EMERGENCY_TEMPLATES["en"])
 
 
 def _format_context_snippet(lang_code: str, ctx: PatientContext | None, topic: str) -> str:
@@ -183,24 +177,13 @@ def _format_context_snippet(lang_code: str, ctx: PatientContext | None, topic: s
     parts: list[str] = []
     if ctx.gestationalWeek is not None:
         weeks = int(round(ctx.gestationalWeek))
-        if lang_code == "hi":
-            parts.append(f"संदर्भ: गर्भावस्था सप्ताह {weeks} (तिमाही {ctx.trimester or '-'})।")
-        elif lang_code == "or":
-            parts.append(f"ସନ୍ଦର୍ଭ: ଗର୍ଭାବସ୍ଥା ସପ୍ତାହ {weeks} (ତ୍ରୈମାସିକ {ctx.trimester or '-'})।")
-        elif lang_code == "bn":
-            parts.append(f"প্রেক্ষাপট: গর্ভাবস্থার {weeks} সপ্তাহ (ত্রৈমাসিক {ctx.trimester or '-'})।")
-        else:
-            parts.append(f"Context: Gestational week {weeks} (Trimester {ctx.trimester or '-'}).")
+        trimester = ctx.trimester if ctx.trimester is not None else "-"
+        tpl = CONTEXT_TEMPLATES["week_trimester"].get(lang_code, CONTEXT_TEMPLATES["week_trimester"]["en"])
+        parts.append(tpl.format(weeks=weeks, trimester=trimester))
 
     if ctx.upcomingVaccine and topic in {"immunization", "general_care", "postpartum"}:
-        if lang_code == "hi":
-            parts.append(f"अगला निर्धारित टीका: {ctx.upcomingVaccine} (कृपया MCP कार्ड साथ लाएँ)।")
-        elif lang_code == "or":
-            parts.append(f"ପରବର୍ତ୍ତୀ ଟିକା: {ctx.upcomingVaccine} (ଦୟାକରି MCP କାର୍ଡ ସାଙ୍ଗରେ ଆଣନ୍ତୁ)।")
-        elif lang_code == "bn":
-            parts.append(f"আসন্ন টিকা: {ctx.upcomingVaccine} (অনুগ্রহ করে MCP কার্ড সাথে আনুন)।")
-        else:
-            parts.append(f"Upcoming vaccine milestone: {ctx.upcomingVaccine} (bring your MCP card).")
+        tpl = CONTEXT_TEMPLATES["upcoming_vaccine"].get(lang_code, CONTEXT_TEMPLATES["upcoming_vaccine"]["en"])
+        parts.append(tpl.format(vaccine=ctx.upcomingVaccine))
 
     return " ".join(parts)
 
@@ -217,36 +200,23 @@ def _build_deterministic_reply(
     topic_map = TOPIC_TEMPLATES.get(topic, TOPIC_TEMPLATES["general_care"])
     preface_map = ROLE_PREFACES.get(role, ROLE_PREFACES["mother"])
 
-    if lang_code in topic_map:
-        body = topic_map[lang_code]
-        preface = preface_map.get(lang_code, preface_map["en"])
-    elif lang_code in {"hi", "brx", "doi", "ks", "kok", "mai", "mr", "ne", "sa", "sd"} and "hi" in topic_map:
-        # Devanagari/allied scheduled languages receive native tag + accessible Hindi & English guidance
-        preface = f"[{native_name} / {lang_name}]"
-        body = f"{topic_map['hi']}\n\n({topic_map['en']})"
-    else:
-        preface = f"[{native_name} / {lang_name}]"
-        body = topic_map["en"]
+    preface = preface_map.get(lang_code, preface_map["en"])
+    body = topic_map.get(lang_code, topic_map["en"])
 
     context_note = _format_context_snippet(lang_code, ctx, topic)
     role_tip = ""
     if role == "asha":
-        if lang_code == "hi":
-            role_tip = "ASHA नोट: परिवार को सरल भाषा में समझाएँ, MCP कार्ड अपडेट करें और किसी भी खतरे के लक्षण पर तुरंत PHC रेफरल दर्ज करें।"
-        elif lang_code == "or":
-            role_tip = "ASHA ନୋଟ୍: ପରିବାରକୁ ସରଳ ଭାଷାରେ ବୁଝାନ୍ତୁ, MCP କାର୍ଡ ଅପଡେଟ୍ କରନ୍ତୁ ଏବଂ ବିପଦ ସଙ୍କେତ ଦେଖିଲେ PHC ରେଫରାଲ୍ କରନ୍ତୁ।"
-        else:
-            role_tip = "ASHA Action: Counsel the family in plain language, update the MCP card, and escalate immediately to the PHC doctor if any danger sign appears."
+        role_tip = CONTEXT_TEMPLATES["asha_action"].get(lang_code, CONTEXT_TEMPLATES["asha_action"]["en"])
 
     vaccine_detail = ""
-    if topic == "immunization" and lang_code == "en":
+    if topic == "immunization":
         next_due = ctx.upcomingVaccine if ctx and ctx.upcomingVaccine else None
         if next_due:
             matched = next(
                 (m for m in IMMUNIZATION_MILESTONES if next_due.lower() in m["vaccines"].lower()),
                 None,
             )
-            if matched:
+            if matched and lang_code == "en":
                 vaccine_detail = f"Schedule note ({matched['age']}): {matched['note']}"
 
     sections = [s for s in [preface, context_note, body, vaccine_detail, role_tip] if s]

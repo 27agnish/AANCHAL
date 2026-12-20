@@ -1,0 +1,12 @@
+{
+  "reviewSavedQueued": "समीक्षा सहेजी गई और कतार में है",
+  "otpSentDemo": "आपके मोबाइल पर OTP भेजा गया। डेमो सत्र तैयार!",
+  "careCardLinkedDemo": "केयर कार्ड लिंक हो गया! माता दृश्य खुल रहा है…",
+  "ashaPinCachedDemo": "आशा ऑफ़लाइन PIN सत्यापित और स्थानीय रूप से सहेजा गया।",
+  "doctorSessionDemo": "क्लिनिकल पोर्टल सत्र प्रमाणित।",
+  "signedInAs": "{{name}} ({{role}}) के रूप में साइन इन।",
+  "careCardLinkedApi": "केयर कार्ड {{code}} आपके खाते से जुड़ गया।",
+  "sosAlertSent": "निकटतम PHC को SOS अलर्ट भेजा गया",
+  "appointmentConfirmed": "{{facility}} में अपॉइंटमेंट पुष्ट ({{token}})।",
+  "scheduled": "निर्धारित"
+}

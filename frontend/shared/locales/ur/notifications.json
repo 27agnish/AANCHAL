@@ -1,0 +1,12 @@
+{
+  "reviewSavedQueued": "جائزہ محفوظ اور قطار میں شامل",
+  "otpSentDemo": "آپ کے موبائل پر OTP بھیجا گیا۔ ڈیمو سیشن تیار!",
+  "careCardLinkedDemo": "کیئر کارڈ منسلک ہو گیا! ماں پورٹل کھل رہا ہے…",
+  "ashaPinCachedDemo": "آشا آف لائن PIN تصدیق شدہ اور مقامی طور پر محفوظ۔",
+  "doctorSessionDemo": "کلینیکل پورٹل سیشن تصدیق شدہ۔",
+  "signedInAs": "{{name}} ({{role}}) کے طور پر سائن ان ہوا۔",
+  "careCardLinkedApi": "کیئر کارڈ {{code}} آپ کے اکاؤنٹ سے منسلک ہو گیا۔",
+  "sosAlertSent": "قریبی PHC کو SOS انتباہ بھیجا گیا",
+  "appointmentConfirmed": "{{facility}} میں اپائنٹمنٹ کی تصدیق ہو گئی ({{token}})۔",
+  "scheduled": "مقرر"
+}

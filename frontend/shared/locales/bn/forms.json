@@ -1,0 +1,22 @@
+{
+  "authModalTitle": "সাইন ইন / নিবন্ধন",
+  "authModalSub": "চালিয়ে যেতে আপনার আঁচল ভূমিকা বেছে নিন",
+  "authCloseAria": "সাইন ইন মোডাল বন্ধ করুন",
+  "authRoleTabAria": "ভূমিকা প্রমাণীকরণ",
+  "authTabMother": "মা / পরিবার",
+  "authTabAsha": "আশা কর্মী",
+  "authTabDoctor": "PHC ডাক্তার",
+  "motherPhoneLabel": "ফোন নম্বর (পাসওয়ার্ডের প্রয়োজন নেই)",
+  "verifyOtp": "OTP যাচাই করুন",
+  "careCardPrompt": "মাতৃ কেয়ার কার্ড কোড দিন / QR স্ক্যান করুন",
+  "linkCard": "কার্ড যুক্ত করুন",
+  "ashaPhoneLabel": "আশা মোবাইল নম্বর",
+  "offlinePinLabel": "৪-অঙ্কের অফলাইন PIN",
+  "pinDigitAria": "PIN অঙ্ক {{num}}",
+  "offlinePinNote": "নেটওয়ার্কবিহীন গ্রাম সফরের জন্য অফলাইন PIN সেশন সংরক্ষিত",
+  "signInAshaBtn": "আশা কর্মী হিসেবে সাইন ইন করুন",
+  "doctorIdLabel": "ডাক্তার নিবন্ধন ID / ইমেইল",
+  "passwordLabel": "পাসওয়ার্ড",
+  "signInClinicalBtn": "ক্লিনিক্যাল পোর্টালে সাইন ইন করুন",
+  "demoModeFooter": "ডেমো মোড সক্রিয় — তাৎক্ষণিক প্রবেশের জন্য ল্যান্ডিং পৃষ্ঠার যেকোনো ভূমিকা কার্ডে ক্লিক করুন।"
+}

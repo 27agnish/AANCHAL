@@ -1,0 +1,12 @@
+{
+  "reviewSavedQueued": "समीक्षा सहेजल गेल आ कतार मे अछि",
+  "otpSentDemo": "अहाँक मोबाइल पर OTP पठाओल गेल। डेमो सत्र तैयार!",
+  "careCardLinkedDemo": "केयर कार्ड जुड़ि गेल! मायक दृश्य खुलि रहल अछि…",
+  "ashaPinCachedDemo": "आशा ऑफलाइन PIN सत्यापित आ स्थानीय रूप सँ सहेजल।",
+  "doctorSessionDemo": "क्लिनिकल पोर्टल सत्र प्रमाणित।",
+  "signedInAs": "{{name}} ({{role}}) रूप मे साइन इन भेल।",
+  "careCardLinkedApi": "केयर कार्ड {{code}} अहाँक खाता सँ जुड़ि गेल।",
+  "sosAlertSent": "लगक PHC कें SOS अलर्ट पठाओल गेल",
+  "appointmentConfirmed": "{{facility}} मे अपॉइंटमेंट निश्चित भेल ({{token}})।",
+  "scheduled": "निश्चित"
+}

@@ -42,22 +42,55 @@ def test_all_22_scheduled_indian_languages_supported_offline():
     settings = Settings(LLM_API_KEY="")
     assert len(SUPPORTED_LANGUAGES) == 23  # English + 22 Scheduled Indian Languages
 
+    prompts = {
+        "nutrition": "What food should I eat in pregnancy?",
+        "anc_prep": "How should I prepare for my ANC checkup?",
+        "postpartum": "What postpartum care is needed after delivery?",
+        "immunization": "Which vaccines are due at 6 weeks?",
+        "general_care": "How can I stay comfortable and healthy at home?",
+    }
     for code in SUPPORTED_LANGUAGES:
-        res = asyncio.run(
+        for role in ("mother", "asha"):
+            for topic, query in prompts.items():
+                res = asyncio.run(
+                    handle_assistant_query(
+                        AssistantRequest(
+                            message=query,
+                            languageCode=code,
+                            role=role,
+                            patientContext=PatientContext(
+                                gestationalWeek=22,
+                                trimester=2,
+                                upcomingVaccine="Pentavalent-1" if topic == "immunization" else None,
+                            ),
+                        ),
+                        settings,
+                    )
+                )
+                assert res.isEmergency is False
+                assert res.languageCode == code
+                assert res.source == "offline-rules"
+                assert res.topic == topic
+                assert len(res.reply) > 25
+                assert not res.reply.startswith("["), f"Bilingual bracket fallback remains for {code}/{topic}: {res.reply[:60]}"
+                if code != "en":
+                    assert any(ord(ch) > 127 for ch in res.reply), f"Missing non-ASCII native script for {code}/{topic}"
+
+        emg = asyncio.run(
             handle_assistant_query(
                 AssistantRequest(
-                    message="What food should I eat in pregnancy?",
+                    message="I have severe headache and blurred vision",
                     languageCode=code,
                     role="mother",
-                    patientContext=PatientContext(gestationalWeek=22),
                 ),
                 settings,
             )
         )
-        assert res.isEmergency is False
-        assert res.languageCode == code
-        assert res.source == "offline-rules"
-        assert len(res.reply) > 20
+        assert emg.isEmergency is True
+        assert emg.topic == "emergency_escalation"
+        assert "108" in emg.reply
+        assert "Emergency SOS" in emg.reply
+        assert not emg.reply.startswith("["), f"Emergency fallback bracket remains for {code}"
 
 
 def test_immunization_query_for_asha_uses_context():

@@ -1,0 +1,20 @@
+{
+  "enterIdentifierPassword": "মোবাইল/ইমেল অমসুং পাসৱর্দ ইউ।",
+  "signInFailed": "সাইন ইন মায়পাক্ত্রে।",
+  "signInLinkCareCard": "মেতর্নেল কেয়ার কার্দ শম্নহন্নবা অহানবদা পাসৱর্দ/OTP না সাইন ইন তৌউ।",
+  "unableLinkCareCard": "কেয়ার কার্দ শম্নহনবা ঙমদ্রে।",
+  "signInFirstSos": "অহানবদা সাইন ইন তৌউ (নত্রগা মথক্তা 108 এম্বুলেন্স কৌউ নমউ)",
+  "unableLogSos": "SOS ইবা ঙমদ্রে; খুদক্তা 108 কৌউ",
+  "selectFacilityFirst": "অহানবদা মেপ নত্রগা লিস্ততগী হকশেল সেন্তর অমা খনউ।",
+  "signInBookAppointment": "এপোইন্তমেন্ত বুক তৌনবা থৌদাং পোর্তেল (মমা নত্রগা আশা একাউন্ত) দগী সাইন ইন তৌউ।",
+  "noMotherProfile": "সাইন ইন তৌরবা একাউন্তগী মমা প্রোফাইল ফংদে। অহানবদা রেজিস্তর নত্রগা কেয়ার কার্দ লৌউ।",
+  "unableConfirmAppointment": "এপোইন্তমেন্ত চপ চানবা ঙমদ্রে।",
+  "unableLoadFacilities": "বেকএন্দদগী হকশেল সেন্তরশিং লোদ তৌবা ঙমদ্রে: {{message}}",
+  "serverUnreachable": "সর্ভর ফংবা ঙমদে",
+  "geolocationUnsupported": "মফম থিবা শৌগৎতে",
+  "geolocationDeniedStatus": "মফম অয়াবা পীদ্রে",
+  "geolocationUnavailableStatus": "মফম ফংদে",
+  "geolocationDeniedOrigin": "মফম অয়াবা পীদ্রে — রেজিস্তর সেন্তর উৎলি (হন্না হোৎননবা ঐগী মফম থিউ নমউ)",
+  "geolocationUnavailableOrigin": "মফম ফংদে — রেজিস্তর তৌরবা হকশেল সেন্তরশিং উৎলি",
+  "consultPhcDoctor": "নহাক্কী PHC দোক্তরগা তান্নৌ।"
+}

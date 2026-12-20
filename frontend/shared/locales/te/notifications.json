@@ -1,0 +1,12 @@
+{
+  "reviewSavedQueued": "సమీక్ష సేవ్ చేసి వరుసలో ఉంచబడింది",
+  "otpSentDemo": "మీ మొబైల్‌కు OTP పంపబడింది. డెమో సెషన్ సిద్ధం!",
+  "careCardLinkedDemo": "కేర్ కార్డ్ లింక్ అయింది! తల్లి వీక్షణ తెరుచుకుంటోంది…",
+  "ashaPinCachedDemo": "ఆశా ఆఫ్‌లైన్ PIN ధృవీకరించబడి స్థానికంగా సేవ్ అయింది.",
+  "doctorSessionDemo": "క్లినికల్ పోర్టల్ సెషన్ ధృవీకరించబడింది.",
+  "signedInAs": "{{name}} ({{role}}) గా సైన్ ఇన్ అయ్యారు.",
+  "careCardLinkedApi": "కేర్ కార్డ్ {{code}} మీ ఖాతాకు లింక్ చేయబడింది.",
+  "sosAlertSent": "సమీప PHC కి SOS హెచ్చరిక పంపబడింది",
+  "appointmentConfirmed": "{{facility}} వద్ద అపాయింట్‌మెంట్ నిర్ధారించబడింది ({{token}}).",
+  "scheduled": "నిర్ణయించబడింది"
+}

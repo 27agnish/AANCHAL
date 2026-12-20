@@ -1,0 +1,20 @@
+{
+  "enterIdentifierPassword": "मोबाइल/ईमेल ते पासवर्ड पाओ।",
+  "signInFailed": "साइन इन नाकाम रेहा।",
+  "signInLinkCareCard": "माँ देखभाल कार्ड जोड़ने लेई पैह्ले साइन इन करो।",
+  "unableLinkCareCard": "केयर कार्ड जोड़ेआ नेईं जा सकेआ।",
+  "signInFirstSos": "पैह्ले साइन इन करो (जां उप्पर 108 एम्बुलेंस गी कॉल करो)",
+  "unableLogSos": "SOS दर्ज नेईं होई सकेआ; तुरंत 108 गी कॉल करो",
+  "selectFacilityFirst": "पैह्ले नक्शे जां सूची चा कोई सेहत केंद्र चुनो।",
+  "signInBookAppointment": "मुलाकात बुक करने लेई किरपा करियै भूमिका पोर्टल (माँ जां आशा खाता) थमां साइन इन करो।",
+  "noMotherProfile": "साइन-इन खाते लेई कोई माँ प्रोफाइल नेईं लब्भी। पैह्ले दर्ज करो जां केयर कार्ड जोड़ो।",
+  "unableConfirmAppointment": "मुलाकात पक्की नेईं होई सकी।",
+  "unableLoadFacilities": "बैकएंड शा सेहत केंद्र लोड नेईं होई सके: {{message}}",
+  "serverUnreachable": "सर्वर उपलब्ध नेईं",
+  "geolocationUnsupported": "जियोलोकेशन समर्थित नेईं",
+  "geolocationDeniedStatus": "थाह्र इजाजत नामंजूर",
+  "geolocationUnavailableStatus": "थाह्र उपलब्ध नेईं",
+  "geolocationDeniedOrigin": "थाह्र इजाजत नामंजूर — पंजीकृत केंद्र दिखोए जा करदे न (परत कोशिश लेई मेरा थाह्र दबाओ)",
+  "geolocationUnavailableOrigin": "थाह्र उपलब्ध नेईं — पंजीकृत सेहत केंद्र दिखोए जा करदे न",
+  "consultPhcDoctor": "अपने PHC डाक्टर कन्नै सलाह करो।"
+}

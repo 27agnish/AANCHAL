@@ -1,0 +1,12 @@
+{
+  "reviewSavedQueued": "পৰ্যালোচনা সংৰক্ষিত ও শাৰীত ৰখা হ'ল",
+  "otpSentDemo": "আপোনাৰ ম'বাইললৈ OTP পঠোৱা হ'ল। ডেমো ছেচন সাজু!",
+  "careCardLinkedDemo": "কেয়াৰ কাৰ্ড সংযুক্ত হ'ল! মাতৃ দৃশ্য খোলিছে…",
+  "ashaPinCachedDemo": "আশা অফলাইন PIN সত্যাপিত ও স্থানীয়ভাৱে সংৰক্ষিত।",
+  "doctorSessionDemo": "ক্লিনিকেল প'ৰ্টেল ছেচন প্ৰমাণিত হ'ল।",
+  "signedInAs": "{{name}} ({{role}}) হিচাপে ছাইন ইন কৰা হ'ল।",
+  "careCardLinkedApi": "কেয়াৰ কাৰ্ড {{code}} আপোনাৰ একাউণ্টৰ সৈতে যুক্ত হ'ল।",
+  "sosAlertSent": "নিকটতম PHC-লৈ SOS সতৰ্কবাণী পঠোৱা হ'ল",
+  "appointmentConfirmed": "{{facility}}-ত এপইণ্টমেণ্ট নিশ্চিত হ'ল ({{token}})।",
+  "scheduled": "নিৰ্ধাৰিত"
+}

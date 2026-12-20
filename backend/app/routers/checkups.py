@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 
 from app.core.dependencies import extract_bearer_or_cookie_token, get_current_user, require_roles
 from app.core.exceptions import success_response
+from app.core.i18n import resolve_request_lang, translate
 from app.database.session import get_db
 from app.models.facility import HealthcareFacility
 from app.models.mother import Mother
@@ -37,16 +38,17 @@ async def create_checkup(
         payload,
         ai_risk_evaluator=AiEngineAdapter.evaluate_risk_score,
     )
+    mother = db.get(Mother, payload.motherId)
+    lang = resolve_request_lang(request)
     if not deduplicated and checkup_dto["aiRiskLevel"] == "URGENT":
         token = extract_bearer_or_cookie_token(request)
-        mother = db.get(Mother, payload.motherId)
         if mother and mother.user_id:
             await NotificationAdapter.create_notification(
                 db,
                 recipient_id=mother.user_id,
                 sender_id=current_user.id,
-                title="Urgent Antenatal Checkup Alert",
-                message="Your recent checkup requires prompt PHC doctor review. Please visit your nearest PHC or contact your ASHA worker.",
+                title=translate("CHECKUP_URGENT_TITLE", lang),
+                message=translate("CHECKUP_URGENT_BODY", lang),
                 category=NotificationCategory.MATERNAL_CHECKUP,
                 source=NotificationSource.AI_ENGINE,
                 dedupe_key=f"urgent-chk-mom-{checkup_dto['id']}",
