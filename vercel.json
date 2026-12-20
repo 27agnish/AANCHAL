@@ -1,32 +1,16 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "vite",
-  "installCommand": "npm --prefix frontend install",
-  "buildCommand": "npm --prefix frontend run build",
-  "outputDirectory": "frontend/dist",
   "functions": {
-    "api/*.py": {
-      "maxDuration": 30
-    }
+    "api/*.py": { "maxDuration": 30 }
   },
   "rewrites": [
-    {
-      "source": "/api/v1/ai/(.*)",
-      "destination": "/api/ai_engine"
-    },
-    {
-      "source": "/api/(.*)",
-      "destination": "/api/index"
-    }
-  ],
-  "headers": [
-    {
-      "source": "/(.*)",
-      "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
-      ]
-    }
+    { "source": "/api/v1/ai/(.*)", "destination": "/api/ai_engine" },
+    { "source": "/api/(.*)", "destination": "/api/index" },
+    { "source": "/", "destination": "/aanchal_landing_role_portal/code.html" },
+    { "source": "/mother", "destination": "/mother/code.html" },
+    { "source": "/asha", "destination": "/asha_worker/code.html" },
+    { "source": "/doctor", "destination": "/phc_doctor/code.html" },
+    { "source": "/hospital", "destination": "/hospital_operation_portal/code.html" },
+    { "source": "/booking", "destination": "/booking/code.html" }
   ]
 }
