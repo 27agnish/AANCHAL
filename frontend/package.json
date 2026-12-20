@@ -6,7 +6,8 @@
   "scripts": {
     "build:css": "tailwindcss --postcss -i ./shared/tailwind.input.css -o ./shared/tailwind.css --minify",
     "watch:css": "tailwindcss --postcss -i ./shared/tailwind.input.css -o ./shared/tailwind.css --watch",
-    "build": "npm run build:css"
+    "build": "npm run build:css",
+    "vercel:build": "node ./build-vercel.mjs"
   },
   "devDependencies": {
     "@tailwindcss/container-queries": "^0.1.1",
