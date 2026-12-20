@@ -698,6 +698,10 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    const mapsLink = document.querySelector('a[data-maps-link="true"]');
+    if (mapsLink && API_BASE === '') {
+      mapsLink.setAttribute('href', '/maps/');
+    }
     void syncHealthAndLanguages();
     const portal = detectPortal();
     if (portal === 'landing') void initLandingPortal();

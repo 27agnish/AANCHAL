@@ -19,3 +19,5 @@ backend/*.db
 # OS metadata & local deployment cache
 .DS_Store
 .vercel/
+.vercel_public/
+.env.local

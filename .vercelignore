@@ -14,6 +14,7 @@ ai_engine/frontend_reference/
 maps/node_modules/
 maps/dist/
 maps/tests/
+.vercel_public/
 
 tests/
 
