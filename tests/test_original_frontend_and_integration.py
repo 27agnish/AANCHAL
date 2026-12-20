@@ -76,3 +76,28 @@ def test_vercel_asgi_backend_endpoints_return_200():
     for ep in ["/api/health", "/api/ai/languages", "/api/facilities?lat=26.8467&lng=80.9462", "/api/hospitals", "/api/beds"]:
         res = client.get(ep)
         assert res.status_code == 200, f"{ep} returned {res.status_code}: {res.text}"
+
+
+def test_booking_page_has_inline_leaflet_osm_map_and_no_external_map_button():
+    booking_html = (FRONTEND / "booking" / "code.html").read_text(encoding="utf-8")
+    bridge_js = (FRONTEND / "shared" / "aanchal-bridge.js").read_text(encoding="utf-8")
+
+    # No separate-map button, no radar SVG, no fabricated clinics
+    assert "Open Interactive Leaflet Map" not in booking_html
+    assert "data-maps-link" not in booking_html
+    assert "Rampur Catchment Radar Map" not in booking_html
+    assert "<svg viewBox=\"0 0 600 360\"" not in booking_html
+    assert "const facilities = {" not in booking_html
+
+    # Always-visible Leaflet container and local Leaflet assets
+    assert 'id="bookingMap"' in booking_html
+    assert 'id="bookingLocateBtn"' in booking_html
+    assert "../shared/leaflet/leaflet.css" in booking_html
+    assert "../shared/leaflet/leaflet.js" in booking_html
+    assert (FRONTEND / "shared" / "leaflet" / "leaflet.css").is_file()
+    assert (FRONTEND / "shared" / "leaflet" / "leaflet.js").is_file()
+
+    # Standard OSM tile URL + real backend facilities/bookings wiring
+    assert "https://tile.openstreetmap.org/{z}/{x}/{y}.png" in bridge_js
+    assert "/api/facilities" in bridge_js
+    assert "/api/bookings" in bridge_js

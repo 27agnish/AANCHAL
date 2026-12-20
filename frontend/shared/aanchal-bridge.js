@@ -553,105 +553,510 @@
     let liveFacilities = [];
     let selectedFacility = null;
     let activeMotherId = null;
+    let activeFilter = 'all';
+    let userCoords = null;
+
+    let leafletMap = null;
+    let tileLayer = null;
+    let markersLayer = null;
+    let userMarker = null;
+    const markerById = {};
+    let tileErrorReported = false;
+
+    const FACILITY_STYLES = {
+      GOV_HOSPITAL: { code: 'G', label: 'Government Hospital', color: '#00514D' },
+      PHC: { code: 'P', label: 'Primary Health Centre (PHC)', color: '#047857' },
+      CHC: { code: 'C', label: 'Community Health Centre (CHC)', color: '#0F766E' },
+      PRIVATE_HOSPITAL: { code: 'H', label: 'Private Hospital / Clinic', color: '#1D4ED8' },
+      EMERGENCY: { code: 'E', label: 'Emergency Unit', color: '#B91C1C' },
+    };
+
+    const setFormMsg = function (msg, isError) {
+      const box = document.getElementById('bookingFormMsg');
+      if (!box) return;
+      if (!msg) {
+        box.classList.add('hidden');
+        box.textContent = '';
+        return;
+      }
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      box.className = isError
+        ? 'rounded-md px-gutter-sm py-gutter-xs font-label text-label-sm bg-risk-high-container text-on-risk-high-container'
+        : 'rounded-md px-gutter-sm py-gutter-xs font-label text-label-sm bg-risk-low-container text-on-risk-low-container';
+    };
+
+    const renderConfirmedBookings = async function () {
+      const list = document.getElementById('aptConfirmedList');
+      if (!list || !getToken()) return;
+      try {
+        const res = await apiRequest('/api/bookings');
+        const items = res.bookings || [];
+        if (items.length === 0) {
+          list.innerHTML = '<p class="font-body text-body-md text-light-on-surface-variant">No appointments booked yet.</p>';
+          return;
+        }
+        list.innerHTML = items
+          .map(function (b) {
+            return (
+              '<div class="bg-light-primary-soft rounded-md p-gutter-sm flex items-center justify-between gap-gutter-sm">' +
+              '<div>' +
+              '<p class="font-label text-label-lg text-light-on-surface">' + escapeHtml(b.facilityName || 'Healthcare Facility') + '</p>' +
+              '<p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">' +
+              escapeHtml((b.scheduledAt || '').slice(0, 10) + ' · ' + b.timeSlotLabel + ' · ' + b.bookingToken) +
+              '</p>' +
+              '</div>' +
+              '<span class="px-gutter-sm py-gutter-xs rounded-full bg-risk-low-container text-on-risk-low-container font-label text-label-sm">' +
+              escapeHtml(b.status) +
+              '</span></div>'
+            );
+          })
+          .join('');
+      } catch {
+        // Ignore if endpoint unavailable
+      }
+    };
 
     if (getToken()) {
       try {
         const mRes = await apiRequest('/api/mothers');
-        if (mRes.mothers && mRes.mothers[0]) activeMotherId = mRes.mothers[0].id;
+        if (mRes.mothers && mRes.mothers[0]) {
+          activeMotherId = mRes.mothers[0].id;
+          const aptPatient = document.getElementById('aptPatient');
+          if (aptPatient && !aptPatient.value) {
+            aptPatient.value = mRes.mothers[0].fullName;
+          }
+        }
       } catch {
         // Ignore
       }
+      await renderConfirmedBookings();
     }
 
-    try {
-      const fRes = await apiRequest('/api/facilities?lat=26.8467&lng=80.9462');
-      liveFacilities = fRes.facilities || [];
-      const listEl = document.getElementById('facilityList');
-      if (listEl && liveFacilities.length > 0) {
-        selectedFacility = liveFacilities[0];
-        const updateBookingHeader = function (f) {
-          selectedFacility = f;
-          const sub = document.getElementById('bookDoctorSub');
-          const badge = document.getElementById('bookAvailBadge');
-          const dist = typeof f.distanceKm === 'number' ? ' (' + f.distanceKm + ' km)' : '';
-          if (sub) sub.textContent = f.name + dist;
-          if (badge) {
-            badge.textContent = f.doctorsAvailableCount > 0 ? f.doctorsAvailableCount + ' Doctors' : 'Open';
-          }
+    const buildFacilityIcon = function (facility, isSelected) {
+      const meta = FACILITY_STYLES[facility.facilityType] || {
+        code: 'C',
+        label: facility.facilityType || 'Clinic',
+        color: '#0F766E',
+      };
+      const ring = isSelected ? 'box-shadow:0 0 0 5px rgba(0,81,77,0.35),0 2px 8px rgba(0,0,0,0.35);transform:scale(1.12);' : 'box-shadow:0 2px 6px rgba(0,0,0,0.28);';
+      return window.L.divIcon({
+        className: 'aanchal-facility-div-icon',
+        html:
+          '<div style="width:30px;height:30px;border-radius:9999px;background:' +
+          meta.color +
+          ';color:#fff;border:2.5px solid #fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;font-family:DM Sans,sans-serif;' +
+          ring +
+          '">' +
+          escapeHtml(meta.code) +
+          '</div>',
+        iconSize: [30, 30],
+        iconAnchor: [15, 15],
+        popupAnchor: [0, -14],
+      });
+    };
+
+    const buildPopupHtml = function (f) {
+      const meta = FACILITY_STYLES[f.facilityType] || { label: f.facilityType || 'Healthcare Facility' };
+      const servicesList = Array.isArray(f.services) && f.services.length > 0 ? f.services.join(', ') : 'General Maternal Care';
+      const distLine = typeof f.distanceKm === 'number' ? '<p style="margin:3px 0;font-size:12px;color:#00514D;font-weight:600;">Distance: ' + escapeHtml(f.distanceKm) + ' km</p>' : '';
+      const bedsLine = typeof f.totalAvailableBeds === 'number' ? '<p style="margin:3px 0;font-size:12px;">Available Beds: ' + escapeHtml(f.totalAvailableBeds) + '</p>' : '';
+      const emgPhone = f.emergencyPhone ? ' · Emergency: ' + escapeHtml(f.emergencyPhone) : '';
+      return (
+        '<div style="min-width:210px;max-width:260px;font-family:DM Sans,sans-serif;color:#181C1C;">' +
+        '<div style="font-size:11px;font-weight:700;color:#00514D;text-transform:uppercase;margin-bottom:2px;">' + escapeHtml(meta.label) + '</div>' +
+        '<strong style="font-size:14px;display:block;margin-bottom:4px;">' + escapeHtml(f.name) + '</strong>' +
+        '<p style="margin:3px 0;font-size:12px;color:#3F4947;">' + escapeHtml(f.address) + '</p>' +
+        '<p style="margin:3px 0;font-size:12px;">Phone: ' + escapeHtml(f.contactPhone || 'N/A') + emgPhone + '</p>' +
+        '<p style="margin:3px 0;font-size:12px;">Services: ' + escapeHtml(servicesList) + '</p>' +
+        distLine +
+        bedsLine +
+        '</div>'
+      );
+    };
+
+    const ensureLeafletMap = function () {
+      const mapEl = document.getElementById('bookingMap');
+      if (!mapEl || typeof window.L === 'undefined') return null;
+      if (leafletMap) return leafletMap;
+      if (mapEl._leaflet_id && window.__aanchalBookingMap && window.__aanchalBookingMap.map) {
+        leafletMap = window.__aanchalBookingMap.map;
+        tileLayer = window.__aanchalBookingMap.tileLayer;
+        markersLayer = window.__aanchalBookingMap.markersLayer;
+        return leafletMap;
+      }
+      if (mapEl._leaflet_id) {
+        try {
+          delete mapEl._leaflet_id;
+        } catch {
+          mapEl._leaflet_id = null;
+        }
+        mapEl.innerHTML = '';
+      }
+
+      leafletMap = window.L.map(mapEl, {
+        center: [26.8467, 80.9462],
+        zoom: 12,
+        zoomControl: true,
+        scrollWheelZoom: true,
+        dragging: true,
+        touchZoom: true,
+        doubleClickZoom: true,
+      });
+
+      const attachOsmTiles = function () {
+        if (tileLayer && leafletMap.hasLayer(tileLayer)) {
+          leafletMap.removeLayer(tileLayer);
+        }
+        tileErrorReported = false;
+        tileLayer = window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors',
+          maxZoom: 19,
+          detectRetina: false,
+        });
+        tileLayer.on('tileerror', function () {
+          if (tileErrorReported) return;
+          tileErrorReported = true;
+          const alertBox = document.getElementById('bookingTileAlert');
+          if (alertBox) alertBox.classList.remove('hidden');
+        });
+        tileLayer.on('tileload', function () {
+          if (!tileErrorReported) return;
+          tileErrorReported = false;
+          const alertBox = document.getElementById('bookingTileAlert');
+          if (alertBox) alertBox.classList.add('hidden');
+        });
+        tileLayer.addTo(leafletMap);
+      };
+
+      attachOsmTiles();
+      const retryBtn = document.getElementById('bookingTileRetryBtn');
+      if (retryBtn) {
+        retryBtn.onclick = function () {
+          const alertBox = document.getElementById('bookingTileAlert');
+          if (alertBox) alertBox.classList.add('hidden');
+          attachOsmTiles();
         };
-        updateBookingHeader(selectedFacility);
+      }
 
-        listEl.innerHTML = liveFacilities
-          .map(function (f, idx) {
-            const avail = f.doctorsAvailableCount > 0;
-            const near = typeof f.distanceKm === 'number' && f.distanceKm <= 5;
-            const bedsInfo = typeof f.totalAvailableBeds === 'number' ? ' · ' + f.totalAvailableBeds + ' Beds' : '';
-            const distText = typeof f.distanceKm === 'number' ? f.distanceKm + ' km' : '';
-            return (
-              '<article data-fac-id="' + escapeHtml(f.id) + '" data-available="' + avail + '" data-near="' + near + '" class="cursor-pointer rounded-md border ' + (idx === 0 ? 'border-light-primary bg-light-primary-soft' : 'border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low') + ' p-gutter-sm flex flex-col gap-gutter-xs">' +
-              '<div class="flex items-center justify-between gap-gutter-xs">' +
-              '<h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">' + (idx + 1) + '. ' + escapeHtml(f.name) + '</h2>' +
-              '<span class="px-gutter-sm py-gutter-xs rounded-full bg-risk-low-container text-on-risk-low-container font-label text-label-sm">' + escapeHtml(f.facilityType) + '</span>' +
-              '</div>' +
-              '<p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">' + escapeHtml(f.address) + '</p>' +
-              '<p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">' + escapeHtml(distText + bedsInfo) + '</p>' +
-              '</article>'
-            );
-          })
-          .join('');
+      markersLayer = window.L.layerGroup().addTo(leafletMap);
+      window.__aanchalBookingMap = {
+        map: leafletMap,
+        tileLayer: tileLayer,
+        markersLayer: markersLayer,
+      };
+      setTimeout(function () {
+        if (leafletMap) leafletMap.invalidateSize();
+      }, 150);
+      return leafletMap;
+    };
 
-        listEl.querySelectorAll('article[data-fac-id]').forEach(function (card) {
-          card.addEventListener('click', function () {
-            const fid = card.getAttribute('data-fac-id');
-            const found = liveFacilities.find(function (x) { return x.id === fid; });
-            if (found) updateBookingHeader(found);
-            listEl.querySelectorAll('article[data-fac-id]').forEach(function (el) {
-              el.className = (el === card)
-                ? 'cursor-pointer rounded-md border border-light-primary bg-light-primary-soft p-gutter-sm flex flex-col gap-gutter-xs'
-                : 'cursor-pointer rounded-md border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low p-gutter-sm flex flex-col gap-gutter-xs';
-            });
-          });
+    const getFilteredFacilities = function () {
+      return liveFacilities.filter(function (f) {
+        if (activeFilter === 'available') return Number(f.doctorsAvailableCount || 0) > 0;
+        if (activeFilter === 'near') return typeof f.distanceKm === 'number' && f.distanceKm <= 5.0;
+        return true;
+      });
+    };
+
+    const updateBookingHeader = function (f) {
+      selectedFacility = f;
+      const titleEl = document.getElementById('bookFacilityTitle');
+      const sub = document.getElementById('bookDoctorSub');
+      const badge = document.getElementById('bookAvailBadge');
+      if (!f) {
+        if (titleEl) titleEl.textContent = 'Book Doctor Appointment';
+        if (sub) sub.textContent = 'Select a healthcare facility on the map or list';
+        if (badge) {
+          badge.textContent = 'Select Facility';
+          badge.className = 'px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm shrink-0';
+        }
+        return;
+      }
+      const dist = typeof f.distanceKm === 'number' ? ' · ' + f.distanceKm + ' km' : '';
+      if (titleEl) titleEl.textContent = 'Book at ' + f.name;
+      if (sub) sub.textContent = f.address + dist;
+      if (badge) {
+        const docs = Number(f.doctorsAvailableCount || 0);
+        badge.textContent = docs > 0 ? docs + ' Doctors Available' : (f.is24x7 ? 'Open 24x7' : 'Open');
+        badge.className = 'px-gutter-sm py-gutter-xs rounded-full bg-risk-low-container text-on-risk-low-container font-label text-label-sm shrink-0';
+      }
+    };
+
+    const selectBookingFacility = function (facilityId, options) {
+      const opts = options || {};
+      const found = liveFacilities.find(function (x) { return x.id === facilityId; });
+      if (!found) return;
+      updateBookingHeader(found);
+
+      const listEl = document.getElementById('facilityList');
+      if (listEl) {
+        listEl.querySelectorAll('article[data-fac-id]').forEach(function (el) {
+          const isMatch = el.getAttribute('data-fac-id') === found.id;
+          el.className = isMatch
+            ? 'cursor-pointer rounded-md border border-light-primary bg-light-primary-soft p-gutter-sm flex flex-col gap-gutter-xs'
+            : 'cursor-pointer rounded-md border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low p-gutter-sm flex flex-col gap-gutter-xs';
         });
       }
-    } catch {
-      // Preserve static Stitch cards if backend unreachable
-    }
 
-    const origConfirmApt = window.confirmAppointment;
-    window.confirmAppointment = async function (e) {
-      if (e) e.preventDefault();
-      if (getToken() && selectedFacility && activeMotherId) {
-        try {
-          const dateVal = (document.getElementById('aptDate') || {}).value || '2026-12-20';
-          const slotVal = (document.getElementById('aptSlot') || {}).value || '10:30 AM';
-          const reasonVal = (document.getElementById('aptReason') || {}).value || 'ANC Checkup';
-          const bRes = await apiRequest('/api/bookings', {
-            method: 'POST',
-            body: {
-              motherId: activeMotherId,
-              facilityId: selectedFacility.id,
-              scheduledAt: new Date(dateVal + 'T10:30:00Z').toISOString(),
-              timeSlotLabel: slotVal,
-              reason: reasonVal,
-            },
-          });
-          const b = bRes.booking || {};
-          const list = document.getElementById('aptConfirmedList');
-          if (list) {
-            const card = document.createElement('div');
-            card.className = 'bg-light-primary-soft rounded-md p-gutter-sm flex items-center justify-between gap-gutter-sm';
-            card.innerHTML =
-              '<div><p class="font-label text-label-lg text-light-on-surface">' + escapeHtml(b.facilityName || selectedFacility.name) + '</p>' +
-              '<p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">' + escapeHtml(dateVal + ' · ' + b.timeSlotLabel + ' · ' + b.bookingToken) + '</p></div>' +
-              '<span class="px-gutter-sm py-gutter-xs rounded-full bg-risk-low-container text-on-risk-low-container font-label text-label-sm">' + escapeHtml(b.status) + '</span>';
-            list.prepend(card);
-          }
-          return;
-        } catch {
-          // Fall through cleanly
+      Object.keys(markerById).forEach(function (id) {
+        const item = markerById[id];
+        item.marker.setIcon(buildFacilityIcon(item.facility, id === found.id));
+      });
+
+      const activeMarkerObj = markerById[found.id];
+      if (leafletMap && typeof found.latitude === 'number' && typeof found.longitude === 'number') {
+        if (opts.centerMap !== false) {
+          leafletMap.setView([found.latitude, found.longitude], Math.max(leafletMap.getZoom(), 13), { animate: true });
+        }
+        if (opts.openPopup && activeMarkerObj) {
+          activeMarkerObj.marker.openPopup();
         }
       }
-      if (typeof origConfirmApt === 'function') origConfirmApt(e);
+    };
+
+    const renderFacilitiesAndMarkers = function (fitBoundsOnMap) {
+      const map = ensureLeafletMap();
+      const filtered = getFilteredFacilities();
+      const allBtn = document.getElementById('filterAllBtn');
+      if (allBtn) allBtn.textContent = 'All (' + liveFacilities.length + ')';
+
+      const noticeEl = document.getElementById('bookingFilterNotice');
+      if (noticeEl) {
+        if (activeFilter === 'near' && !userCoords) {
+          noticeEl.textContent = 'Tap "Locate Me" above to measure facilities within 5 km of your actual location.';
+          noticeEl.classList.remove('hidden');
+        } else {
+          noticeEl.classList.add('hidden');
+          noticeEl.textContent = '';
+        }
+      }
+
+      if (map && markersLayer) {
+        markersLayer.clearLayers();
+        Object.keys(markerById).forEach(function (k) { delete markerById[k]; });
+        const latLngs = [];
+
+        if (userCoords) {
+          latLngs.push([userCoords.lat, userCoords.lng]);
+        }
+
+        filtered.forEach(function (f) {
+          if (typeof f.latitude !== 'number' || typeof f.longitude !== 'number') return;
+          const isSel = selectedFacility && selectedFacility.id === f.id;
+          const m = window.L.marker([f.latitude, f.longitude], {
+            icon: buildFacilityIcon(f, Boolean(isSel)),
+            title: f.name,
+          });
+          m.bindPopup(buildPopupHtml(f));
+          m.on('click', function () {
+            selectBookingFacility(f.id, { centerMap: true, openPopup: true });
+          });
+          m.addTo(markersLayer);
+          markerById[f.id] = { marker: m, facility: f };
+          latLngs.push([f.latitude, f.longitude]);
+        });
+
+        if (fitBoundsOnMap && latLngs.length > 0) {
+          if (latLngs.length === 1) {
+            map.setView(latLngs[0], 13);
+          } else {
+            map.fitBounds(window.L.latLngBounds(latLngs), { padding: [36, 36], maxZoom: 14 });
+          }
+        }
+      }
+
+      const mapStatus = document.getElementById('bookingMapStatus');
+      if (mapStatus) {
+        mapStatus.textContent = 'OpenStreetMap · ' + filtered.length + ' of ' + liveFacilities.length + ' Facilities Shown';
+      }
+
+      const listEl = document.getElementById('facilityList');
+      if (!listEl) return;
+      if (filtered.length === 0) {
+        listEl.innerHTML =
+          '<div class="col-span-full rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-md font-body text-body-md text-light-on-surface-variant">' +
+          'No healthcare facilities match this filter.' +
+          '</div>';
+        return;
+      }
+
+      listEl.innerHTML = filtered
+        .map(function (f, idx) {
+          const isSel = selectedFacility && selectedFacility.id === f.id;
+          const bedsInfo = typeof f.totalAvailableBeds === 'number' ? ' · ' + f.totalAvailableBeds + ' Beds Free' : '';
+          const distText = typeof f.distanceKm === 'number' ? f.distanceKm + ' km' : (f.district || f.villageOrCity || '');
+          const docsInfo = Number(f.doctorsAvailableCount || 0) > 0 ? ' · ' + f.doctorsAvailableCount + ' Doctors' : '';
+          return (
+            '<article data-fac-id="' + escapeHtml(f.id) + '" class="cursor-pointer rounded-md border ' +
+            (isSel ? 'border-light-primary bg-light-primary-soft' : 'border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low') +
+            ' p-gutter-sm flex flex-col gap-gutter-xs">' +
+            '<div class="flex items-center justify-between gap-gutter-xs">' +
+            '<h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">' + (idx + 1) + '. ' + escapeHtml(f.name) + '</h2>' +
+            '<span class="px-gutter-sm py-gutter-xs rounded-full bg-risk-low-container text-on-risk-low-container font-label text-label-sm shrink-0">' + escapeHtml(f.facilityType) + '</span>' +
+            '</div>' +
+            '<p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">' + escapeHtml(f.address) + '</p>' +
+            '<p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">' + escapeHtml(distText + docsInfo + bedsInfo) + '</p>' +
+            '</article>'
+          );
+        })
+        .join('');
+
+      listEl.querySelectorAll('article[data-fac-id]').forEach(function (card) {
+        card.addEventListener('click', function () {
+          selectBookingFacility(card.getAttribute('data-fac-id'), { centerMap: true, openPopup: true });
+        });
+      });
+    };
+
+    const loadFacilitiesFromApi = async function (coords, fitBounds) {
+      const originText = document.getElementById('bookingOriginText');
+      const originStats = document.getElementById('bookingOriginStats');
+      const listEl = document.getElementById('facilityList');
+      try {
+        const query = coords
+          ? '?lat=' + encodeURIComponent(coords.lat) + '&lng=' + encodeURIComponent(coords.lng)
+          : '';
+        const fRes = await apiRequest('/api/facilities' + query);
+        liveFacilities = fRes.facilities || [];
+        if (liveFacilities.length > 0 && (!selectedFacility || !liveFacilities.some(function (f) { return f.id === selectedFacility.id; }))) {
+          selectedFacility = liveFacilities[0];
+        }
+        updateBookingHeader(selectedFacility);
+        renderFacilitiesAndMarkers(fitBounds);
+
+        if (originStats) {
+          originStats.textContent = coords
+            ? coords.lat.toFixed(4) + '°, ' + coords.lng.toFixed(4) + '° · ' + liveFacilities.length + ' Facilities'
+            : liveFacilities.length + ' Registered Facilities';
+        }
+        if (originText && !coords) {
+          originText.textContent = 'Showing registered healthcare facilities (allow location for live distance sorting)';
+        }
+      } catch (err) {
+        liveFacilities = [];
+        updateBookingHeader(null);
+        renderFacilitiesAndMarkers(false);
+        if (listEl) {
+          listEl.innerHTML =
+            '<div class="col-span-full rounded-md border border-risk-high bg-risk-high-container text-on-risk-high-container p-gutter-md font-body text-body-md">' +
+            escapeHtml('Unable to load healthcare facilities from backend: ' + (err.message || 'Server unreachable')) +
+            '</div>';
+        }
+        if (originStats) originStats.textContent = 'Facilities unavailable';
+      }
+    };
+
+    const updateUserLocationMarker = function (coords) {
+      const map = ensureLeafletMap();
+      if (!map || typeof window.L === 'undefined') return;
+      if (userMarker && map.hasLayer(userMarker)) {
+        map.removeLayer(userMarker);
+      }
+      userMarker = window.L.marker([coords.lat, coords.lng], {
+        icon: window.L.divIcon({
+          className: 'aanchal-user-loc-icon',
+          html: '<div style="width:18px;height:18px;border-radius:9999px;background:#A23E18;border:3px solid #fff;box-shadow:0 0 0 5px rgba(162,62,24,0.28);"></div>',
+          iconSize: [18, 18],
+          iconAnchor: [9, 9],
+        }),
+        title: 'Your Current Location',
+      })
+        .bindPopup('<strong>Your Current Location</strong>')
+        .addTo(map);
+    };
+
+    const requestBrowserLocation = function (recenterAfter) {
+      const statusEl = document.getElementById('bookingLocationStatus');
+      const originText = document.getElementById('bookingOriginText');
+      if (typeof navigator === 'undefined' || !navigator.geolocation) {
+        if (statusEl) statusEl.textContent = 'Geolocation Unsupported';
+        return;
+      }
+      if (statusEl) statusEl.textContent = 'Locating...';
+      navigator.geolocation.getCurrentPosition(
+        function (pos) {
+          userCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          updateUserLocationMarker(userCoords);
+          if (statusEl) statusEl.textContent = 'GPS Active';
+          if (originText) {
+            originText.textContent =
+              'Origin: Current GPS (' + userCoords.lat.toFixed(4) + '°, ' + userCoords.lng.toFixed(4) + '°)';
+          }
+          void loadFacilitiesFromApi(userCoords, recenterAfter);
+          if (recenterAfter && leafletMap) {
+            leafletMap.setView([userCoords.lat, userCoords.lng], 13, { animate: true });
+          }
+        },
+        function (geoErr) {
+          const denied = geoErr && geoErr.code === 1;
+          if (statusEl) statusEl.textContent = denied ? 'Location Permission Denied' : 'Location Unavailable';
+          if (originText) {
+            originText.textContent = denied
+              ? 'Location access denied — showing registered facilities (tap Locate Me to retry)'
+              : 'Location unavailable — showing registered healthcare facilities';
+          }
+        },
+        { enableHighAccuracy: false, timeout: 8000, maximumAge: 60000 }
+      );
+    };
+
+    window.filterMap = function (mode) {
+      activeFilter = mode || 'all';
+      document.querySelectorAll('.map-filter').forEach(function (btn) {
+        btn.className = (btn.dataset.filter === activeFilter)
+          ? 'map-filter px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm'
+          : 'map-filter px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm';
+      });
+      renderFacilitiesAndMarkers(true);
+    };
+
+    const locateBtn = document.getElementById('bookingLocateBtn');
+    if (locateBtn) {
+      locateBtn.onclick = function () {
+        requestBrowserLocation(true);
+      };
+    }
+
+    ensureLeafletMap();
+    await loadFacilitiesFromApi(null, true);
+    requestBrowserLocation(false);
+
+    window.confirmAppointment = async function (e) {
+      if (e) e.preventDefault();
+      setFormMsg('', false);
+      if (!selectedFacility) {
+        setFormMsg('Select a healthcare facility from the map or list first.', true);
+        return;
+      }
+      if (!getToken()) {
+        setFormMsg('Please sign in via Role Portal (Mother or ASHA account) to book an appointment.', true);
+        return;
+      }
+      if (!activeMotherId) {
+        setFormMsg('No mother profile found for the signed-in account. Register or claim a Care Card first.', true);
+        return;
+      }
+      try {
+        const dateVal = (document.getElementById('aptDate') || {}).value || '2026-12-21';
+        const slotVal = (document.getElementById('aptSlot') || {}).value || '10:30 AM';
+        const reasonVal = (document.getElementById('aptReason') || {}).value || 'Routine ANC Checkup';
+        const bRes = await apiRequest('/api/bookings', {
+          method: 'POST',
+          body: {
+            motherId: activeMotherId,
+            facilityId: selectedFacility.id,
+            scheduledAt: new Date(dateVal + 'T10:30:00Z').toISOString(),
+            timeSlotLabel: slotVal,
+            reason: reasonVal,
+          },
+        });
+        const b = bRes.booking || {};
+        setFormMsg('Appointment confirmed at ' + (b.facilityName || selectedFacility.name) + ' (' + (b.bookingToken || 'Booked') + ').', false);
+        await renderConfirmedBookings();
+      } catch (err) {
+        setFormMsg(err.message || 'Unable to confirm appointment.', true);
+      }
     };
   }
 
@@ -697,11 +1102,10 @@
     };
   }
 
-  document.addEventListener('DOMContentLoaded', function () {
-    const mapsLink = document.querySelector('a[data-maps-link="true"]');
-    if (mapsLink && API_BASE === '') {
-      mapsLink.setAttribute('href', '/maps/');
-    }
+  let portalBooted = false;
+  function bootAanchalPortal() {
+    if (portalBooted) return;
+    portalBooted = true;
     void syncHealthAndLanguages();
     const portal = detectPortal();
     if (portal === 'landing') void initLandingPortal();
@@ -710,5 +1114,11 @@
     else if (portal === 'doctor') void initDoctorPortal();
     else if (portal === 'booking') void initBookingPortal();
     else if (portal === 'hospital') void initHospitalPortal();
-  });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootAanchalPortal);
+  } else {
+    bootAanchalPortal();
+  }
 })();

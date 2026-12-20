@@ -114,7 +114,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Outfit:wght@500;600;700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <link rel="stylesheet" href="../shared/leaflet/leaflet.css">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    #bookingMap { min-height: 380px; position: relative; z-index: 0; }
+    #bookingMap .leaflet-tile,
+    #bookingMap img { max-width: none !important; max-height: none !important; }
+    #bookingMap .leaflet-control-attribution { font-size: 11px; }
+  </style>
+  <script src="../shared/leaflet/leaflet.js" defer></script>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
@@ -126,7 +134,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <a href="../aanchal_landing_role_portal/code.html" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-primary hover:bg-light-primary-soft">← Role Portal</a>
           <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface block">Booking</span>
         </div>
-        <a href="http://127.0.0.1:5174" data-maps-link="true" class="px-gutter-md py-gutter-xs rounded-full border border-light-primary text-light-primary font-label text-label-sm hover:bg-light-primary-soft">Open Interactive Leaflet Map</a>
+        <span id="bookingLocationStatus" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Interactive Map Active</span>
       </div>
     </div>
   </div>
@@ -136,9 +144,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <div class="max-w-[1280px] mx-auto px-gutter-lg py-gutter-xs flex flex-wrap items-center justify-between gap-gutter-sm">
       <div class="flex items-center gap-gutter-xs">
         <span class="material-symbols-outlined text-light-primary text-[18px]" aria-hidden="true">location_on</span>
-        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Origin: Rampur Village · Sadar Block, UP</span>
+        <span id="bookingOriginText" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Detecting location or showing registered facilities...</span>
       </div>
-      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">26.8467° N, 80.9462° E · 4 Facilities Within 10 km</span>
+      <span id="bookingOriginStats" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Loading facilities...</span>
     </div>
   </div>
 
@@ -151,117 +159,53 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Tap any facility pin on the map or card below to view live doctor availability and book an appointment.</p>
       </div>
       <div class="flex flex-wrap items-center gap-gutter-xs">
-        <button type="button" onclick="filterMap(&#39;all&#39;)" class="map-filter px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm" data-filter="all">All (4)</button>
+        <button id="filterAllBtn" type="button" onclick="filterMap(&#39;all&#39;)" class="map-filter px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm" data-filter="all">All</button>
         <button type="button" onclick="filterMap(&#39;available&#39;)" class="map-filter px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm" data-filter="available">Doctors Available Now</button>
         <button type="button" onclick="filterMap(&#39;near&#39;)" class="map-filter px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm" data-filter="near">Within 5 km</button>
       </div>
     </div>
 
-    <!-- Split Workspace: Interactive Catchment Map + Facility List & Appointment Booking -->
+    <!-- Split Workspace: Interactive Leaflet Map + Facility List & Appointment Booking -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
 
-      <!-- Left: Interactive SVG Catchment Map (7 cols) -->
+      <!-- Left: Interactive Leaflet + OpenStreetMap Map & Facility Cards (7 cols) -->
       <div class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
-        <div class="flex items-center justify-between gap-gutter-sm">
-          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Rampur Catchment Radar Map</span>
-          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Haversine Radius: 10 km</span>
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div>
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface block">Nearby Healthcare Facilities Map</span>
+            <span id="bookingMapStatus" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">OpenStreetMap · Loading facilities...</span>
+          </div>
+          <button id="bookingLocateBtn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-light-primary text-light-primary hover:bg-light-primary-soft font-label text-label-sm">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">my_location</span>
+            <span>Locate Me</span>
+          </button>
         </div>
 
-        <div class="bg-light-surface-warm border border-light-outline-variant rounded-md p-gutter-sm">
-          <svg viewBox="0 0 600 360" class="w-full h-auto" role="img" aria-label="Interactive map of nearby health facilities around Rampur Village">
-            <!-- Distance Rings -->
-            <circle cx="300" cy="180" r="155" fill="none" stroke="#DAE5E3" stroke-width="1.5" stroke-dasharray="6 4"></circle>
-            <circle cx="300" cy="180" r="100" fill="none" stroke="#BEC9C7" stroke-width="1.5" stroke-dasharray="4 4"></circle>
-            <circle cx="300" cy="180" r="52" fill="#E8F3F1" fill-opacity="0.55" stroke="#87D4CE" stroke-width="1"></circle>
-
-            <!-- Ring Labels -->
-            <text x="306" y="132" fill="#3F4947" font-size="10" font-family="JetBrains Mono">3 km</text>
-            <text x="306" y="84" fill="#3F4947" font-size="10" font-family="JetBrains Mono">5 km</text>
-            <text x="306" y="29" fill="#3F4947" font-size="10" font-family="JetBrains Mono">10 km</text>
-
-            <!-- Roads / Paths -->
-            <line x1="120" y1="290" x2="490" y2="90" stroke="#E0E3E2" stroke-width="3"></line>
-            <line x1="140" y1="110" x2="460" y2="265" stroke="#E0E3E2" stroke-width="2.5"></line>
-
-            <!-- Origin: Mother / Rampur Village -->
-            <circle cx="300" cy="180" r="9" fill="#A23E18" stroke="#FFFFFF" stroke-width="2.5"></circle>
-            <text x="314" y="184" fill="#181C1C" font-size="11" font-weight="700" font-family="DM Sans">You (Rampur)</text>
-
-            <!-- Pin 1: Rampur PHC (4.2 km) -->
-            <g class="cursor-pointer" onclick="selectFacility(&#39;rampur_phc&#39;)">
-              <circle cx="392" cy="130" r="13" fill="#00514D" stroke="#FFFFFF" stroke-width="2"></circle>
-              <text x="392" y="134" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="DM Sans">1</text>
-              <rect x="408" y="114" width="132" height="32" rx="8" fill="#FFFFFF" stroke="#00514D" stroke-width="1.5"></rect>
-              <text x="416" y="128" fill="#181C1C" font-size="10" font-weight="700" font-family="DM Sans">Rampur PHC (4.2 km)</text>
-              <text x="416" y="140" fill="#047857" font-size="9" font-weight="600" font-family="DM Sans">Dr. Ananya · Available</text>
-            </g>
-
-            <!-- Pin 2: Madhavpur Sub-Center (2.8 km) -->
-            <g class="cursor-pointer" onclick="selectFacility(&#39;madhavpur&#39;)">
-              <circle cx="242" cy="212" r="12" fill="#0F6B66" stroke="#FFFFFF" stroke-width="2"></circle>
-              <text x="242" y="216" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="DM Sans">2</text>
-              <rect x="104" y="226" width="144" height="32" rx="8" fill="#FFFFFF" stroke="#BEC9C7" stroke-width="1"></rect>
-              <text x="112" y="240" fill="#181C1C" font-size="10" font-weight="700" font-family="DM Sans">Madhavpur SC (2.8 km)</text>
-              <text x="112" y="252" fill="#3F4947" font-size="9" font-family="DM Sans">ANC &amp; Vaccines · Open</text>
-            </g>
-
-            <!-- Pin 3: Sitapur CHC (6.1 km) -->
-            <g class="cursor-pointer" onclick="selectFacility(&#39;sitapur_chc&#39;)">
-              <circle cx="195" cy="96" r="12" fill="#0F6B66" stroke="#FFFFFF" stroke-width="2"></circle>
-              <text x="195" y="100" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="DM Sans">3</text>
-              <rect x="52" y="76" width="128" height="32" rx="8" fill="#FFFFFF" stroke="#BEC9C7" stroke-width="1"></rect>
-              <text x="60" y="90" fill="#181C1C" font-size="10" font-weight="700" font-family="DM Sans">Sitapur CHC (6.1 km)</text>
-              <text x="60" y="102" fill="#B45309" font-size="9" font-weight="600" font-family="DM Sans">Dr. Rajeshwar · 2:00 PM</text>
-            </g>
-
-            <!-- Pin 4: District Hospital Sadar (9.4 km) -->
-            <g class="cursor-pointer" onclick="selectFacility(&#39;district_hosp&#39;)">
-              <circle cx="442" cy="272" r="12" fill="#B91C1C" stroke="#FFFFFF" stroke-width="2"></circle>
-              <text x="442" y="276" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="DM Sans">4</text>
-              <rect x="380" y="290" width="160" height="32" rx="8" fill="#FFFFFF" stroke="#BEC9C7" stroke-width="1"></rect>
-              <text x="388" y="304" fill="#181C1C" font-size="10" font-weight="700" font-family="DM Sans">Sadar District Hosp (9.4 km)</text>
-              <text x="388" y="316" fill="#047857" font-size="9" font-weight="600" font-family="DM Sans">Dr. Kavita · 24x7 OB-GYN</text>
-            </g>
-          </svg>
+        <div id="bookingTileAlert" class="hidden rounded-md border border-risk-medium bg-risk-medium-container text-on-risk-medium-container px-gutter-sm py-gutter-xs flex items-center justify-between gap-gutter-sm font-label text-label-sm" role="status">
+          <span id="bookingTileAlertText">OpenStreetMap tiles could not load on this network. Healthcare facility markers remain interactive.</span>
+          <button id="bookingTileRetryBtn" type="button" class="underline shrink-0 font-semibold">Retry Tiles</button>
         </div>
+
+        <div class="rounded-md overflow-hidden border border-light-outline-variant bg-light-surface-warm">
+          <div id="bookingMap" class="w-full h-[380px] sm:h-[420px]" role="region" aria-label="Interactive geographical map of healthcare facilities"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm text-light-on-surface-variant font-label text-label-sm" aria-label="Map marker legend">
+          <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-full inline-block" style="background:#00514D"></span>Gov Hospital</span>
+          <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-full inline-block" style="background:#047857"></span>PHC</span>
+          <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-full inline-block" style="background:#0F766E"></span>CHC</span>
+          <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-full inline-block" style="background:#1D4ED8"></span>Private / Clinic</span>
+          <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-full inline-block" style="background:#B91C1C"></span>Emergency</span>
+          <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-full inline-block" style="background:#A23E18"></span>Your Location</span>
+        </div>
+
+        <div id="bookingFilterNotice" class="hidden rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-xs font-body text-body-md text-light-on-surface-variant" role="status"></div>
 
         <!-- Facility Cards Grid -->
         <div id="facilityList" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
-          <article data-available="true" data-near="true" onclick="selectFacility(&#39;rampur_phc&#39;)" class="cursor-pointer rounded-md border border-light-primary bg-light-primary-soft p-gutter-sm flex flex-col gap-gutter-xs">
-            <div class="flex items-center justify-between gap-gutter-xs">
-              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">1. Rampur PHC</h2>
-              <span class="px-gutter-sm py-gutter-xs rounded-full bg-risk-low-container text-on-risk-low-container font-label text-label-sm">Available Now</span>
-            </div>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Dr. Ananya Verma (OB-GYN)</p>
-            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">4.2 km · Next Slot 10:30 AM</p>
-          </article>
-
-          <article data-available="true" data-near="true" onclick="selectFacility(&#39;madhavpur&#39;)" class="cursor-pointer rounded-md border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low p-gutter-sm flex flex-col gap-gutter-xs">
-            <div class="flex items-center justify-between gap-gutter-xs">
-              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">2. Madhavpur SC</h2>
-              <span class="px-gutter-sm py-gutter-xs rounded-full bg-risk-low-container text-on-risk-low-container font-label text-label-sm">Open</span>
-            </div>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">ANM Sunita &amp; ASHA Meera</p>
-            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">2.8 km · ANC &amp; Immunization</p>
-          </article>
-
-          <article data-available="false" data-near="false" onclick="selectFacility(&#39;sitapur_chc&#39;)" class="cursor-pointer rounded-md border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low p-gutter-sm flex flex-col gap-gutter-xs">
-            <div class="flex items-center justify-between gap-gutter-xs">
-              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">3. Sitapur CHC</h2>
-              <span class="px-gutter-sm py-gutter-xs rounded-full bg-risk-medium-container text-on-risk-medium-container font-label text-label-sm">2:00 PM Slot</span>
-            </div>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Dr. Rajeshwar Singh (Pediatrics)</p>
-            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">6.1 km · Afternoon OPD</p>
-          </article>
-
-          <article data-available="true" data-near="false" onclick="selectFacility(&#39;district_hosp&#39;)" class="cursor-pointer rounded-md border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low p-gutter-sm flex flex-col gap-gutter-xs">
-            <div class="flex items-center justify-between gap-gutter-xs">
-              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">4. Sadar District Hosp</h2>
-              <span class="px-gutter-sm py-gutter-xs rounded-full bg-risk-low-container text-on-risk-low-container font-label text-label-sm">24x7 Open</span>
-            </div>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Dr. Kavita Rao (Emergency OB)</p>
-            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">9.4 km · Ambulance Ready</p>
-          </article>
+          <div class="col-span-full rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-md font-body text-body-md text-light-on-surface-variant">
+            Loading healthcare facilities from backend...
+          </div>
         </div>
       </div>
 
@@ -270,21 +214,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="flex items-start justify-between gap-gutter-sm border-b border-light-surface-container-high pb-gutter-sm">
           <div>
             <h2 id="bookFacilityTitle" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Book Doctor Appointment</h2>
-            <p id="bookDoctorSub" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Rampur PHC · Dr. Ananya Verma (4.2 km)</p>
+            <p id="bookDoctorSub" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Select a healthcare facility on the map or list</p>
           </div>
-          <span id="bookAvailBadge" class="px-gutter-sm py-gutter-xs rounded-full bg-risk-low-container text-on-risk-low-container font-label text-label-sm shrink-0">Available</span>
+          <span id="bookAvailBadge" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm shrink-0">Loading</span>
         </div>
 
         <form onsubmit="confirmAppointment(event)" class="flex flex-col gap-gutter-sm">
           <div>
             <label for="aptPatient" class="block font-label text-label-sm text-light-on-surface-variant mb-gutter-xs">Patient Name</label>
-            <input id="aptPatient" type="text" value="Priya Devi (Week 28)" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-sm font-body text-body-md">
+            <input id="aptPatient" type="text" placeholder="Sign in to auto-fill patient profile" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-sm font-body text-body-md">
           </div>
 
           <div class="grid grid-cols-2 gap-gutter-sm">
             <div>
               <label for="aptDate" class="block font-label text-label-sm text-light-on-surface-variant mb-gutter-xs">Visit Date</label>
-              <input id="aptDate" type="date" value="2026-12-09" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-sm font-mono text-mono-sm tabular-nums">
+              <input id="aptDate" type="date" value="2026-12-21" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-sm font-mono text-mono-sm tabular-nums">
             </div>
             <div>
               <label for="aptSlot" class="block font-label text-label-sm text-light-on-surface-variant mb-gutter-xs">Time Slot</label>
@@ -300,12 +244,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div>
             <label for="aptReason" class="block font-label text-label-sm text-light-on-surface-variant mb-gutter-xs">Reason for Visit</label>
             <select id="aptReason" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-sm font-body text-body-md">
-              <option>High-Risk BP Follow-up (148/94 mmHg)</option>
               <option>Routine ANC Checkup</option>
+              <option>High-Risk BP Follow-up</option>
               <option>Hemoglobin &amp; Iron Review</option>
               <option>Newborn Immunization</option>
             </select>
           </div>
+
+          <div id="bookingFormMsg" class="hidden rounded-md px-gutter-sm py-gutter-xs font-label text-label-sm" role="status"></div>
 
           <button type="submit" class="min-h-[48px] w-full rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
             Confirm Doctor Appointment
@@ -316,70 +262,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="border-t border-light-surface-container-high pt-gutter-md flex flex-col gap-gutter-xs">
           <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Upcoming Appointments</span>
           <div id="aptConfirmedList" class="flex flex-col gap-gutter-xs">
-            <div class="bg-light-primary-soft rounded-md p-gutter-sm flex items-center justify-between gap-gutter-sm">
-              <div>
-                <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Dr. Ananya Verma · Rampur PHC</p>
-                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">9 Dec 2026 · 10:30 AM · Token #APT-841</p>
-              </div>
-              <span class="px-gutter-sm py-gutter-xs rounded-full bg-risk-low-container text-on-risk-low-container font-label text-label-sm">Confirmed</span>
-            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant">Sign in via the Role Portal to view and manage your confirmed appointments.</p>
           </div>
         </div>
       </div>
 
     </section>
   </main>
-
-  <script>
-    const facilities = {
-      rampur_phc: { title: "Rampur PHC", sub: "Rampur PHC · Dr. Ananya Verma (4.2 km)", avail: "Available", cls: "bg-risk-low-container text-on-risk-low-container" },
-      madhavpur: { title: "Madhavpur Sub-Center", sub: "Madhavpur SC · ANM Sunita (2.8 km)", avail: "Open", cls: "bg-risk-low-container text-on-risk-low-container" },
-      sitapur_chc: { title: "Sitapur CHC", sub: "Sitapur CHC · Dr. Rajeshwar Singh (6.1 km)", avail: "2:00 PM", cls: "bg-risk-medium-container text-on-risk-medium-container" },
-      district_hosp: { title: "Sadar District Hospital", sub: "District Hospital · Dr. Kavita Rao (9.4 km)", avail: "24x7 Open", cls: "bg-risk-low-container text-on-risk-low-container" }
-    };
-
-    let selectedFac = facilities.rampur_phc;
-    let tokenNum = 842;
-
-    function selectFacility(id) {
-      selectedFac = facilities[id] || facilities.rampur_phc;
-      document.getElementById('bookDoctorSub').textContent = selectedFac.sub;
-      const b = document.getElementById('bookAvailBadge');
-      b.textContent = selectedFac.avail;
-      b.className = "px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm shrink-0 " + selectedFac.cls;
-    }
-
-    function filterMap(mode) {
-      document.querySelectorAll('#facilityList article').forEach(card => {
-        if (mode === 'all') card.style.display = '';
-        else if (mode === 'available') card.style.display = card.dataset.available === 'true' ? '' : 'none';
-        else if (mode === 'near') card.style.display = card.dataset.near === 'true' ? '' : 'none';
-      });
-      document.querySelectorAll('.map-filter').forEach(btn => {
-        btn.className = (btn.dataset.filter === mode)
-          ? "map-filter px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm"
-          : "map-filter px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm";
-      });
-    }
-
-    function confirmAppointment(e) {
-      e.preventDefault();
-      const date = document.getElementById('aptDate').value || '2026-12-09';
-      const slot = document.getElementById('aptSlot').value;
-      const list = document.getElementById('aptConfirmedList');
-      const card = document.createElement('div');
-      card.className = "bg-light-primary-soft rounded-md p-gutter-sm flex items-center justify-between gap-gutter-sm";
-      card.innerHTML = `
-        <div>
-          <p class="font-label text-label-lg text-light-on-surface">${selectedFac.sub.split('(')[0].trim()}</p>
-          <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${date} · ${slot} · Token #APT-${tokenNum++}</p>
-        </div>
-        <span class="px-gutter-sm py-gutter-xs rounded-full bg-risk-low-container text-on-risk-low-container font-label text-label-sm">Confirmed</span>
-      `;
-      list.prepend(card);
-    }
-  </script>
-
 
   <script src="../shared/aanchal-bridge.js" defer></script>
 </body></html>
