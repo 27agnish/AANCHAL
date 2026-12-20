@@ -1,8 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "installCommand": "npm --prefix maps install",
-  "buildCommand": "npm --prefix maps run build && rm -rf .vercel_public && mkdir -p .vercel_public/maps && cp -R frontend/* .vercel_public/ && cp -R maps/dist/* .vercel_public/maps/",
+  "installCommand": "npm --prefix frontend install && npm --prefix maps install",
+  "buildCommand": "npm --prefix frontend run build && npm --prefix maps run build && rm -rf .vercel_public && mkdir -p .vercel_public/maps && cp -R frontend/aanchal_landing_role_portal frontend/asha_worker frontend/booking frontend/hospital_operation_portal frontend/mother frontend/phc_doctor frontend/shared frontend/favicon.ico frontend/favicon.svg .vercel_public/ && cp -R maps/dist/* .vercel_public/maps/",
   "outputDirectory": ".vercel_public",
   "functions": {
     "api/*.py": { "maxDuration": 30 }

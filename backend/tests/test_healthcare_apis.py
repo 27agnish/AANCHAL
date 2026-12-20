@@ -207,9 +207,11 @@ def test_facilities_hospitals_beds_handle_empty_db_missing_beds_and_coord_valida
             assert res.status_code == 200, res.text
             assert res.json()["data"]["total"] == 0
 
-        # 2. Invalid coordinates return 422 validation error, never 500
+        # 2. Invalid/unpaired/non-finite coordinates return 422 validation error, never 500
         assert tc.get("/api/facilities?lat=999&lng=80.9462").status_code == 422
         assert tc.get("/api/facilities?lat=26.8467&lng=999").status_code == 422
+        assert tc.get("/api/facilities?lat=26.8467").status_code == 422
+        assert tc.get("/api/facilities?lat=nan&lng=80.9462").status_code == 422
 
         # 3. Hospital with zero bed records serializes cleanly with beds=[] and totalAvailableBeds=0
         with EmptySession() as s:
@@ -250,5 +252,23 @@ def test_facilities_hospitals_beds_handle_empty_db_missing_beds_and_coord_valida
         f_no_coords = tc.get("/api/facilities")
         assert f_no_coords.status_code == 200
         assert f_no_coords.json()["data"]["facilities"][0]["distanceKm"] is None
+
+        # 4. Unreachable database raises OperationalError -> clean 503 DATABASE_UNAVAILABLE without credential leak
+        from sqlalchemy.exc import OperationalError
+
+        def _broken_db():
+            raise OperationalError(
+                "SELECT 1",
+                {},
+                Exception("postgresql+psycopg://user:supersecret@localhost:5432/aanchal_db connection refused"),
+            )
+            yield  # pragma: no cover
+
+        app.dependency_overrides[get_db] = _broken_db
+        broken_res = tc.get("/api/facilities")
+        assert broken_res.status_code == 503
+        body = broken_res.json()
+        assert body["error"]["code"] == "DATABASE_UNAVAILABLE"
+        assert "supersecret" not in broken_res.text
 
     engine.dispose()

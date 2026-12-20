@@ -3,15 +3,21 @@
 from __future__ import annotations
 
 import logging
+import re
 from datetime import datetime, timezone
 from typing import Any
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
-from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.exc import InterfaceError, OperationalError, SQLAlchemyError
 
 logger = logging.getLogger("aanchal.api")
+_CREDENTIAL_URI_RE = re.compile(r"://([^:/@\s]+):([^@/\s]+)@")
+
+
+def _sanitize_exception_text(exc: BaseException) -> str:
+    return _CREDENTIAL_URI_RE.sub(r"://\1:***@", str(exc))
 
 
 class ApiError(Exception):
@@ -101,7 +107,13 @@ def register_exception_handlers(app: FastAPI) -> None:
 
     @app.exception_handler(SQLAlchemyError)
     async def handle_db_error(_request: Request, exc: SQLAlchemyError) -> JSONResponse:
-        logger.exception("Database error encountered (%s): %s", type(exc).__name__, exc)
+        logger.error("Database error encountered (%s): %s", type(exc).__name__, _sanitize_exception_text(exc))
+        if isinstance(exc, (OperationalError, InterfaceError)):
+            return error_response(
+                503,
+                "DATABASE_UNAVAILABLE",
+                "Database service is currently unavailable. Verify database connectivity and schema setup.",
+            )
         return error_response(
             500,
             "DATABASE_ERROR",
@@ -110,7 +122,7 @@ def register_exception_handlers(app: FastAPI) -> None:
 
     @app.exception_handler(Exception)
     async def handle_unexpected_error(_request: Request, exc: Exception) -> JSONResponse:
-        logger.exception("Unhandled server error (%s): %s", type(exc).__name__, exc)
+        logger.exception("Unhandled server error (%s): %s", type(exc).__name__, _sanitize_exception_text(exc))
         return error_response(
             500,
             "INTERNAL_SERVER_ERROR",

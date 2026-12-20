@@ -1,0 +1,18 @@
+{
+  "name": "aanchal-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local production Tailwind CSS build for the six AANCHAL healthcare portals",
+  "scripts": {
+    "build:css": "tailwindcss --postcss -i ./shared/tailwind.input.css -o ./shared/tailwind.css --minify",
+    "watch:css": "tailwindcss --postcss -i ./shared/tailwind.input.css -o ./shared/tailwind.css --watch",
+    "build": "npm run build:css"
+  },
+  "devDependencies": {
+    "@tailwindcss/container-queries": "^0.1.1",
+    "@tailwindcss/forms": "^0.5.9",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17"
+  }
+}

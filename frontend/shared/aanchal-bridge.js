@@ -874,9 +874,12 @@
       const listEl = document.getElementById('facilityList');
       if (!listEl) return;
       if (filtered.length === 0) {
+        const emptyMsg = liveFacilities.length === 0
+          ? 'No healthcare facilities are currently registered in the database.'
+          : 'No healthcare facilities match this filter.';
         listEl.innerHTML =
           '<div class="col-span-full rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-md font-body text-body-md text-light-on-surface-variant">' +
-          'No healthcare facilities match this filter.' +
+          emptyMsg +
           '</div>';
         return;
       }
@@ -937,6 +940,8 @@
         liveFacilities = [];
         updateBookingHeader(null);
         renderFacilitiesAndMarkers(false);
+        const mapStatus = document.getElementById('bookingMapStatus');
+        if (mapStatus) mapStatus.textContent = 'OpenStreetMap · Facilities Unavailable';
         if (listEl) {
           listEl.innerHTML =
             '<div class="col-span-full rounded-md border border-risk-high bg-risk-high-container text-on-risk-high-container p-gutter-md font-body text-body-md">' +

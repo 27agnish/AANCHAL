@@ -25,6 +25,20 @@ def _iso(dt: datetime | None) -> str:
     return dt.isoformat().replace("+00:00", "Z") if dt else ""
 
 
+def _safe_distance_km(
+    origin_lat: float | None,
+    origin_lng: float | None,
+    dest_lat: float | None,
+    dest_lng: float | None,
+) -> float | None:
+    if origin_lat is None or origin_lng is None or dest_lat is None or dest_lng is None:
+        return None
+    try:
+        return haversine_km(origin_lat, origin_lng, dest_lat, dest_lng)
+    except (TypeError, ValueError):
+        return None
+
+
 def bed_to_dict(bed: HospitalBed) -> dict[str, Any]:
     hospital = bed.hospital
     facility = hospital.facility if hospital else None
@@ -35,9 +49,9 @@ def bed_to_dict(bed: HospitalBed) -> dict[str, Any]:
         "facilityId": facility.id if facility else None,
         "wardName": bed.ward_name,
         "bedType": bed.bed_type,
-        "totalBeds": bed.total_beds,
-        "availableBeds": bed.available_beds,
-        "occupiedBeds": bed.occupied_beds,
+        "totalBeds": bed.total_beds or 0,
+        "availableBeds": bed.available_beds or 0,
+        "occupiedBeds": bed.occupied_beds or 0,
         "updatedByUserId": bed.updated_by_user_id,
         "updatedAt": _iso(bed.updated_at),
     }
@@ -49,9 +63,7 @@ def facility_to_dict(
     origin_lat: float | None = None,
     origin_lng: float | None = None,
 ) -> dict[str, Any]:
-    dist: float | None = None
-    if origin_lat is not None and origin_lng is not None:
-        dist = haversine_km(origin_lat, origin_lng, fac.latitude, fac.longitude)
+    dist = _safe_distance_km(origin_lat, origin_lng, fac.latitude, fac.longitude)
 
     total_avail_beds: int | None = None
     hospital_id: str | None = None
@@ -59,24 +71,25 @@ def facility_to_dict(
         hospital_id = fac.hospital.id
         total_avail_beds = sum((b.available_beds or 0) for b in (fac.hospital.beds or []))
 
+    services = list(fac.services) if isinstance(fac.services, (list, tuple)) else []
     return {
         "id": fac.id,
         "name": fac.name,
         "facilityType": fac.facility_type,
-        "address": fac.address,
-        "villageOrCity": fac.village_or_city,
-        "district": fac.district,
-        "state": fac.state,
+        "address": fac.address or "",
+        "villageOrCity": fac.village_or_city or "",
+        "district": fac.district or "",
+        "state": fac.state or "",
         "pincode": fac.pincode,
         "latitude": fac.latitude,
         "longitude": fac.longitude,
-        "contactPhone": fac.contact_phone,
+        "contactPhone": fac.contact_phone or "",
         "emergencyPhone": fac.emergency_phone,
-        "services": list(fac.services or []),
-        "doctorsAvailableCount": fac.doctors_available_count,
-        "is24x7": fac.is_24x7,
-        "isEmergencyCapable": fac.is_emergency_capable,
-        "isActive": fac.is_active,
+        "services": services,
+        "doctorsAvailableCount": int(fac.doctors_available_count or 0),
+        "is24x7": bool(fac.is_24x7),
+        "isEmergencyCapable": bool(fac.is_emergency_capable),
+        "isActive": bool(fac.is_active),
         "distanceKm": dist,
         "totalAvailableBeds": total_avail_beds,
         "hospitalId": hospital_id,
@@ -90,11 +103,14 @@ def hospital_to_dict(
     origin_lng: float | None = None,
 ) -> dict[str, Any]:
     fac = hosp.facility
-    dist: float | None = None
-    if fac is not None and origin_lat is not None and origin_lng is not None:
-        dist = haversine_km(origin_lat, origin_lng, fac.latitude, fac.longitude)
+    dist = (
+        _safe_distance_km(origin_lat, origin_lng, fac.latitude, fac.longitude)
+        if fac is not None
+        else None
+    )
 
     beds = [bed_to_dict(b) for b in (hosp.beds or [])]
+    specialists = list(hosp.on_duty_specialists) if isinstance(hosp.on_duty_specialists, (list, tuple)) else []
     return {
         "id": hosp.id,
         "facilityId": hosp.facility_id,
@@ -108,13 +124,13 @@ def hospital_to_dict(
         "longitude": fac.longitude if fac else 0.0,
         "contactPhone": fac.contact_phone if fac else "",
         "emergencyPhone": fac.emergency_phone if fac else None,
-        "maternityWardCount": hosp.maternity_ward_count,
-        "nicuIncubatorCount": hosp.nicu_incubator_count,
-        "bloodBankUnits": hosp.blood_bank_units,
-        "ambulancesReady": hosp.ambulances_ready,
-        "onDutySpecialists": list(hosp.on_duty_specialists or []),
+        "maternityWardCount": hosp.maternity_ward_count or 0,
+        "nicuIncubatorCount": hosp.nicu_incubator_count or 0,
+        "bloodBankUnits": hosp.blood_bank_units or 0,
+        "ambulancesReady": hosp.ambulances_ready or 0,
+        "onDutySpecialists": specialists,
         "beds": beds,
-        "totalAvailableBeds": sum(b.available_beds for b in (hosp.beds or [])),
+        "totalAvailableBeds": sum((b.available_beds or 0) for b in (hosp.beds or [])),
         "distanceKm": dist,
     }
 

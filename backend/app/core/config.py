@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 from functools import lru_cache
+import os
 from pathlib import Path
+from typing import Any
 from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -57,6 +59,21 @@ class Settings(BaseSettings):
         populate_by_name=True,
     )
 
+    @model_validator(mode="before")
+    @classmethod
+    def fallback_vercel_postgres_env(cls, data: Any) -> Any:
+        if not isinstance(data, dict):
+            return data
+        has_db_key = any(k in data and str(data[k]).strip() for k in ("database_url", "DATABASE_URL"))
+        if not has_db_key and not (os.getenv("DATABASE_URL") or "").strip():
+            for env_key in ("POSTGRES_URL_NON_POOLING", "POSTGRES_URL", "POSTGRES_PRISMA_URL"):
+                val = (os.getenv(env_key) or "").strip()
+                if val:
+                    data = dict(data)
+                    data["DATABASE_URL"] = val
+                    break
+        return data
+
     @property
     def is_production(self) -> bool:
         return self.environment.strip().lower() == "production"
@@ -66,6 +83,12 @@ class Settings(BaseSettings):
         origins = [o.strip() for o in self.cors_origins_raw.split(",") if o.strip()]
         if self.is_production and "*" in origins:
             raise ValueError("Wildcard '*' CORS origin is forbidden in production.")
+        for env_host_key in ("VERCEL_URL", "VERCEL_PROJECT_PRODUCTION_URL"):
+            host = (os.getenv(env_host_key) or "").strip().removeprefix("https://").removeprefix("http://").strip("/")
+            if host:
+                origin = f"https://{host}"
+                if origin not in origins:
+                    origins.append(origin)
         return origins or ["http://localhost:5173"]
 
     @property

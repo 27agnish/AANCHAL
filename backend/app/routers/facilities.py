@@ -7,13 +7,29 @@ from fastapi.responses import JSONResponse
 from sqlalchemy.orm import Session
 
 from app.core.dependencies import require_roles
-from app.core.exceptions import success_response
+from app.core.exceptions import ApiError, success_response
 from app.database.session import get_db
 from app.models.user import User, UserRole
 from app.schemas.facility import FacilityCreateRequest, FacilityUpdateRequest, HospitalCreateRequest
 from app.services.facility_service import FacilityService
+from app.utils.geo import validate_coordinates
 
 router = APIRouter(tags=["Facilities & Hospitals"])
+
+
+def _validate_coord_pair(lat: float | None, lng: float | None) -> tuple[float | None, float | None]:
+    if (lat is None) ^ (lng is None):
+        raise ApiError(
+            422,
+            "VALIDATION_ERROR",
+            "Both lat and lng query parameters must be provided together.",
+        )
+    if lat is not None and lng is not None:
+        try:
+            return validate_coordinates(lat, lng)
+        except ValueError as exc:
+            raise ApiError(422, "VALIDATION_ERROR", str(exc)) from exc
+    return None, None
 
 
 @router.get("/api/facilities")
@@ -27,12 +43,13 @@ def list_facilities(
     onlyWithDoctors: bool = Query(default=False),
     db: Session = Depends(get_db),
 ) -> JSONResponse:
+    valid_lat, valid_lng = _validate_coord_pair(lat, lng)
     items = FacilityService.list_facilities(
         db,
         facility_type=facilityType,
         search=search,
-        lat=lat,
-        lng=lng,
+        lat=valid_lat,
+        lng=valid_lng,
         radius_km=radiusKm,
         only_emergency=onlyEmergency,
         only_with_doctors=onlyWithDoctors,
@@ -47,7 +64,8 @@ def get_facility(
     lng: float | None = Query(default=None, ge=-180, le=180),
     db: Session = Depends(get_db),
 ) -> JSONResponse:
-    item = FacilityService.get_facility(db, facility_id, lat=lat, lng=lng)
+    valid_lat, valid_lng = _validate_coord_pair(lat, lng)
+    item = FacilityService.get_facility(db, facility_id, lat=valid_lat, lng=valid_lng)
     return success_response({"facility": item})
 
 
@@ -57,7 +75,8 @@ def list_hospitals(
     lng: float | None = Query(default=None, ge=-180, le=180),
     db: Session = Depends(get_db),
 ) -> JSONResponse:
-    items = FacilityService.list_hospitals(db, lat=lat, lng=lng)
+    valid_lat, valid_lng = _validate_coord_pair(lat, lng)
+    items = FacilityService.list_hospitals(db, lat=valid_lat, lng=valid_lng)
     return success_response({"hospitals": items, "total": len(items)})
 
 
@@ -68,7 +87,8 @@ def get_hospital(
     lng: float | None = Query(default=None, ge=-180, le=180),
     db: Session = Depends(get_db),
 ) -> JSONResponse:
-    item = FacilityService.get_hospital(db, hospital_id, lat=lat, lng=lng)
+    valid_lat, valid_lng = _validate_coord_pair(lat, lng)
+    item = FacilityService.get_hospital(db, hospital_id, lat=valid_lat, lng=valid_lng)
     return success_response({"hospital": item})
 
 

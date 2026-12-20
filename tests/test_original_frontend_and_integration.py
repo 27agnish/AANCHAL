@@ -28,6 +28,7 @@ def test_all_six_original_frontend_folders_and_assets_present():
 
     assert (FRONTEND / "aanchal_landing_role_portal" / "images" / "image_1.png").is_file()
     assert (FRONTEND / "shared" / "aanchal-bridge.js").is_file()
+    assert (FRONTEND / "shared" / "tailwind.css").is_file()
     assert (FRONTEND / "favicon.ico").is_file()
     assert (FRONTEND / "favicon.svg").is_file()
 
@@ -56,6 +57,8 @@ def test_original_portal_links_and_scripts_resolve_on_disk():
             assert broken not in text, f"Unresolved placeholder link {broken} in {folder}/code.html"
 
         assert "../shared/aanchal-bridge.js" in text
+        assert "../shared/tailwind.css" in text
+        assert "cdn.tailwindcss.com" not in text, f"Tailwind CDN must be removed from {folder}/code.html"
         assert "../favicon.ico" in text
 
         # Verify every relative href/src pointing to local files resolves inside frontend/
