@@ -10,43 +10,44 @@ Offline-first maternal & child healthcare platform connecting **Pregnant Mothers
 
 ```text
 AANCHAL-main/
-├── frontend/                   # Unified React 18 + TypeScript + Vite web app (:5174)
-│   ├── src/                    # App shell, role dashboards (Landing, Mother, ASHA, Doctor, Booking/Maps, Hospital)
-│   ├── prototypes/             # Legacy static HTML UI mockups preserved for reference
-│   ├── public/                 # Static frontend public assets
-│   ├── tests/                  # Frontend portal & network resilience tests
-│   ├── package.json            # Frontend + Maps shared npm dependencies & scripts
-│   ├── tsconfig.json           # TypeScript config (includes frontend/ + maps/)
-│   ├── vite.config.ts          # Vite + Vitest config with @maps alias
+├── frontend/                         # Original Aanchal HTML/Tailwind Portals (:5173)
+│   ├── aanchal_landing_role_portal/  # Landing & Role Selector + images/image_1.png
+│   ├── asha_worker/                  # ASHA Field Worker Portal
+│   ├── booking/                      # Nearby Facilities & Doctor Appointment Booking
+│   ├── hospital_operation_portal/    # Hospital Beds & 108 Intake Operations
+│   ├── mother/                       # Mother Care Journey, AI Helper, Vitals & SOS
+│   ├── phc_doctor/                   # PHC Doctor Referral Queue & Care Plan Portal
+│   ├── shared/aanchal-bridge.js      # Shared FastAPI integration & offline fallback bridge
+│   └── favicon.ico / favicon.svg
+├── backend/                          # Core FastAPI + SQLAlchemy 2.0 + Pydantic v2 (:8020)
+│   ├── app/                          # main.py, core/, database/, models/, schemas/, routers/, services/, utils/
+│   ├── tests/                        # Backend API, RBAC, adapter, and sync tests
+│   ├── alembic.ini                   # Points script_location -> ../database/migrations
 │   └── .env.example
-├── maps/                       # Dedicated Healthcare Maps & OSRM Routing module
-│   ├── src/                    # HealthcareMap, FacilityMarker, FacilityList, FacilityDetailsDrawer,
-│   │                           # BookingModal, SosModal, useFacilities, useGeolocation, useOsrmRoute, osrmService
-│   ├── tests/                  # Maps unit, geolocation, OSRM, offline cache, & booking drawer tests
+├── database/                         # Centralized migrations, PostgreSQL DDL, seeds & Compose
+│   ├── migrations/                   # Alembic env.py & revisions (0001_initial_schema.py)
+│   ├── schemas/                      # Compiled PostgreSQL DDL (postgresql_schema.sql)
+│   ├── seeds/                        # Idempotent development seed runner (seed_dev.py)
+│   ├── docker-compose.yml            # Optional PostgreSQL 16 service
 │   └── README.md
-├── backend/                    # Core FastAPI + SQLAlchemy 2.0 + Pydantic v2 backend (:8020)
-│   ├── app/                    # main.py, core/, database/, models/, schemas/, routers/, services/, utils/
-│   ├── tests/                  # Pytest API, RBAC, adapter, and extended sync tests
-│   ├── alembic.ini             # Points script_location -> ../database/migrations
-│   ├── requirements.txt
+├── ai_engine/                        # Clinical AI Engine microservice (:8000)
+│   ├── app/                          # Risk scoring, multilingual assistant, referral brief services
+│   ├── tests/                        # Clinical & API contract tests
 │   └── .env.example
-├── database/                   # Centralized database migrations, schemas, seeds & Postgres compose
-│   ├── migrations/             # Alembic env.py & revisions (0001_initial_schema.py)
-│   ├── schemas/                # Compiled PostgreSQL 16 DDL (postgresql_schema.sql)
-│   ├── seeds/                  # Idempotent development seed runner (seed_dev.py)
-│   ├── docker-compose.yml      # Local PostgreSQL 16 service
-│   └── README.md
-├── AI_engine/                  # Dedicated AI Clinical Engine microservice (:8000)
-│   ├── app/                    # Risk scoring, multilingual assistant, referral brief services
-│   ├── frontend_reference/     # Offline-parity reference client
-│   ├── tests/                  # Pytest clinical/API suites
-│   ├── pyproject.toml
-│   ├── requirements.txt
+├── maps/                             # Standalone React-Leaflet + OpenStreetMap + OSRM (:5174)
+│   ├── src/                          # HealthcareMapPage, Leaflet map, OSRM routing, ward drawer
+│   ├── tests/                        # Vitest component, geolocation, OSRM & caching tests
+│   ├── package.json
 │   └── .env.example
-├── maternal-child-healthcare/  # Isolated Auth & Notifications microservice (:8010)
-├── docs/                       # Architecture, API, and local setup documentation
-├── scripts/                    # Helper scripts (start_local.sh, run_tests.sh)
+├── maternal-child-healthcare/        # Isolated Auth & Notifications microservice (:8010)
+├── api/                              # Vercel Python Serverless ASGI entrypoints (index.py, ai_engine.py)
+├── docs/                             # Architecture, API, and setup documentation
+├── scripts/                          # Local startup (start_local.sh) & test runner (run_tests.sh)
+├── tests/                            # Root cross-portal & end-to-end integration tests
+├── requirements.txt                  # Consolidated runtime Python dependencies
+├── .env.example                      # Root environment variable template
 ├── .gitignore
+├── vercel.json                       # Vercel static routing + /api/* serverless rewrites
 └── README.md
 ```
 
@@ -54,39 +55,38 @@ AANCHAL-main/
 
 ## Prerequisites
 
-* **Python:** `3.11+` (verified on `Python 3.11.15`)
-* **Node.js & npm:** `Node 18+` & `npm 9+` (verified on `Node v26.10.0`, `npm 11.19.1`)
+* **Python:** `3.11+`
+* **Node.js & npm:** `Node 18+` & `npm 9+` *(required only for standalone `maps/` React-Leaflet explorer & Vitest)*
 * **Database:**
-  * **Zero-setup local dev (default in `backend/.env`):** Built-in SQLite (`backend/aanchal_dev.db`).
-  * **Optional PostgreSQL (`15+`):** Configured via `database/docker-compose.yml` or local Homebrew PostgreSQL (`brew install postgresql@16`).
-* **Internet access (optional):** Required for live OpenStreetMap tiles, public OSRM routing, or external Gemini LLM responses (`offline-rules`, tile failure banners, and cached facility directories operate cleanly offline).
+  * **Default local dev (`backend/.env`):** Built-in SQLite (`backend/aanchal_dev.db`).
+  * **Optional / Production PostgreSQL (`15+`):** Configured via `database/docker-compose.yml` or managed PostgreSQL (`DATABASE_URL`).
 
 ---
 
 ## Installation & Environment Configuration
 
-### 1. Backend & Python Environment (`backend/`, `AI_engine/`, `maternal-child-healthcare/`)
+### 1. Python Environment (`backend/`, `ai_engine/`, `maternal-child-healthcare/`, `tests/`)
 ```bash
-cd backend
-python3.11 -m venv .venv
-source .venv/bin/activate
+python3.11 -m venv backend/.venv
+source backend/.venv/bin/activate
 pip install -r requirements.txt
+pip install pytest
 ```
 
-### 2. Frontend & Maps Dependencies (`frontend/` + `maps/`)
+### 2. Maps Module Dependencies (`maps/`)
 ```bash
-cd frontend
+cd maps
 npm install
 ```
 
 ### 3. Environment Files
 ```bash
 cp backend/.env.example backend/.env
-cp frontend/.env.example frontend/.env
+cp maps/.env.example maps/.env
 ```
-* **`backend/.env`:** Listens on `127.0.0.1:8020`, allows CORS for `:5173` and `:5174`, connects to `:8010` (`AUTH_SERVICE_URL`) and `:8000` (`AI_ENGINE_URL`), and uses `DATABASE_URL=sqlite:///./aanchal_dev.db` by default (uncomment the `postgresql+psycopg://` line when PostgreSQL is running).
-* **`frontend/.env`:** Points `VITE_API_BASE_URL` to `http://127.0.0.1:8020` and configures OSM tiles & OSRM routing endpoints.
-* **`AI_engine/` (optional):** Copy `AI_engine/.env.example` to `AI_engine/.env` and set `LLM_API_KEY` for live Gemini/OpenAI responses (otherwise runs deterministically in `offline-rules` mode).
+* **`backend/.env`:** Listens on `127.0.0.1:8020`, allows CORS for `:5173` and `:5174`, connects to `:8010` (`AUTH_SERVICE_URL`) and `:8000` (`AI_ENGINE_URL`), and uses `DATABASE_URL=sqlite:///./aanchal_dev.db` by default (switch to `postgresql+psycopg://...` in production).
+* **`maps/.env`:** Points `VITE_API_BASE_URL` to `http://127.0.0.1:8020` and configures OSM/CARTO tile & OSRM endpoints.
+* **`ai_engine/.env` (optional):** Copy `ai_engine/.env.example` to `ai_engine/.env` and set `LLM_API_KEY` for live Gemini/OpenAI replies (otherwise operates in deterministic `offline-rules` mode).
 
 ### 4. Database Initialization & Seed Data
 ```bash
@@ -99,52 +99,50 @@ cd backend
 
 ## Running the Project Locally (macOS Terminal)
 
-Run all services in one terminal via `./scripts/start_local.sh`, or launch each service independently:
-
-### 1. Database (if using PostgreSQL)
+Start every service in one command via [`scripts/start_local.sh`](scripts/start_local.sh):
 ```bash
-docker compose -f database/docker-compose.yml up -d
-# Skip if using default local SQLite backend/aanchal_dev.db
+./scripts/start_local.sh
 ```
 
-### 2. AI Engine (`:8000`)
-```bash
-cd AI_engine
-../backend/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
-```
+Or launch each module independently:
 
-### 3. Auth & Notifications (`:8010`)
-```bash
-cd maternal-child-healthcare
-../backend/.venv/bin/python run_modules.py
-```
-
-### 4. Core Backend (`:8020`)
-```bash
-cd backend
-.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8020
-```
-
-### 5. Unified React Frontend & Maps (`:5174`)
-```bash
-cd frontend
-npm run dev
-```
-
-*(Optional legacy static HTML mockups: `cd frontend/prototypes && python3.11 -m http.server 5173 --bind 127.0.0.1`)*
+1. **AI Engine (`:8000`):**
+   ```bash
+   cd ai_engine && ../backend/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
+   ```
+2. **Auth & Notifications (`:8010`):**
+   ```bash
+   cd maternal-child-healthcare && ../backend/.venv/bin/python run_modules.py
+   ```
+3. **Core Backend (`:8020`):**
+   ```bash
+   cd backend && .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8020
+   ```
+4. **Original Aanchal Frontend Portals (`:5173`):**
+   ```bash
+   cd frontend && ../backend/.venv/bin/python -m http.server 5173 --bind 127.0.0.1
+   ```
+5. **Standalone Maps Explorer (`:5174`):**
+   ```bash
+   cd maps && npm run dev
+   ```
 
 ---
 
-## Local URLs
+## Accessing Frontend Portals & APIs
 
-| Service | URL |
+| Portal / Service | Local URL |
 | :--- | :--- |
-| **Unified React Frontend & Maps UI** | http://127.0.0.1:5174 (`#/`, `#/mother`, `#/asha`, `#/doctor`, `#/maps`, `#/hospital`) |
-| **Core Backend API** | http://127.0.0.1:8020 |
-| **Core Backend Swagger Docs** | http://127.0.0.1:8020/docs |
-| **Core Backend Health Check** | http://127.0.0.1:8020/api/health |
+| **Landing & Role Selection Portal** | http://127.0.0.1:5173/aanchal_landing_role_portal/code.html |
+| **Mother Portal** | http://127.0.0.1:5173/mother/code.html |
+| **ASHA Worker Portal** | http://127.0.0.1:5173/asha_worker/code.html |
+| **PHC Doctor Portal** | http://127.0.0.1:5173/phc_doctor/code.html |
+| **Booking Portal** | http://127.0.0.1:5173/booking/code.html |
+| **Hospital Operation Portal** | http://127.0.0.1:5173/hospital_operation_portal/code.html |
+| **Interactive Leaflet/OSRM Maps** | http://127.0.0.1:5174 |
+| **Core Backend API & Swagger Docs** | http://127.0.0.1:8020/docs (`/api/health`) |
+| **AI Engine API & Docs** | http://127.0.0.1:8000/docs (`/api/v1/ai/health`) |
 | **Auth & Notifications Health** | http://127.0.0.1:8010/api/health |
-| **AI Engine API & Health** | http://127.0.0.1:8000/api/v1/ai/health (`docs`: http://127.0.0.1:8000/docs) |
 
 ---
 
@@ -155,8 +153,11 @@ npm run dev
 ```
 Or individually:
 ```bash
+backend/.venv/bin/pytest -v tests
 backend/.venv/bin/pytest -v backend/tests
 backend/.venv/bin/pytest -v maternal-child-healthcare/tests
-backend/.venv/bin/pytest -v AI_engine/tests
-npm --prefix frontend run typecheck && npm --prefix frontend test && npm --prefix frontend run build
+backend/.venv/bin/pytest -v ai_engine/tests
+npm --prefix maps run typecheck && npm --prefix maps test && npm --prefix maps run build
 ```
+
+See [`DEPLOYMENT.md`](DEPLOYMENT.md) for Vercel & managed PostgreSQL deployment instructions.

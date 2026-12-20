@@ -6,14 +6,14 @@ Independent **React + TypeScript + React-Leaflet + OpenStreetMap + OSRM** geospa
 
 ## 1. Setup & Run
 
-Maps source & tests live in `maps/`, while shared Vite/React build & dependencies are hosted in `frontend/`.
+Maps source, Vite config, dependencies, and tests live independently inside `maps/`.
 
 ```bash
-cd frontend
+cd maps
 npm install
 cp .env.example .env
 
-# Run unified Frontend & Maps dev server (http://127.0.0.1:5174/#/maps)
+# Run standalone Healthcare Maps dev server (http://127.0.0.1:5174)
 npm run dev
 
 # Typecheck & production build
@@ -100,12 +100,12 @@ npm run build
 
 ---
 
-## 5. Embedding Into the Unified Frontend App
+## 5. Embedding Into Another React App
 
-`frontend/` already imports `HealthcareMapPage` (and shared hooks/components/services) via the `@maps/*` Vite/TypeScript alias (`frontend/src/pages/BookingAndMapsPage.tsx` & `frontend/src/pages/MotherDashboardPage.tsx`):
+Any React view can embed `HealthcareMapPage` directly:
 
 ```tsx
-import { HealthcareMapPage } from '@maps/pages/HealthcareMapPage';
+import { HealthcareMapPage } from './pages/HealthcareMapPage';
 
 export function BookingMapRoute({ token, motherId }: { token: string; motherId: string }) {
   return (
@@ -124,8 +124,8 @@ export function BookingMapRoute({ token, motherId }: { token: string; motherId: 
 ## 6. Running Tests & Limitations
 
 ```bash
-cd frontend
-npm run maps:test
+cd maps
+npm test
 ```
 
 * **Limitations:**

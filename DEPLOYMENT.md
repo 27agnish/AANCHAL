@@ -8,10 +8,10 @@ This guide documents how to deploy **Anchal** from GitHub to **Vercel** cleanly 
 
 ```mermaid
 flowchart LR
-    Browser["Browser / Mobile PWA<br/>(React + Leaflet + OSM/OSRM)"]
-    VercelStatic["Vercel CDN<br/>(frontend/dist SPA)"]
+    Browser["Browser / Mobile PWA<br/>(Original Portals + Maps)"]
+    VercelStatic["Vercel CDN<br/>(frontend/ 6 Portals + bridge.js)"]
     VercelBackend["Vercel Serverless Python<br/>api/index.py -> backend/"]
-    VercelAI["Vercel Serverless Python (or Render)<br/>api/ai_engine.py -> AI_engine/"]
+    VercelAI["Vercel Serverless Python (or Render)<br/>api/ai_engine.py -> ai_engine/"]
     Postgres[("Managed PostgreSQL<br/>(Neon / Supabase / Railway)")]
     MCH["External Persistent Host<br/>maternal-child-healthcare/ (Optional)<br/>Render / Railway + Disk"]
     ExternalGeo["OpenStreetMap Tiles & OSRM<br/>(HTTPS Public / Self-Hosted)"]
@@ -31,9 +31,10 @@ flowchart LR
 ### A. Deployable Directly on Vercel
 | Module | Vercel Entrypoint / Build | Notes |
 | :--- | :--- | :--- |
-| **Unified Frontend + Maps** (`frontend/` + `maps/`) | Static Vite SPA (`frontend/dist`) | Built via `npm --prefix frontend run build` (`@maps` resolves to `maps/src`). Uses hash routing (`#/...`) and relative `/api/*` calls when `VITE_API_BASE_URL` is omitted. |
+| **Original Frontend Portals** (`frontend/`) | Static HTML + Tailwind + `shared/aanchal-bridge.js` | Serves all 6 original portals (`aanchal_landing_role_portal`, `mother`, `asha_worker`, `phc_doctor`, `booking`, `hospital_operation_portal`) via [`vercel.json`](vercel.json) rewrites (`/`, `/mother`, `/asha`, `/doctor`, `/booking`, `/hospital`) and relative `/api/*` calls. |
+| **Standalone Maps Explorer** (`maps/`) | React + Vite (`npm --prefix maps run build`) | Optional standalone React-Leaflet/OSRM app (`maps/dist`); set `VITE_API_BASE_URL` to your deployed backend URL if hosted separately. |
 | **Core Backend** (`backend/`) | Serverless Python (`api/index.py`) | Handles all `/api/*` healthcare, RBAC, facilities, beds, bookings, SOS, notifications, and offline sync routes. **Requires external PostgreSQL (`DATABASE_URL`)**; uses SQLAlchemy `NullPool` automatically when `VERCEL` is set. |
-| **AI Clinical Engine** (`AI_engine/`) | Serverless Python (`api/ai_engine.py`) | Lightweight FastAPI + deterministic clinical rules + `httpx` Gemini/OpenAI client (zero heavy ML frameworks/weights). Routed via `/api/v1/ai/*`. |
+| **AI Clinical Engine** (`ai_engine/`) | Serverless Python (`api/ai_engine.py`) | Lightweight FastAPI + deterministic clinical rules + `httpx` Gemini/OpenAI client (zero heavy ML frameworks/weights). Routed via `/api/v1/ai/*`. |
 
 ### B. Services Requiring External Persistent Hosting
 | Module | Why Not Vercel Serverless | Recommended Host |
@@ -50,17 +51,15 @@ flowchart LR
 ## 3. Vercel Project Configuration
 
 Root configuration files already added to the repository:
-* [`vercel.json`](vercel.json) — Sets Vite install/build/output commands, Python serverless `maxDuration: 30`, `/api/v1/ai/(.*)` → `/api/ai_engine` and `/api/(.*)` → `/api/index` rewrites, and HTTP security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`).
-* [`.vercelignore`](.vercelignore) — Excludes `backend/.venv/`, `frontend/node_modules/`, `backend/aanchal_dev.db`, `maternal-child-healthcare/`, tests, docs, and duplicate static HTML prototype folders from serverless uploads.
+* [`vercel.json`](vercel.json) — Rewrites `/`, `/mother`, `/asha`, `/doctor`, `/booking`, `/hospital`, `/images/*`, `/shared/*`, and `/favicon.ico` to `frontend/`, sets Python serverless `maxDuration: 30`, routes `/api/v1/ai/(.*)` → `/api/ai_engine` and `/api/(.*)` → `/api/index`, and sets HTTP security headers.
+* [`.vercelignore`](.vercelignore) — Excludes `backend/.venv/`, `maps/node_modules/`, `backend/aanchal_dev.db`, `maternal-child-healthcare/`, tests, docs, and dev scripts from serverless uploads.
 * [`requirements.txt`](requirements.txt) — Shared runtime Python dependencies installed by Vercel for `api/index.py` and `api/ai_engine.py`.
 
 ### Vercel Dashboard Settings
 When importing the GitHub repository into Vercel:
-* **Framework Preset:** `Vite`
-* **Root Directory:** `.` *(repository root — required so `frontend/`, `maps/`, `api/`, `backend/`, and `AI_engine/` are all accessible during build)*
-* **Install Command:** `npm --prefix frontend install` *(auto-read from `vercel.json`)*
-* **Build Command:** `npm --prefix frontend run build` *(auto-read from `vercel.json`)*
-* **Output Directory:** `frontend/dist` *(auto-read from `vercel.json`)*
+* **Framework Preset:** `Other` *(static `frontend/` portals + `/api/*.py` serverless functions)*
+* **Root Directory:** `.` *(repository root — required so `frontend/`, `api/`, `backend/`, and `ai_engine/` are all accessible)*
+* **Build Command / Output Directory:** Leave empty / default (`vercel.json` handles routing directly to `frontend/`)
 
 ---
 
